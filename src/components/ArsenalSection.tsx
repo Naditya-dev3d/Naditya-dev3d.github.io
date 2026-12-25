@@ -8,6 +8,7 @@ import {
   Server,
   Sparkles,
 } from 'lucide-react'
+import { UI_COPY, useLanguage } from '../i18n'
 
 const FRONTEND_3D_SKILLS = [
   'React',
@@ -31,6 +32,9 @@ const FULLSTACK_SKILLS = [
 ]
 
 export function ArsenalSection() {
+  const { lang } = useLanguage()
+  const t = UI_COPY[lang].arsenal
+
   return (
     <section
       id="arsenal"
@@ -39,15 +43,13 @@ export function ArsenalSection() {
       {/* Section Header */}
       <div className="mb-12 max-w-2xl">
         <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#00F0FF] uppercase">
-          02 // TECHNICAL ARSENAL &amp; WORKFLOW
+          {t.eyebrow}
         </span>
         <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
-          How I Engineer Interactive &amp; Scalable Web Experiences.
+          {t.title}
         </h2>
         <p className="mt-3 text-base leading-relaxed text-slate-300">
-          Combining real-time 3D graphics, clean full-stack architecture, and an
-          AI-accelerated engineering workflow to deliver custom websites faster
-          with zero template lock-in.
+          {t.subtitle}
         </p>
       </div>
 
@@ -66,12 +68,10 @@ export function ArsenalSection() {
               <Boxes className="h-5 w-5" />
             </div>
             <h3 className="font-display text-xl font-bold text-[#F8FAFC]">
-              Frontend &amp; Interactive 3D
+              {t.card1Title}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
-              Procedural WebGL scenes, physically-based materials, smooth 60 FPS
-              micro-interactions, and responsive spatial interfaces engineered
-              for both desktop and mobile GPUs.
+              {t.card1Desc}
             </p>
           </div>
           <div className="mt-6 flex flex-wrap gap-2">
@@ -99,11 +99,10 @@ export function ArsenalSection() {
               <Server className="h-5 w-5" />
             </div>
             <h3 className="font-display text-xl font-bold text-[#F8FAFC]">
-              Full-Stack &amp; Architecture
+              {t.card2Title}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
-              Clean modular codebases, automated CI/CD pipelines, fast static
-              and API-driven deployments, and reliable data workflows.
+              {t.card2Desc}
             </p>
           </div>
           <div className="mt-6 flex flex-wrap gap-2">
@@ -132,44 +131,35 @@ export function ArsenalSection() {
             </div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00F0FF]/25 bg-[#00F0FF]/10 px-3 py-1 font-mono text-[11px] text-[#00F0FF]">
               <Sparkles className="h-3 w-3" />
-              AI-ACCELERATED WORKFLOW
+              {t.card3Badge}
             </span>
           </div>
           <h3 className="mt-4 font-display text-xl font-bold text-[#F8FAFC]">
-            AI-Integrated Engineering Workflow
+            {t.card3Title}
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-slate-300">
-            Modern AI coding tools are embedded directly into my development
-            workflow across every website service—accelerating UI prototyping,
-            stress-testing complex logic, and shipping custom-built websites
-            faster while every architecture decision, animation curve, and line
-            of code is reviewed and refined for production maintainability.
+            {t.card3Desc}
           </p>
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-              <div className="font-mono text-xs font-semibold text-[#00F0FF]">
-                Rapid Iteration
+            {t.card3Pillars.map((pillar, idx) => (
+              <div
+                key={pillar.title}
+                className="rounded-xl border border-white/10 bg-white/[0.03] p-3"
+              >
+                <div
+                  className={`font-mono text-xs font-semibold ${
+                    idx === 0
+                      ? 'text-[#00F0FF]'
+                      : idx === 1
+                        ? 'text-violet-300'
+                        : 'text-emerald-300'
+                  }`}
+                >
+                  {pillar.title}
+                </div>
+                <p className="mt-1 text-xs text-slate-400">{pillar.desc}</p>
               </div>
-              <p className="mt-1 text-xs text-slate-400">
-                Faster concept-to-staging previews with live feedback loops.
-              </p>
-            </div>
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-              <div className="font-mono text-xs font-semibold text-violet-300">
-                Logic Precision
-              </div>
-              <p className="mt-1 text-xs text-slate-400">
-                Automated edge-case verification for calculators, games, and APIs.
-              </p>
-            </div>
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-              <div className="font-mono text-xs font-semibold text-emerald-300">
-                Zero Lock-In
-              </div>
-              <p className="mt-1 text-xs text-slate-400">
-                100% clean, custom source code handed over directly to you.
-              </p>
-            </div>
+            ))}
           </div>
         </motion.div>
 
@@ -189,30 +179,29 @@ export function ArsenalSection() {
               </div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 font-mono text-[11px] text-emerald-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                OPEN FOR PROJECTS
+                {t.card4Badge}
               </span>
             </div>
 
             <h3 className="font-display text-xl font-bold text-[#F8FAFC]">
-              Bali, Indonesia (WITA / GMT+8)
+              {t.card4Title}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
-              I&apos;m <strong className="text-white">Naditya Mahardika</strong>{' '}
-              (<span className="font-mono text-[#00F0FF]">Naditya-dev3d</span>),
-              an independent Full-Stack &amp; 3D Web Developer collaborating with
-              startups, UMKM, and international remote clients across Indonesia,
-              APAC, Europe, and the US.
+              {t.card4BioStart}{' '}
+              <strong className="text-white">Naditya Mahardika</strong> (
+              <span className="font-mono text-[#00F0FF]">Naditya-dev3d</span>),{' '}
+              {t.card4BioEnd}
             </p>
           </div>
 
           <div className="mt-6 space-y-2.5 border-t border-white/10 pt-4 font-mono text-xs text-slate-300">
             <div className="flex items-center gap-2.5">
               <Clock className="h-4 w-4 text-[#00F0FF]" />
-              <span>Timezone: WITA (UTC+8) • Async &amp; Live Calls</span>
+              <span>{t.timezone}</span>
             </div>
             <div className="flex items-center gap-2.5">
               <Globe2 className="h-4 w-4 text-[#7B61FF]" />
-              <span>Languages: Bahasa Indonesia &amp; English</span>
+              <span>{t.languages}</span>
             </div>
           </div>
         </motion.div>

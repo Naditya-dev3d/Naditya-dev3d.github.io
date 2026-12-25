@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { GitHubIcon } from './GitHubIcon'
 import { PORTFOLIO_PROJECTS, type PortfolioProject, type TechBadge } from '../data/projects'
+import { UI_COPY, useLanguage } from '../i18n'
 
 interface ProjectsSectionProps {
   onSelectProject: (project: PortfolioProject) => void
@@ -30,6 +31,8 @@ interface SpatialProjectCardProps {
 
 function SpatialProjectCard({ project, onSelect, index }: SpatialProjectCardProps) {
   const [slideIdx, setSlideIdx] = useState(0)
+  const { lang } = useLanguage()
+  const t = UI_COPY[lang].projects
 
   // 3D Tilt-Parallax Motion Values
   const rotateXRaw = useMotionValue(0)
@@ -112,7 +115,7 @@ function SpatialProjectCard({ project, onSelect, index }: SpatialProjectCardProp
               className="absolute top-3 right-3 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/20 bg-[#05070E]/80 px-2.5 py-1.5 font-mono text-[11px] font-medium text-slate-100 backdrop-blur-md transition hover:border-[#00F0FF] hover:text-[#00F0FF]"
             >
               <Expand className="h-3.5 w-3.5" />
-              <span>HD Gallery</span>
+              <span>{t.hdGallery}</span>
             </button>
 
             {/* Carousel Controls */}
@@ -182,7 +185,7 @@ function SpatialProjectCard({ project, onSelect, index }: SpatialProjectCardProp
               </span>
               {isFeatured && (
                 <span className="rounded-full border border-[#7B61FF]/35 bg-[#7B61FF]/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-violet-200 uppercase">
-                  Flagship 3D Build
+                  {t.flagship}
                 </span>
               )}
             </div>
@@ -202,7 +205,7 @@ function SpatialProjectCard({ project, onSelect, index }: SpatialProjectCardProp
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
                   <Cpu className="h-3.5 w-3.5 text-[#00F0FF]" />
-                  COMPLEXITY: <strong className="text-slate-100">{project.complexityLabel}</strong>
+                  {t.complexity} <strong className="text-slate-100">{project.complexityLabel}</strong>
                 </span>
                 <span className="font-mono text-[11px] font-semibold text-[#00F0FF]">
                   {project.complexityScore}/5
@@ -247,7 +250,7 @@ function SpatialProjectCard({ project, onSelect, index }: SpatialProjectCardProp
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#00F0FF] px-4 py-2.5 text-xs font-semibold text-[#05070E] shadow-[0_0_20px_rgba(0,240,255,0.28)] transition hover:bg-[#33f3ff]"
             >
-              <span>Live Demo</span>
+              <span>{t.liveDemo}</span>
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
 
@@ -259,7 +262,7 @@ function SpatialProjectCard({ project, onSelect, index }: SpatialProjectCardProp
               className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-[#00F0FF]/40 hover:text-white"
             >
               <GitHubIcon className="h-3.5 w-3.5" />
-              <span>GitHub Repo</span>
+              <span>{t.githubRepo}</span>
             </a>
 
             <button
@@ -269,7 +272,7 @@ function SpatialProjectCard({ project, onSelect, index }: SpatialProjectCardProp
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#7B61FF]/35 bg-[#7B61FF]/10 px-3.5 py-2.5 text-xs font-semibold text-violet-200 transition hover:border-[#7B61FF]/60 hover:bg-[#7B61FF]/20"
             >
               <Expand className="h-3.5 w-3.5" />
-              <span>Inspect Details &amp; Gallery</span>
+              <span>{t.inspectDetails}</span>
             </button>
           </div>
         </div>
@@ -279,6 +282,9 @@ function SpatialProjectCard({ project, onSelect, index }: SpatialProjectCardProp
 }
 
 export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
+  const { lang } = useLanguage()
+  const t = UI_COPY[lang].projects
+
   return (
     <section
       id="projects"
@@ -288,19 +294,17 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
       <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div className="max-w-2xl">
           <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#00F0FF] uppercase">
-            01 // FEATURED LIVE PROJECTS (03)
+            {t.eyebrow}
           </span>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
-            Interactive Web Applications Built &amp; Shipped Live.
+            {t.title}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-300">
-            Every project below is live in production—featuring real-time 3D
-            WebGL visuals, custom HTML5 Canvas analytics, and modular game
-            logic. Inspect the galleries or launch any live demo directly.
+            {t.subtitle}
           </p>
         </div>
         <div className="font-mono text-xs text-slate-400">
-          Hover cards for 3D spatial tilt • Click Gallery for HD view
+          {t.hint}
         </div>
       </div>
 

@@ -3,6 +3,8 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Environment, Float, Lightformer } from '@react-three/drei'
 import * as THREE from 'three'
 
+type Theme = 'dark' | 'light'
+
 interface ErrorBoundaryState {
   hasError: boolean
 }
@@ -30,7 +32,7 @@ class WebGLErrorBoundary extends Component<
   }
 }
 
-function LiquidGlassCore() {
+function LiquidGlassCore({ theme }: { theme: Theme }) {
   const groupRef = useRef<THREE.Group>(null)
   const knotRef = useRef<THREE.Mesh>(null)
   const innerCoreRef = useRef<THREE.Mesh>(null)
@@ -40,6 +42,7 @@ function LiquidGlassCore() {
   const [hovered, setHovered] = useState(false)
   const { viewport } = useThree()
 
+  const isLight = theme === 'light'
   const isDesktop = viewport.width > 9
   const baseX = isDesktop ? 2.15 : 0
   const baseY = isDesktop ? 0.05 : 0.4
@@ -111,79 +114,112 @@ function LiquidGlassCore() {
   return (
     <group ref={groupRef} position={[baseX, baseY, 0]}>
       <Float speed={1.6} rotationIntensity={0.25} floatIntensity={0.35}>
-        {/* Primary Liquid-Glass Iridescent TorusKnot */}
+        {/* Primary Sculpted TorusKnot — High-contrast Obsidian Sapphire in Light Mode, Liquid-Glass in Dark Mode */}
         <mesh
           ref={knotRef}
           onPointerOver={() => setHovered(true)}
           onPointerOut={() => setHovered(false)}
         >
           <torusKnotGeometry args={[1.18, 0.34, 220, 48, 2, 3]} />
-          <meshPhysicalMaterial
-            color="#0b1830"
-            transmission={0.92}
-            ior={1.5}
-            thickness={1.8}
-            roughness={0.08}
-            metalness={0.12}
-            iridescence={1}
-            iridescenceIOR={1.38}
-            iridescenceThicknessRange={[180, 580]}
-            clearcoat={1}
-            clearcoatRoughness={0.05}
-            attenuationColor="#00F0FF"
-            attenuationDistance={2.4}
-            emissive="#1a1f4d"
-            emissiveIntensity={hovered ? 0.48 : 0.24}
-          />
+          {isLight ? (
+            <meshPhysicalMaterial
+              key="light-knot"
+              color="#0F172A"
+              transmission={0.18}
+              ior={1.55}
+              thickness={1.4}
+              roughness={0.14}
+              metalness={0.72}
+              iridescence={1}
+              iridescenceIOR={1.45}
+              iridescenceThicknessRange={[200, 600]}
+              clearcoat={1}
+              clearcoatRoughness={0.08}
+              emissive="#1D4ED8"
+              emissiveIntensity={hovered ? 0.55 : 0.32}
+            />
+          ) : (
+            <meshPhysicalMaterial
+              key="dark-knot"
+              color="#0b1830"
+              transmission={0.92}
+              ior={1.5}
+              thickness={1.8}
+              roughness={0.08}
+              metalness={0.12}
+              iridescence={1}
+              iridescenceIOR={1.38}
+              iridescenceThicknessRange={[180, 580]}
+              clearcoat={1}
+              clearcoatRoughness={0.05}
+              attenuationColor="#00F0FF"
+              attenuationDistance={2.4}
+              emissive="#1a1f4d"
+              emissiveIntensity={hovered ? 0.48 : 0.24}
+            />
+          )}
         </mesh>
 
         {/* Inner Crystalline Energy Core */}
         <mesh ref={innerCoreRef}>
           <icosahedronGeometry args={[0.56, 1]} />
           <meshStandardMaterial
-            color="#00F0FF"
-            emissive="#00F0FF"
-            emissiveIntensity={hovered ? 1.8 : 1.15}
+            color={isLight ? '#0369A1' : '#00F0FF'}
+            emissive={isLight ? '#0284C7' : '#00F0FF'}
+            emissiveIntensity={hovered ? 1.8 : 1.2}
             wireframe
             transparent
-            opacity={0.75}
+            opacity={isLight ? 0.95 : 0.75}
           />
         </mesh>
 
         {/* Orbital Glowing Wireframe Rings */}
         <mesh ref={ring1Ref} rotation={[Math.PI / 2.6, 0.2, 0]}>
-          <torusGeometry args={[2.18, 0.014, 16, 128]} />
-          <meshBasicMaterial color="#00F0FF" transparent opacity={0.55} />
+          <torusGeometry args={[2.18, isLight ? 0.022 : 0.014, 16, 128]} />
+          <meshBasicMaterial
+            color={isLight ? '#0369A1' : '#00F0FF'}
+            transparent
+            opacity={isLight ? 0.88 : 0.55}
+          />
         </mesh>
 
         <mesh ref={ring2Ref} rotation={[0.5, Math.PI / 3.2, 0.4]}>
-          <torusGeometry args={[2.55, 0.012, 16, 128]} />
-          <meshBasicMaterial color="#7B61FF" transparent opacity={0.5} />
+          <torusGeometry args={[2.55, isLight ? 0.02 : 0.012, 16, 128]} />
+          <meshBasicMaterial
+            color={isLight ? '#5B21B6' : '#7B61FF'}
+            transparent
+            opacity={isLight ? 0.82 : 0.5}
+          />
         </mesh>
 
         <mesh ref={ring3Ref} rotation={[-0.6, 0.4, 0.8]}>
-          <torusGeometry args={[2.92, 0.008, 12, 96]} />
-          <meshBasicMaterial color="#94A3B8" wireframe transparent opacity={0.28} />
+          <torusGeometry args={[2.92, isLight ? 0.012 : 0.008, 12, 96]} />
+          <meshBasicMaterial
+            color={isLight ? '#1E293B' : '#94A3B8'}
+            wireframe
+            transparent
+            opacity={isLight ? 0.52 : 0.28}
+          />
         </mesh>
       </Float>
     </group>
   )
 }
 
-function ParticleNebula() {
+function ParticleNebula({ theme }: { theme: Theme }) {
   const pointsRef = useRef<THREE.Points>(null)
+  const isLight = theme === 'light'
 
   const { positions, colors } = useMemo(() => {
     const count = 1100
     const pos = new Float32Array(count * 3)
     const col = new Float32Array(count * 3)
 
-    const cyan = new THREE.Color('#00F0FF')
-    const violet = new THREE.Color('#7B61FF')
-    const ice = new THREE.Color('#E2E8F0')
+    const c1 = new THREE.Color(isLight ? '#0369A1' : '#00F0FF')
+    const c2 = new THREE.Color(isLight ? '#5B21B6' : '#7B61FF')
+    const c3 = new THREE.Color(isLight ? '#334155' : '#E2E8F0')
 
     for (let i = 0; i < count; i++) {
-      // Deterministic pseudo-random distribution for clean hydration
       const seed1 = Math.sin(i * 12.9898) * 43758.5453
       const seed2 = Math.sin(i * 78.233) * 43758.5453
       const seed3 = Math.sin(i * 45.164) * 43758.5453
@@ -199,14 +235,14 @@ function ParticleNebula() {
       pos[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta) * 0.72
       pos[i * 3 + 2] = radius * Math.cos(phi) - 3.5
 
-      const pick = i % 3 === 0 ? cyan : i % 3 === 1 ? violet : ice
+      const pick = i % 3 === 0 ? c1 : i % 3 === 1 ? c2 : c3
       col[i * 3] = pick.r
       col[i * 3 + 1] = pick.g
       col[i * 3 + 2] = pick.b
     }
 
     return { positions: pos, colors: col }
-  }, [])
+  }, [isLight])
 
   useFrame((state, delta) => {
     if (!pointsRef.current) return
@@ -219,25 +255,27 @@ function ParticleNebula() {
   })
 
   return (
-    <points ref={pointsRef}>
+    <points ref={pointsRef} key={theme}>
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
         <bufferAttribute attach="attributes-color" args={[colors, 3]} />
       </bufferGeometry>
       <pointsMaterial
-        size={0.042}
+        size={isLight ? 0.058 : 0.042}
         vertexColors
         transparent
-        opacity={0.78}
+        opacity={isLight ? 0.85 : 0.78}
         sizeAttenuation
         depthWrite={false}
-        blending={THREE.AdditiveBlending}
+        blending={isLight ? THREE.NormalBlending : THREE.AdditiveBlending}
       />
     </points>
   )
 }
 
-export function HeroCanvas3D({ theme = 'dark' }: { theme?: 'dark' | 'light' }) {
+export function HeroCanvas3D({ theme = 'dark' }: { theme?: Theme }) {
+  const isLight = theme === 'light'
+
   return (
     <div className="absolute inset-0 z-0 overflow-hidden">
       <WebGLErrorBoundary>
@@ -250,51 +288,65 @@ export function HeroCanvas3D({ theme = 'dark' }: { theme?: 'dark' | 'light' }) {
             powerPreference: 'high-performance',
           }}
         >
-          <ambientLight intensity={theme === 'light' ? 0.8 : 0.45} />
-          <directionalLight position={[5, 6, 5]} intensity={1.4} color="#F8FAFC" />
-          <pointLight position={[4, 2, 4]} intensity={2.4} color="#00F0FF" distance={16} />
-          <pointLight position={[-4, -2, 3]} intensity={2.1} color="#7B61FF" distance={16} />
+          <ambientLight intensity={isLight ? 0.95 : 0.45} />
+          <directionalLight
+            position={[5, 6, 5]}
+            intensity={isLight ? 2.2 : 1.4}
+            color="#F8FAFC"
+          />
+          <pointLight
+            position={[4, 2, 4]}
+            intensity={isLight ? 3.2 : 2.4}
+            color={isLight ? '#0284C7' : '#00F0FF'}
+            distance={18}
+          />
+          <pointLight
+            position={[-4, -2, 3]}
+            intensity={isLight ? 2.8 : 2.1}
+            color={isLight ? '#6D28D9' : '#7B61FF'}
+            distance={18}
+          />
 
           {/* Procedural Lightformers — Zero external HDR downloads */}
           <Environment resolution={256}>
             <Lightformer
               form="ring"
-              intensity={2.4}
-              color="#00F0FF"
+              intensity={isLight ? 3.0 : 2.4}
+              color={isLight ? '#38BDF8' : '#00F0FF'}
               position={[4, 3, 4]}
               scale={6}
             />
             <Lightformer
               form="rect"
-              intensity={2.2}
-              color="#7B61FF"
+              intensity={isLight ? 2.6 : 2.2}
+              color={isLight ? '#8B5CF6' : '#7B61FF'}
               position={[-5, -2, 2]}
               scale={[8, 4, 1]}
             />
             <Lightformer
               form="circle"
-              intensity={1.8}
+              intensity={2.0}
               color="#FFFFFF"
               position={[0, 6, -3]}
               scale={5}
             />
           </Environment>
 
-          <LiquidGlassCore />
-          <ParticleNebula />
+          <LiquidGlassCore theme={theme} />
+          <ParticleNebula theme={theme} />
         </Canvas>
       </WebGLErrorBoundary>
 
-      {/* Subtle ambient depth vignette so foreground copy stays crystal-clear */}
-      {theme === 'dark' ? (
+      {/* Subtle ambient depth vignette — kept light on right side in Light Mode so 3D centerpiece pops */}
+      {isLight ? (
         <>
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#05070E]/40 via-transparent to-[#05070E]" />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#05070E]/80 via-[#05070E]/25 to-transparent lg:w-3/4" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F4F7FB]/25 via-transparent to-[#F4F7FB]/90" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F4F7FB]/75 via-[#F4F7FB]/20 to-transparent lg:w-3/5" />
         </>
       ) : (
         <>
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F4F7FB]/40 via-transparent to-[#F4F7FB]" />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F4F7FB]/85 via-[#F4F7FB]/35 to-transparent lg:w-3/4" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#05070E]/40 via-transparent to-[#05070E]" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#05070E]/80 via-[#05070E]/25 to-transparent lg:w-3/4" />
         </>
       )}
     </div>

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { GitHubIcon } from './GitHubIcon'
 import type { PortfolioProject } from '../data/projects'
+import { UI_COPY, useLanguage } from '../i18n'
 
 interface ProjectDetailModalProps {
   project: PortfolioProject | null
@@ -19,6 +20,8 @@ interface ProjectDetailModalProps {
 
 export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps) {
   const [activeIndex, setActiveIndex] = useState(0)
+  const { lang } = useLanguage()
+  const t = UI_COPY[lang].projects
 
   useEffect(() => {
     setActiveIndex(0)
@@ -177,7 +180,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 <div className="space-y-4 md:col-span-7">
                   <div>
                     <h3 className="font-display text-base font-semibold text-[#F8FAFC]">
-                      Project Overview
+                      {t.modalOverview}
                     </h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
                       {project.longDescription}
@@ -186,7 +189,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
 
                   <div>
                     <h3 className="font-display text-base font-semibold text-[#F8FAFC]">
-                      Verified Interactive Features
+                      {t.modalFeatures}
                     </h3>
                     <ul className="mt-2 space-y-2 text-sm text-slate-300">
                       {project.highlights.map((item) => (
@@ -205,7 +208,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                     <div className="flex items-center justify-between">
                       <span className="flex items-center gap-1.5 font-mono text-xs text-slate-400">
                         <Cpu className="h-3.5 w-3.5 text-[#00F0FF]" />
-                        COMPLEXITY
+                        {t.complexity}
                       </span>
                       <span className="font-mono text-xs font-semibold text-[#00F0FF]">
                         {project.complexityLabel} ({project.complexityScore}/5)
@@ -224,7 +227,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                       ))}
                     </div>
                     <p className="mt-3 text-xs leading-relaxed text-slate-300">
-                      <strong className="text-slate-100">Core Challenge:</strong>{' '}
+                      <strong className="text-slate-100">{t.modalChallenge}</strong>{' '}
                       {project.technicalChallenge}
                     </p>
                   </div>
@@ -233,7 +236,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                   <div className="rounded-2xl border border-white/10 bg-[#0B101E]/90 p-4">
                     <div className="flex items-center gap-1.5 font-mono text-xs text-slate-400">
                       <Layers className="h-3.5 w-3.5 text-[#7B61FF]" />
-                      ARCHITECTURE NOTES
+                      {t.modalArchitecture}
                     </div>
                     <p className="mt-2 text-xs leading-relaxed text-slate-300">
                       {project.architectureNotes}
@@ -243,7 +246,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                   {/* Tech Stack */}
                   <div className="rounded-2xl border border-white/10 bg-[#0B101E]/90 p-4">
                     <div className="font-mono text-xs text-slate-400">
-                      TECH STACK
+                      {t.modalTechStack}
                     </div>
                     <div className="mt-2.5 flex flex-wrap gap-1.5">
                       {project.techStack.map((tech) => (
@@ -269,7 +272,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-[#00F0FF]/40 hover:text-white sm:text-sm"
               >
                 <GitHubIcon className="h-4 w-4" />
-                <span>GitHub Repo</span>
+                <span>{t.githubRepo}</span>
               </a>
               <a
                 href={project.liveUrl}
@@ -277,7 +280,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl bg-[#00F0FF] px-5 py-2.5 text-xs font-semibold text-[#05070E] shadow-[0_0_20px_rgba(0,240,255,0.3)] transition hover:bg-[#33f3ff] sm:text-sm"
               >
-                <span>Live Demo</span>
+                <span>{t.liveDemo}</span>
                 <ExternalLink className="h-4 w-4" />
               </a>
             </div>

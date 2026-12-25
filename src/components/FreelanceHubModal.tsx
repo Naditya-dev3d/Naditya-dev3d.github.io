@@ -14,6 +14,7 @@ import {
   Wrench,
   X,
 } from 'lucide-react'
+import { UI_COPY, useLanguage } from '../i18n'
 import { GitHubIcon } from './GitHubIcon'
 
 interface FreelanceHubModalProps {
@@ -23,135 +24,173 @@ interface FreelanceHubModalProps {
 
 type Currency = 'IDR' | 'USD'
 
-const CAPABILITIES = [
-  {
-    title: 'Standard Landing Pages',
-    description:
-      'Clean, fast, responsive, and SEO-ready landing pages for businesses, personal brands, and product launches.',
-    icon: Rocket,
-  },
-  {
-    title: 'Full-Stack Web Applications',
-    description:
-      'Scalable web apps with custom dashboards, interactive tools, authentication, APIs, and databases.',
-    icon: Layers,
-  },
-  {
-    title: 'Interactive 3D & WebGL Websites',
-    description:
-      'Custom 3D/WebGL visuals, interactive scenes, and spatial UI that can be integrated into either a Landing Page or a Full-Stack Web App.',
-    icon: Box,
-  },
-  {
-    title: '100% Custom Websites',
-    description:
-      "Built completely from scratch based on the client's exact vision and requirements—never restricted by pre-made templates.",
-    icon: Code2,
-  },
-]
+const FALLBACK_USD_IDR_RATE = 16200
 
-const PACKAGES = [
+const CAPABILITY_ICONS = [Rocket, Layers, Box, Code2]
+
+interface PackageDef {
+  tier: string
+  name: string
+  minIDR?: number
+  maxIDR?: number
+  plus?: boolean
+  priceIDR: string
+  customLabel: { en: string; id: string }
+  complexity: string
+  timeline: { en: string; id: string }
+  popular: boolean
+  includes: { en: string[]; id: string[] }
+}
+
+const PACKAGES: PackageDef[] = [
   {
     tier: 'Tier 1',
     name: 'Starter Landing Page',
+    minIDR: 1_500_000,
+    maxIDR: 3_000_000,
     priceIDR: 'Rp 1.500.000 – Rp 3.000.000',
-    priceUSD: '$150 – $350',
+    customLabel: { en: '', id: '' },
     complexity: 'Low–Medium',
-    timeline: '3–5 Days',
+    timeline: { en: '3–5 Days', id: '3–5 Hari' },
     popular: false,
-    includes: [
-      'Custom 1-page responsive design',
-      'Smooth Framer Motion animations',
-      'SEO & speed optimization',
-      'WhatsApp / Email lead integration',
-      '2x minor revisions',
-    ],
+    includes: {
+      en: [
+        'Custom 1-page responsive design',
+        'Smooth Framer Motion animations',
+        'SEO & speed optimization',
+        'WhatsApp / Email lead integration',
+        '2x minor revisions',
+      ],
+      id: [
+        'Desain 1 halaman kustom & responsif',
+        'Animasi Framer Motion yang halus',
+        'Optimasi SEO & kecepatan muat',
+        'Integrasi lead WhatsApp / Email',
+        '2x revisi minor',
+      ],
+    },
   },
   {
     tier: 'Tier 2',
     name: 'Interactive 3D Website',
+    minIDR: 4_000_000,
+    maxIDR: 8_000_000,
     priceIDR: 'Rp 4.000.000 – Rp 8.000.000',
-    priceUSD: '$400 – $900',
+    customLabel: { en: '', id: '' },
     complexity: 'High (WebGL / Three.js)',
-    timeline: '1–2 Weeks',
+    timeline: { en: '1–2 Weeks', id: '1–2 Minggu' },
     popular: true,
-    includes: [
-      'Custom 3D Hero Centerpiece / Spatial UI / Scroll animations',
-      '60 FPS GPU optimization & mobile fallback',
-      'Custom branding & bespoke UI system',
-      'SEO, Open Graph & performance tuning',
-      '3x minor revisions',
-    ],
+    includes: {
+      en: [
+        'Custom 3D Hero Centerpiece / Spatial UI / Scroll animations',
+        '60 FPS GPU optimization & mobile fallback',
+        'Custom branding & bespoke UI system',
+        'SEO, Open Graph & performance tuning',
+        '3x minor revisions',
+      ],
+      id: [
+        '3D Hero Centerpiece / Spatial UI / Animasi scroll kustom',
+        'Optimasi GPU 60 FPS & fallback mobile',
+        'Branding kustom & sistem UI eksklusif',
+        'SEO, Open Graph & optimasi performa',
+        '3x revisi minor',
+      ],
+    },
   },
   {
     tier: 'Tier 3',
     name: 'Full-Stack Web App',
+    minIDR: 8_000_000,
+    maxIDR: 15_000_000,
+    plus: true,
     priceIDR: 'Rp 8.000.000 – Rp 15.000.000+',
-    priceUSD: '$900 – $2,000+',
+    customLabel: { en: '', id: '' },
     complexity: 'Very High (Frontend + Backend + DB)',
-    timeline: '2–4 Weeks',
+    timeline: { en: '2–4 Weeks', id: '2–4 Minggu' },
     popular: false,
-    includes: [
-      'Scalable full-stack architecture',
-      'Database & REST API integration',
-      'Interactive dashboards, calculators, or custom logic',
-      'User authentication & admin controls',
-      '3x minor revisions',
-    ],
+    includes: {
+      en: [
+        'Scalable full-stack architecture',
+        'Database & REST API integration',
+        'Interactive dashboards, calculators, or custom logic',
+        'User authentication & admin controls',
+        '3x minor revisions',
+      ],
+      id: [
+        'Arsitektur full-stack yang skalabel',
+        'Integrasi database & REST API',
+        'Dashboard interaktif, kalkulator, atau logika kustom',
+        'Autentikasi pengguna & kontrol admin',
+        '3x revisi minor',
+      ],
+    },
   },
   {
     tier: 'Tier 4',
     name: 'Custom / Agency Sub-Contract',
     priceIDR: 'Custom Quote (Fixed-Price)',
-    priceUSD: 'Custom Quote (Fixed-Price)',
+    customLabel: {
+      en: 'Custom Quote (Fixed-Price)',
+      id: 'Penawaran Kustom (Harga Tetap)',
+    },
     complexity: 'Tailored',
-    timeline: 'Flexible',
+    timeline: { en: 'Flexible', id: 'Fleksibel' },
     popular: false,
-    includes: [
-      'White-label frontend / 3D engineering for digital agencies',
-      'Complex interactive tools & WebGL prototypes',
-      'Dedicated milestone communication',
-      'Clean, maintainable TypeScript handoff',
-    ],
+    includes: {
+      en: [
+        'White-label frontend / 3D engineering for digital agencies',
+        'Complex interactive tools & WebGL prototypes',
+        'Dedicated milestone communication',
+        'Clean, maintainable TypeScript handoff',
+      ],
+      id: [
+        'Engineering frontend / 3D white-label untuk agensi digital',
+        'Alat interaktif kompleks & prototipe WebGL',
+        'Komunikasi milestone terstruktur',
+        'Serah terima kode TypeScript bersih & mudah dirawat',
+      ],
+    },
   },
 ]
 
-const PROCESS_STEPS = [
-  {
-    step: '01',
-    title: 'Discovery & Fixed Quote',
-    description:
-      'Discuss business goals, design references, and scope. Receive a clear roadmap & fixed price with zero hidden fees.',
-  },
-  {
-    step: '02',
-    title: '50% Deposit & Development',
-    description:
-      'Kickoff after 50% DP (or 30/40/30 for large apps) and content handoff. Regular live-preview progress updates.',
-  },
-  {
-    step: '03',
-    title: 'Live Preview & Revisions',
-    description:
-      'Test on a live staging link across desktop & mobile and request up to 3 rounds of minor revisions.',
-  },
-  {
-    step: '04',
-    title: '50% Final Payment & Full Handoff',
-    description:
-      'Deploy to your domain + transfer 100% Full Source Code (GitHub repo or ZIP) + short usage guide.',
-  },
+const JUMP_TAB_IDS = [
+  'hub-capabilities',
+  'hub-packages',
+  'hub-process',
+  'hub-guarantees',
 ]
 
-const JUMP_TABS = [
-  { id: 'hub-capabilities', label: 'Capabilities' },
-  { id: 'hub-packages', label: 'Packages & Pricing' },
-  { id: 'hub-process', label: '4-Step Process' },
-  { id: 'hub-guarantees', label: 'Guarantees' },
-]
+function formatUSD(amountIDR: number, rate: number): string {
+  const usd = Math.round(amountIDR / rate)
+  return `$${usd.toLocaleString('en-US')}`
+}
 
 export function FreelanceHubModal({ isOpen, onClose }: FreelanceHubModalProps) {
   const [currency, setCurrency] = useState<Currency>('IDR')
+  const [usdIdrRate, setUsdIdrRate] = useState<number>(FALLBACK_USD_IDR_RATE)
+  const [isLiveRate, setIsLiveRate] = useState(false)
+  const { lang } = useLanguage()
+  const t = UI_COPY[lang].hub
+
+  // Fetch real-world USD/IDR exchange rate so USD prices always match IDR prices accurately
+  useEffect(() => {
+    let active = true
+    fetch('https://open.er-api.com/v6/latest/USD')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const rate = data?.rates?.IDR
+        if (active && typeof rate === 'number' && rate > 10000 && rate < 30000) {
+          setUsdIdrRate(Math.round(rate))
+          setIsLiveRate(true)
+        }
+      })
+      .catch(() => {
+        // Fallback rate remains active cleanly
+      })
+    return () => {
+      active = false
+    }
+  }, [])
 
   useEffect(() => {
     if (!isOpen) return
@@ -173,6 +212,23 @@ export function FreelanceHubModal({ isOpen, onClose }: FreelanceHubModalProps) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
   }
+
+  const getPackagePrice = (pkg: PackageDef) => {
+    if (!pkg.minIDR || !pkg.maxIDR) {
+      return pkg.customLabel[lang] || pkg.priceIDR
+    }
+    if (currency === 'IDR') {
+      return pkg.priceIDR
+    }
+    return `${formatUSD(pkg.minIDR, usdIdrRate)} – ${formatUSD(pkg.maxIDR, usdIdrRate)}${pkg.plus ? '+' : ''}`
+  }
+
+  const maintenancePrice =
+    currency === 'IDR'
+      ? lang === 'id'
+        ? 'Rp 300.000/bln'
+        : 'Rp 300.000/mo'
+      : `${formatUSD(300_000, usdIdrRate)}/${lang === 'id' ? 'bln' : 'mo'}`
 
   return (
     <AnimatePresence>
@@ -207,14 +263,13 @@ export function FreelanceHubModal({ isOpen, onClose }: FreelanceHubModalProps) {
                 <div className="max-w-2xl">
                   <div className="mb-1.5 inline-flex items-center gap-2 font-mono text-xs text-[#00F0FF]">
                     <Sparkles className="h-3.5 w-3.5" />
-                    <span>FREELANCE SERVICES HUB • NADITYA MAHARDIKA</span>
+                    <span>{t.badge}</span>
                   </div>
                   <h2
                     id="freelance-hub-title"
                     className="font-display text-xl font-bold text-[#F8FAFC] sm:text-2xl"
                   >
-                    Custom-Built Websites &amp; Interactive 3D Experiences — Delivered
-                    Faster with AI-Accelerated Engineering.
+                    {t.headline}
                   </h2>
                 </div>
 
@@ -266,14 +321,14 @@ export function FreelanceHubModal({ isOpen, onClose }: FreelanceHubModalProps) {
 
               {/* Internal Quick-Jump Tabs */}
               <div className="mt-4 flex flex-wrap gap-2">
-                {JUMP_TABS.map((tab) => (
+                {JUMP_TAB_IDS.map((id, idx) => (
                   <button
-                    key={tab.id}
+                    key={id}
                     type="button"
-                    onClick={() => scrollToSection(tab.id)}
+                    onClick={() => scrollToSection(id)}
                     className="cursor-pointer rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 font-mono text-xs text-slate-300 transition hover:border-[#00F0FF]/40 hover:text-[#00F0FF]"
                   >
-                    {tab.label}
+                    {t.tabs[idx]}
                   </button>
                 ))}
               </div>
@@ -285,29 +340,32 @@ export function FreelanceHubModal({ isOpen, onClose }: FreelanceHubModalProps) {
               <section id="hub-capabilities">
                 <div className="mb-4 flex items-center justify-between">
                   <h3 className="font-display text-lg font-bold text-[#F8FAFC] sm:text-xl">
-                    Types of Websites I Build
+                    {t.capTitle}
                   </h3>
                   <span className="font-mono text-xs text-slate-400">
-                    01 // CAPABILITIES
+                    {t.capTag}
                   </span>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  {CAPABILITIES.map(({ title, description, icon: Icon }) => (
-                    <div
-                      key={title}
-                      className="rounded-2xl border border-white/10 bg-[#0B101E]/90 p-5 transition hover:border-[#00F0FF]/35"
-                    >
-                      <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#00F0FF]/25 bg-[#00F0FF]/10 text-[#00F0FF]">
-                        <Icon className="h-5 w-5" />
+                  {t.capabilities.map((cap, idx) => {
+                    const Icon = CAPABILITY_ICONS[idx]
+                    return (
+                      <div
+                        key={cap.title}
+                        className="rounded-2xl border border-white/10 bg-[#0B101E]/90 p-5 transition hover:border-[#00F0FF]/35"
+                      >
+                        <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#00F0FF]/25 bg-[#00F0FF]/10 text-[#00F0FF]">
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <h4 className="font-display text-base font-semibold text-[#F8FAFC]">
+                          {cap.title}
+                        </h4>
+                        <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+                          {cap.description}
+                        </p>
                       </div>
-                      <h4 className="font-display text-base font-semibold text-[#F8FAFC]">
-                        {title}
-                      </h4>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
-                        {description}
-                      </p>
-                    </div>
-                  ))}
+                    )
+                  })}
                 </div>
 
                 {/* AI Workflow Positioning Callout */}
@@ -317,13 +375,10 @@ export function FreelanceHubModal({ isOpen, onClose }: FreelanceHubModalProps) {
                   </div>
                   <div>
                     <span className="font-mono text-[11px] font-semibold tracking-wider text-[#00F0FF] uppercase">
-                      AI-Accelerated Development Workflow
+                      {t.aiCalloutLabel}
                     </span>
                     <p className="mt-0.5 text-xs leading-relaxed text-slate-200 sm:text-sm">
-                      All website services above are powered by modern AI coding
-                      tools &amp; AI-accelerated workflows—allowing faster
-                      development, cleaner iteration, and rapid delivery without
-                      compromising custom code quality.
+                      {t.aiCalloutText}
                     </p>
                   </div>
                 </div>
@@ -333,11 +388,17 @@ export function FreelanceHubModal({ isOpen, onClose }: FreelanceHubModalProps) {
               <section id="hub-packages">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-display text-lg font-bold text-[#F8FAFC] sm:text-xl">
-                    Transparent Service Packages &amp; Complexity Matrix
+                    {t.pkgTitle}
                   </h3>
-                  <span className="font-mono text-xs text-[#00F0FF]">
-                    Showing prices in {currency === 'IDR' ? 'Indonesian Rupiah (IDR)' : 'US Dollars (USD)'}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#00F0FF]">
+                    <span>
+                      {currency === 'IDR' ? t.showingIDR : t.showingUSD}
+                    </span>
+                    <span className="rounded-md border border-[#00F0FF]/25 bg-[#00F0FF]/10 px-2 py-0.5 text-[11px]">
+                      {isLiveRate ? 'Live' : 'Est.'} $1 ≈ Rp{' '}
+                      {usdIdrRate.toLocaleString('id-ID')}
+                    </span>
+                  </div>
                 </div>
 
                 <div className="grid gap-4 lg:grid-cols-2">
@@ -352,7 +413,7 @@ export function FreelanceHubModal({ isOpen, onClose }: FreelanceHubModalProps) {
                     >
                       {pkg.popular && (
                         <span className="absolute top-4 right-4 rounded-full bg-[#00F0FF] px-3 py-0.5 font-mono text-[11px] font-bold text-[#05070E]">
-                          MOST POPULAR
+                          {t.popularBadge}
                         </span>
                       )}
 
@@ -364,20 +425,20 @@ export function FreelanceHubModal({ isOpen, onClose }: FreelanceHubModalProps) {
                           {pkg.name}
                         </h4>
                         <div className="mt-2 font-display text-xl font-bold text-[#00F0FF] sm:text-2xl">
-                          {currency === 'IDR' ? pkg.priceIDR : pkg.priceUSD}
+                          {getPackagePrice(pkg)}
                         </div>
 
                         <div className="mt-3 flex flex-wrap gap-2 font-mono text-[11px]">
                           <span className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-slate-200">
-                            Complexity: {pkg.complexity}
+                            {t.complexityLabel} {pkg.complexity}
                           </span>
                           <span className="rounded-md border border-[#7B61FF]/30 bg-[#7B61FF]/10 px-2.5 py-1 text-violet-200">
-                            Timeline: {pkg.timeline}
+                            {t.timelineLabel} {pkg.timeline[lang]}
                           </span>
                         </div>
 
                         <ul className="mt-4 space-y-2 text-sm text-slate-300">
-                          {pkg.includes.map((item) => (
+                          {pkg.includes[lang].map((item) => (
                             <li key={item} className="flex items-start gap-2">
                               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00F0FF]" />
                               <span>{item}</span>
@@ -391,9 +452,8 @@ export function FreelanceHubModal({ isOpen, onClose }: FreelanceHubModalProps) {
 
                 {/* Explicit Ownership Note */}
                 <div className="mt-4 rounded-xl border border-[#00F0FF]/20 bg-[#00F0FF]/5 px-4 py-3 text-xs leading-relaxed text-slate-200 sm:text-sm">
-                  <strong className="text-[#00F0FF]">100% Client Ownership Note:</strong>{' '}
-                  Domain &amp; hosting are registered directly under the client&apos;s
-                  name for complete, permanent ownership with zero lock-in.
+                  <strong className="text-[#00F0FF]">{t.ownershipTitle}</strong>{' '}
+                  {t.ownershipText}
                 </div>
               </section>
 
@@ -401,15 +461,15 @@ export function FreelanceHubModal({ isOpen, onClose }: FreelanceHubModalProps) {
               <section id="hub-process">
                 <div className="mb-4 flex items-center justify-between">
                   <h3 className="font-display text-lg font-bold text-[#F8FAFC] sm:text-xl">
-                    How We Work — 4-Step Transparent Process
+                    {t.processTitle}
                   </h3>
                   <span className="font-mono text-xs text-slate-400">
-                    03 // WORKFLOW
+                    {t.processTag}
                   </span>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  {PROCESS_STEPS.map((item) => (
+                  {t.processSteps.map((item) => (
                     <div
                       key={item.step}
                       className="rounded-2xl border border-white/10 bg-[#0B101E]/85 p-4"
@@ -432,10 +492,10 @@ export function FreelanceHubModal({ isOpen, onClose }: FreelanceHubModalProps) {
               <section id="hub-guarantees">
                 <div className="mb-4 flex items-center justify-between">
                   <h3 className="font-display text-lg font-bold text-[#F8FAFC] sm:text-xl">
-                    Client Guarantees &amp; Post-Launch Support
+                    {t.guaranteesTitle}
                   </h3>
                   <span className="font-mono text-xs text-slate-400">
-                    04 // ASSURANCE
+                    {t.guaranteesTag}
                   </span>
                 </div>
 
@@ -443,36 +503,30 @@ export function FreelanceHubModal({ isOpen, onClose }: FreelanceHubModalProps) {
                   <div className="rounded-2xl border border-white/10 bg-[#0B101E]/85 p-5">
                     <Code2 className="h-5 w-5 text-[#00F0FF]" />
                     <h4 className="mt-3 font-display text-base font-semibold text-[#F8FAFC]">
-                      100% Source Code Ownership
+                      {t.g1Title}
                     </h4>
-                    <p className="mt-1.5 text-sm text-slate-300">
-                      No platform lock-in or monthly builder traps. Full GitHub
-                      repository or ZIP handoff upon completion.
-                    </p>
+                    <p className="mt-1.5 text-sm text-slate-300">{t.g1Desc}</p>
                   </div>
 
                   <div className="rounded-2xl border border-white/10 bg-[#0B101E]/85 p-5">
                     <ShieldCheck className="h-5 w-5 text-emerald-400" />
                     <h4 className="mt-3 font-display text-base font-semibold text-[#F8FAFC]">
-                      30-Day Bug-Free Technical Warranty
+                      {t.g2Title}
                     </h4>
-                    <p className="mt-1.5 text-sm text-slate-300">
-                      Free bug, layout, and performance fixes for 30 days after
-                      launch so your site runs smoothly.
-                    </p>
+                    <p className="mt-1.5 text-sm text-slate-300">{t.g2Desc}</p>
                   </div>
 
                   <div className="rounded-2xl border border-white/10 bg-[#0B101E]/85 p-5">
                     <Wrench className="h-5 w-5 text-[#7B61FF]" />
                     <h4 className="mt-3 font-display text-base font-semibold text-[#F8FAFC]">
-                      Optional Maintenance Plan
+                      {t.g3Title}
                     </h4>
                     <p className="mt-1.5 text-sm text-slate-300">
-                      Starting from{' '}
+                      {t.g3Prefix}{' '}
                       <strong className="text-[#00F0FF]">
-                        {currency === 'IDR' ? 'Rp 300.000/mo' : '$30/mo'}
+                        {maintenancePrice}
                       </strong>{' '}
-                      for content updates, backups, and performance monitoring.
+                      {t.g3Suffix}
                     </p>
                   </div>
                 </div>
@@ -483,8 +537,7 @@ export function FreelanceHubModal({ isOpen, onClose }: FreelanceHubModalProps) {
             <div className="shrink-0 border-t border-white/10 bg-[#070B16]/95 px-5 py-4 sm:px-8">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="text-xs text-slate-400 sm:text-sm">
-                  Ready to start? Reach out directly for a free discovery chat &amp;
-                  fixed quote.
+                  {t.footerPrompt}
                 </p>
                 <div className="flex flex-wrap items-center gap-2.5">
                   <a
@@ -495,7 +548,7 @@ export function FreelanceHubModal({ isOpen, onClose }: FreelanceHubModalProps) {
                     className="inline-flex items-center gap-2 rounded-xl bg-[#00F0FF] px-4 py-2.5 text-xs font-semibold text-[#05070E] transition hover:bg-[#33f3ff] sm:text-sm"
                   >
                     <Mail className="h-4 w-4" />
-                    <span>Email Me (Gmail)</span>
+                    <span>{t.emailBtn}</span>
                   </a>
                   <a
                     id="hub-whatsapp-cta"
@@ -505,7 +558,7 @@ export function FreelanceHubModal({ isOpen, onClose }: FreelanceHubModalProps) {
                     className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-4 py-2.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25 sm:text-sm"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    <span>Chat on WhatsApp</span>
+                    <span>{t.waBtn}</span>
                   </a>
                   <a
                     id="hub-github-cta"
@@ -515,7 +568,7 @@ export function FreelanceHubModal({ isOpen, onClose }: FreelanceHubModalProps) {
                     className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-[#00F0FF]/40 hover:text-white sm:text-sm"
                   >
                     <GitHubIcon className="h-4 w-4" />
-                    <span>View GitHub Profile</span>
+                    <span>{t.ghBtn}</span>
                   </a>
                 </div>
               </div>

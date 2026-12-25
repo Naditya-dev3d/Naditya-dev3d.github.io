@@ -7,6 +7,7 @@ import { Navbar } from './components/Navbar'
 import { ProjectDetailModal } from './components/ProjectDetailModal'
 import { ProjectsSection } from './components/ProjectsSection'
 import type { PortfolioProject } from './data/projects'
+import { LanguageProvider, type Lang } from './i18n'
 
 type Theme = 'dark' | 'light'
 
@@ -15,6 +16,11 @@ export function App() {
     if (typeof window === 'undefined') return 'dark'
     const saved = window.localStorage.getItem('naditya-theme')
     return saved === 'light' ? 'light' : 'dark'
+  })
+  const [lang, setLang] = useState<Lang>(() => {
+    if (typeof window === 'undefined') return 'en'
+    const saved = window.localStorage.getItem('naditya-lang')
+    return saved === 'id' ? 'id' : 'en'
   })
   const [isFreelanceHubOpen, setIsFreelanceHubOpen] = useState(false)
   const [selectedProject, setSelectedProject] =
@@ -27,39 +33,50 @@ export function App() {
     window.localStorage.setItem('naditya-theme', theme)
   }, [theme])
 
+  useEffect(() => {
+    document.documentElement.lang = lang
+    window.localStorage.setItem('naditya-lang', lang)
+  }, [lang])
+
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
   }
 
   return (
-    <div className="relative min-h-screen bg-[#05070E] text-[#F8FAFC] transition-colors duration-300">
-      <Navbar
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        onOpenFreelanceHub={() => setIsFreelanceHubOpen(true)}
-      />
-
-      <main>
-        <HeroSection
+    <LanguageProvider lang={lang} setLang={setLang}>
+      <div className="relative min-h-screen bg-[#05070E] text-[#F8FAFC] transition-colors duration-300">
+        <Navbar
           theme={theme}
+          onToggleTheme={toggleTheme}
           onOpenFreelanceHub={() => setIsFreelanceHubOpen(true)}
         />
-        <ProjectsSection onSelectProject={(project) => setSelectedProject(project)} />
-        <ArsenalSection />
-      </main>
 
-      <FooterSection onOpenFreelanceHub={() => setIsFreelanceHubOpen(true)} />
+        <main>
+          <HeroSection
+            theme={theme}
+            onOpenFreelanceHub={() => setIsFreelanceHubOpen(true)}
+          />
+          <ProjectsSection
+            onSelectProject={(project) => setSelectedProject(project)}
+          />
+          <ArsenalSection />
+        </main>
 
-      {/* Interactive Modals */}
-      <FreelanceHubModal
-        isOpen={isFreelanceHubOpen}
-        onClose={() => setIsFreelanceHubOpen(false)}
-      />
-      <ProjectDetailModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
-    </div>
+        <FooterSection
+          onOpenFreelanceHub={() => setIsFreelanceHubOpen(true)}
+        />
+
+        {/* Interactive Modals */}
+        <FreelanceHubModal
+          isOpen={isFreelanceHubOpen}
+          onClose={() => setIsFreelanceHubOpen(false)}
+        />
+        <ProjectDetailModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      </div>
+    </LanguageProvider>
   )
 }
 
