@@ -182,54 +182,88 @@ html.light .text-slate-500 {
 
 html.light .text-\[\#00F0FF\],
 html.light .text-cyan-200 {
-  color: #0284C7 !important;
+  color: #0F3D91 !important;
 }
 
 html.light .text-violet-200,
 html.light .text-violet-300 {
-  color: #6D28D9 !important;
+  color: #4C1D95 !important;
 }
 
 html.light .text-emerald-200,
 html.light .text-emerald-300 {
-  color: #047857 !important;
+  color: #065F46 !important;
 }
 
 html.light .text-amber-200 {
-  color: #B45309 !important;
+  color: #92400E !important;
+}
+
+/* Darken cyan accent blocks, badges & borders in Light Mode for crisp contrast */
+html.light .bg-\[\#00F0FF\]\/5,
+html.light .bg-\[\#00F0FF\]\/8,
+html.light .bg-\[\#00F0FF\]\/10,
+html.light .bg-\[\#00F0FF\]\/12,
+html.light .bg-\[\#00F0FF\]\/15 {
+  background-color: rgba(15, 41, 92, 0.1) !important;
+}
+
+html.light .border-\[\#00F0FF\]\/20,
+html.light .border-\[\#00F0FF\]\/25,
+html.light .border-\[\#00F0FF\]\/30,
+html.light .border-\[\#00F0FF\]\/55 {
+  border-color: rgba(15, 61, 145, 0.35) !important;
+}
+
+html.light .from-\[\#00F0FF\] {
+  --tw-gradient-from: #0F295C !important;
+}
+
+html.light .to-\[\#7B61FF\] {
+  --tw-gradient-to: #4C1D95 !important;
+}
+
+html.light .freelance-pill-border {
+  background: linear-gradient(120deg, #0F295C, #4C1D95, #0369A1);
+  background-size: 220% 220%;
 }
 
 html.light .border-white\/10,
 html.light .border-white\/12,
 html.light .border-white\/15,
 html.light .border-white\/20 {
-  border-color: rgba(15, 23, 42, 0.12) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
 }
 
 html.light .bg-white\/5,
 html.light .bg-white\/\[0\.03\] {
-  background-color: rgba(15, 23, 42, 0.04) !important;
+  background-color: rgba(15, 23, 42, 0.05) !important;
 }
 
 html.light .bg-white\/10 {
-  background-color: rgba(15, 23, 42, 0.1) !important;
+  background-color: rgba(15, 23, 42, 0.12) !important;
 }
 
-/* Keep primary cyan buttons crisp with dark text */
+/* Primary accent buttons & active toggles in deep sapphire navy */
 html.light .bg-\[\#00F0FF\] {
-  background-color: #0284C7 !important;
+  background-color: #0F295C !important;
   color: #FFFFFF !important;
 }
 
 html.light .bg-\[\#00F0FF\]:hover {
-  background-color: #0369A1 !important;
+  background-color: #1E3A8A !important;
 }
 
 /* Keep overlay controls on dark screenshots readable */
 html.light .bg-\[\#05070E\]\/80,
 html.light .bg-\[\#05070E\]\/75 {
-  background-color: rgba(15, 23, 42, 0.82) !important;
+  background-color: rgba(15, 23, 42, 0.86) !important;
   color: #F8FAFC !important;
+}
+
+html.light ::selection {
+  background-color: rgba(15, 41, 92, 0.25);
+  color: #0F172A;
 }
 
 html.light ::-webkit-scrollbar-track {
@@ -237,6 +271,6 @@ html.light ::-webkit-scrollbar-track {
 }
 
 html.light ::-webkit-scrollbar-thumb {
-  background: rgba(15, 23, 42, 0.22);
+  background: rgba(15, 23, 42, 0.28);
 }
 
