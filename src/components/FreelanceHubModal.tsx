@@ -72,7 +72,7 @@ const PACKAGES: PackageDef[] = [
   },
   {
     tier: 'Tier 2',
-    name: 'Interactive 3D Website',
+    name: 'Interactive 3D Website (Landing Page / Full Site)',
     minIDR: 4_000_000,
     maxIDR: 8_000_000,
     priceIDR: 'Rp 4.000.000 – Rp 8.000.000',
@@ -82,18 +82,18 @@ const PACKAGES: PackageDef[] = [
     popular: true,
     includes: {
       en: [
+        'Available for both Interactive 3D Landing Pages & Full Multi-Page Websites',
         'Custom 3D Hero Centerpiece / Spatial UI / Scroll animations',
         '60 FPS GPU optimization & mobile fallback',
         'Custom branding & bespoke UI system',
-        'SEO, Open Graph & performance tuning',
-        '3x minor revisions',
+        'SEO, Open Graph & performance tuning + 3x minor revisions',
       ],
       id: [
+        'Tersedia untuk Landing Page 3D Interaktif maupun Website Penuh (Multi-Halaman)',
         '3D Hero Centerpiece / Spatial UI / Animasi scroll kustom',
         'Optimasi GPU 60 FPS & fallback mobile',
         'Branding kustom & sistem UI eksklusif',
-        'SEO, Open Graph & optimasi performa',
-        '3x revisi minor',
+        'SEO, Open Graph & optimasi performa + 3x revisi minor',
       ],
     },
   },
