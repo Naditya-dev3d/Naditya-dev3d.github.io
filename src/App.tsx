@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { AmbientSpace3D } from './components/AmbientSpace3D'
 import { ArsenalSection } from './components/ArsenalSection'
 import { FooterSection } from './components/FooterSection'
 import { FreelanceHubModal } from './components/FreelanceHubModal'
@@ -45,13 +46,16 @@ export function App() {
   return (
     <LanguageProvider lang={lang} setLang={setLang}>
       <div className="relative min-h-screen bg-[#05070E] text-[#F8FAFC] transition-colors duration-300">
+        {/* Scroll-Reactive Floating 3D Elements & Particles Across Entire Page */}
+        <AmbientSpace3D theme={theme} />
+
         <Navbar
           theme={theme}
           onToggleTheme={toggleTheme}
           onOpenFreelanceHub={() => setIsFreelanceHubOpen(true)}
         />
 
-        <main>
+        <main className="relative z-10">
           <HeroSection
             theme={theme}
             onOpenFreelanceHub={() => setIsFreelanceHubOpen(true)}
@@ -62,9 +66,11 @@ export function App() {
           <ArsenalSection />
         </main>
 
-        <FooterSection
-          onOpenFreelanceHub={() => setIsFreelanceHubOpen(true)}
-        />
+        <div className="relative z-10">
+          <FooterSection
+            onOpenFreelanceHub={() => setIsFreelanceHubOpen(true)}
+          />
+        </div>
 
         {/* Interactive Modals */}
         <FreelanceHubModal
