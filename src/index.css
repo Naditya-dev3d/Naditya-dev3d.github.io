@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #05070E;
+  --color-obsidian-card: #0B101E;
+  --color-cyan-neon: #00F0FF;
+  --color-violet-neon: #7B61FF;
+  --color-slate-crisp: #F8FAFC;
+}
+
+@layer base {
+  html {
+    background-color: #05070E;
+    color: #F8FAFC;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #05070E;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 240, 255, 0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 85% 30%, rgba(123, 97, 255, 0.07), transparent);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom Glassmorphism & Spatial UI Utilities */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(11, 16, 30, 0.82), rgba(7, 11, 22, 0.68));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow:
+    0 20px 50px -20px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-panel-hover {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(0, 240, 255, 0.35);
+  box-shadow:
+    0 24px 60px -18px rgba(0, 240, 255, 0.16),
+    0 0 0 1px rgba(0, 240, 255, 0.15),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Animated Gradient Pill Border for Freelance Services CTA */
+@keyframes borderFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.freelance-pill-border {
+  position: relative;
+  background: linear-gradient(120deg, #00F0FF, #7B61FF, #00F0FF);
+  background-size: 220% 220%;
+  animation: borderFlow 4.5s ease infinite;
+}
+
+.freelance-pill-inner {
+  background: linear-gradient(135deg, rgba(8, 14, 28, 0.94), rgba(14, 18, 38, 0.92));
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05070E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.45);
+}
