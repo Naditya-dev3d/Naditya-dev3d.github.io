@@ -58,8 +58,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       { name: 'CSS3', tone: 'cyan' },
       { name: 'i18n (ID/EN)', tone: 'emerald' },
     ],
-    liveUrl: 'https://rayderimut.github.io/GymCalc/',
-    repoUrl: 'https://github.com/rayderimut/GymCalc',
+    liveUrl: 'https://naditya-dev3d.github.io/GymCalc/',
+    repoUrl: 'https://github.com/Naditya-dev3d/GymCalc',
     screenshots: [
       {
         src: '/assets/projects/gymcalc-1.png',
@@ -118,8 +118,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       { name: 'Report Export', tone: 'emerald' },
       { name: 'i18n (ID/EN)', tone: 'emerald' },
     ],
-    liveUrl: 'https://rayderimut.github.io/HealtTrack/',
-    repoUrl: 'https://github.com/rayderimut/HealtTrack',
+    liveUrl: 'https://naditya-dev3d.github.io/HealtTrack/',
+    repoUrl: 'https://github.com/Naditya-dev3d/HealtTrack',
     screenshots: [
       {
         src: '/assets/projects/healthtrack-1.png',
@@ -177,8 +177,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       { name: 'CSS3 Themes', tone: 'cyan' },
       { name: 'i18n (ID/EN)', tone: 'emerald' },
     ],
-    liveUrl: 'https://rayderimut.github.io/Web_Chess/',
-    repoUrl: 'https://github.com/rayderimut/Web_Chess',
+    liveUrl: 'https://naditya-dev3d.github.io/Web_Chess/',
+    repoUrl: 'https://github.com/Naditya-dev3d/Web_Chess',
     screenshots: [
       {
         src: '/assets/projects/webchess-1.png',
