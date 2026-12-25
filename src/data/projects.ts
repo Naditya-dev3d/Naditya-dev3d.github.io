@@ -63,15 +63,27 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     screenshots: [
       {
         src: '/assets/projects/gymcalc-1.png',
-        caption: 'Hero section with interactive Three.js 3D dumbbell showcase and live metric summary cards (Light Mode).',
+        caption: 'Hero section with interactive Three.js 3D dumbbell showcase and live metric summary cards (Light Mode, EN).',
       },
       {
         src: '/assets/projects/gymcalc-2.png',
-        caption: 'Body Composition Calculator with 360° Real-Time 3D Proportion Silhouette, arc gauges, and macro planner (Dark Mode).',
+        caption: 'Hero & 3D Interactive Dumbbell Stage in Dark Mode with instant unit & language toggles (EN).',
       },
       {
         src: '/assets/projects/gymcalc-3.png',
-        caption: 'Extra Training Tools featuring cascading 1RM Calculator with equipment guide and Daily Water Intake estimator.',
+        caption: 'Body Composition Calculator with 360° Real-Time 3D Proportion Silhouette and BMI/Body Fat arc gauges (EN).',
+      },
+      {
+        src: '/assets/projects/gymcalc-4.png',
+        caption: 'Goal Planner & Macros (Cutting, Maintain, Bulking) paired with image/document export and local history (EN).',
+      },
+      {
+        src: '/assets/projects/gymcalc-5.png',
+        caption: 'Extra Training Tools featuring cascading 1RM Calculator, Equipment Usage Guide, and 65%–95% training zones (EN).',
+      },
+      {
+        src: '/assets/projects/gymcalc-6.png',
+        caption: 'Daily Water Intake Calculator with environment sweat adjustments and Scientific Formulas / FAQ section (EN).',
       },
     ],
     featured: true,
@@ -111,15 +123,27 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     screenshots: [
       {
         src: '/assets/projects/healthtrack-1.png',
-        caption: 'Hero overview with Session Summary card, Demo Data trigger, and bilingual ID/EN + unit preferences bar.',
+        caption: 'Hero overview with Session Summary card, Demo Data trigger, and bilingual EN/ID + unit preferences bar (EN).',
       },
       {
         src: '/assets/projects/healthtrack-2.png',
-        caption: 'Deep Check Calculator & Health Analysis Result with radial Health Score gauge, BMI/hydration cards, and export controls.',
+        caption: 'Deep Check Health Calculator with WHO/Asia-Pacific BMI switch, daily inputs, profile, and advanced biometrics (EN).',
       },
       {
         src: '/assets/projects/healthtrack-3.png',
-        caption: 'Daily Target Progress bar chart, 6-axis Wellness Balance Radar, and real-time What-If habit simulator.',
+        caption: 'Health Analysis Result featuring radial Health Score gauge, BMI & hydration targets, breakdown, and Top 3 Priority Actions (EN).',
+      },
+      {
+        src: '/assets/projects/healthtrack-4.png',
+        caption: 'Personal Body & Nutrition Metrics showing BMR, TDEE, daily macronutrients, body composition, and Current vs Ideal table (EN).',
+      },
+      {
+        src: '/assets/projects/healthtrack-5.png',
+        caption: 'Interactive Visualizations: Daily Target Progress bar chart, 6-axis Wellness Balance Radar, and live What-If simulator (EN).',
+      },
+      {
+        src: '/assets/projects/healthtrack-6.png',
+        caption: 'Quick Wellness Tools featuring 90-minute sleep-cycle Ideal Bedtime Calculator and 4-question Quick Stress Check (EN).',
       },
     ],
   },
@@ -158,15 +182,27 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     screenshots: [
       {
         src: '/assets/projects/webchess-1.png',
-        caption: 'Main three-column chess workspace in Dark theme with Game Setup, interactive 8×8 board, Move History, and Clocks.',
+        caption: 'Main three-column chess workspace in Dark theme with Game Setup, interactive 8×8 board, Move History, and Clocks (EN).',
       },
       {
         src: '/assets/projects/webchess-2.png',
-        caption: 'Active VS AI match (Medium difficulty) displaying last-move highlights, live Hint overlay, algebraic history, and ticking clocks.',
+        caption: 'Active VS AI match displaying opening moves, last-move square highlights, and algebraic move history (EN).',
       },
       {
         src: '/assets/projects/webchess-3.png',
-        caption: 'Light theme with English (EN) localization, Training mode active, and flipped Black-at-bottom board perspective.',
+        caption: 'Built-in Hint overlay highlighting recommended move with green indicators and non-blocking toast notification (EN).',
+      },
+      {
+        src: '/assets/projects/webchess-4.png',
+        caption: 'Interactive How-to-Play help modal explaining click-to-move controls and Local, VS AI, and Training modes (EN).',
+      },
+      {
+        src: '/assets/projects/webchess-5.png',
+        caption: 'Light theme with Training mode active and flipped Black-at-bottom board perspective (EN).',
+      },
+      {
+        src: '/assets/projects/webchess-6.png',
+        caption: 'Light theme Local pass-and-play match with active dual 05:00 countdown clocks and algebraic move history (EN).',
       },
     ],
   },

@@ -237,7 +237,7 @@ function ParticleNebula() {
   )
 }
 
-export function HeroCanvas3D() {
+export function HeroCanvas3D({ theme = 'dark' }: { theme?: 'dark' | 'light' }) {
   return (
     <div className="absolute inset-0 z-0 overflow-hidden">
       <WebGLErrorBoundary>
@@ -250,7 +250,7 @@ export function HeroCanvas3D() {
             powerPreference: 'high-performance',
           }}
         >
-          <ambientLight intensity={0.45} />
+          <ambientLight intensity={theme === 'light' ? 0.8 : 0.45} />
           <directionalLight position={[5, 6, 5]} intensity={1.4} color="#F8FAFC" />
           <pointLight position={[4, 2, 4]} intensity={2.4} color="#00F0FF" distance={16} />
           <pointLight position={[-4, -2, 3]} intensity={2.1} color="#7B61FF" distance={16} />
@@ -286,8 +286,17 @@ export function HeroCanvas3D() {
       </WebGLErrorBoundary>
 
       {/* Subtle ambient depth vignette so foreground copy stays crystal-clear */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#05070E]/40 via-transparent to-[#05070E]" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#05070E]/80 via-[#05070E]/25 to-transparent lg:w-3/4" />
+      {theme === 'dark' ? (
+        <>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#05070E]/40 via-transparent to-[#05070E]" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#05070E]/80 via-[#05070E]/25 to-transparent lg:w-3/4" />
+        </>
+      ) : (
+        <>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F4F7FB]/40 via-transparent to-[#F4F7FB]" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F4F7FB]/85 via-[#F4F7FB]/35 to-transparent lg:w-3/4" />
+        </>
+      )}
     </div>
   )
 }

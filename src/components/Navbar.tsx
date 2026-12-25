@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, Sparkles, X } from 'lucide-react'
+import { Menu, Moon, Sparkles, Sun, X } from 'lucide-react'
 
 interface NavbarProps {
+  theme: 'dark' | 'light'
+  onToggleTheme: () => void
   onOpenFreelanceHub: () => void
 }
 
@@ -13,7 +15,7 @@ const NAV_LINKS = [
   { label: 'About', href: '#about' },
 ]
 
-export function Navbar({ onOpenFreelanceHub }: NavbarProps) {
+export function Navbar({ theme, onToggleTheme, onOpenFreelanceHub }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
@@ -54,8 +56,23 @@ export function Navbar({ onOpenFreelanceHub }: NavbarProps) {
           ))}
         </div>
 
-        {/* Right: Primary Highlighted Freelance Services Pill Button */}
+        {/* Right: Theme Toggle + Primary Highlighted Freelance Services Pill Button */}
         <div className="flex shrink-0 items-center gap-2">
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition hover:border-[#00F0FF]/50 hover:text-[#00F0FF] sm:h-10 sm:w-10"
+          >
+            {theme === 'dark' ? (
+              <Sun className="h-4 w-4 text-amber-300" />
+            ) : (
+              <Moon className="h-4 w-4 text-sky-600" />
+            )}
+          </button>
+
           <button
             id="nav-freelance-services-btn"
             type="button"
@@ -74,7 +91,7 @@ export function Navbar({ onOpenFreelanceHub }: NavbarProps) {
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-200 transition hover:border-[#00F0FF]/40 hover:text-[#00F0FF] md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-200 transition hover:border-[#00F0FF]/40 hover:text-[#00F0FF] md:hidden"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

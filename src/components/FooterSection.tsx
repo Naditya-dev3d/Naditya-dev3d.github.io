@@ -48,11 +48,13 @@ export function FooterSection({ onOpenFreelanceHub }: FooterSectionProps) {
 
             <div className="flex flex-wrap items-center gap-2.5">
               <a
-                href="mailto:nadityamahardika089@gmail.com?subject=Project%20Inquiry%20-%20Custom%20Website"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=nadityamahardika089@gmail.com&su=Project%20Inquiry%20-%20Custom%20Website"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-medium text-slate-200 transition hover:border-[#00F0FF]/40 hover:text-white"
               >
                 <Mail className="h-4 w-4 text-[#00F0FF]" />
-                <span>Email</span>
+                <span>Gmail</span>
               </a>
               <a
                 href="https://wa.me/6285861522495?text=Hi%20Naditya,%20I%27m%20interested%20in%20your%20web%20development%20services."

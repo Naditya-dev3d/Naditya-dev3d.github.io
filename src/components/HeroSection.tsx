@@ -3,6 +3,7 @@ import { ArrowDownRight, Layers, ShieldCheck, Sparkles, Zap } from 'lucide-react
 import { HeroCanvas3D } from './HeroCanvas3D'
 
 interface HeroSectionProps {
+  theme: 'dark' | 'light'
   onOpenFreelanceHub: () => void
 }
 
@@ -13,14 +14,14 @@ const QUICK_STATS = [
   { label: '30-Day Warranty', icon: ShieldCheck },
 ]
 
-export function HeroSection({ onOpenFreelanceHub }: HeroSectionProps) {
+export function HeroSection({ theme, onOpenFreelanceHub }: HeroSectionProps) {
   return (
     <section
       id="overview"
       className="relative flex min-h-screen items-center overflow-hidden pt-32 pb-16 sm:pt-36 sm:pb-24"
     >
       {/* Full-Viewport Procedural 3D Canvas */}
-      <HeroCanvas3D />
+      <HeroCanvas3D theme={theme} />
 
       {/* Foreground Hero Content */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">

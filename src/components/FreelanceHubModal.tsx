@@ -489,11 +489,13 @@ export function FreelanceHubModal({ isOpen, onClose }: FreelanceHubModalProps) {
                 <div className="flex flex-wrap items-center gap-2.5">
                   <a
                     id="hub-email-cta"
-                    href="mailto:nadityamahardika089@gmail.com?subject=Project%20Inquiry%20-%20Custom%20Website"
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=nadityamahardika089@gmail.com&su=Project%20Inquiry%20-%20Custom%20Website"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-xl bg-[#00F0FF] px-4 py-2.5 text-xs font-semibold text-[#05070E] transition hover:bg-[#33f3ff] sm:text-sm"
                   >
                     <Mail className="h-4 w-4" />
-                    <span>Email Me</span>
+                    <span>Email Me (Gmail)</span>
                   </a>
                   <a
                     id="hub-whatsapp-cta"
