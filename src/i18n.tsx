@@ -165,32 +165,32 @@ export const UI_COPY = {
       ownershipTitle: '100% Client Ownership Note:',
       ownershipText:
         "Domain & hosting are registered directly under the client's name for complete, permanent ownership with zero lock-in.",
-      processTitle: 'How We Work — 4-Step Transparent Process',
+      processTitle: 'Workflow — 4-Step Transparent Process',
       processTag: '03 // WORKFLOW',
       processSteps: [
         {
           step: '01',
           title: 'Discovery & Fixed Quote',
           description:
-            'Discuss business goals, design references, and scope. Receive a clear roadmap & fixed price with zero hidden fees.',
+            'Discuss your business goals, visual references, and required features. You will receive a clear scope of work, timeline estimate, and fixed price with zero hidden fees.',
         },
         {
           step: '02',
-          title: '50% Deposit & Development',
+          title: 'Design & Development',
           description:
-            'Kickoff after 50% DP (or 30/40/30 for large apps) and content handoff. Regular live-preview progress updates.',
+            'Development kicks off after confirming the 50% deposit (or 30/40/30 milestones for large apps) and receiving your assets. You will receive regular progress updates along the way.',
         },
         {
           step: '03',
           title: 'Live Preview & Revisions',
           description:
-            'Test on a live staging link across desktop & mobile and request up to 3 rounds of minor revisions.',
+            'Test your website directly via a live preview on both desktop and mobile devices, then request up to 3 rounds of minor revisions until every detail meets your expectations.',
         },
         {
           step: '04',
-          title: '50% Final Payment & Full Handoff',
+          title: 'Launch & Full Handover',
           description:
-            'Deploy to your domain + transfer 100% Full Source Code (GitHub repo or ZIP) + short usage guide.',
+            'Upon the final 50% payment, your website is published directly to your domain along with 100% full source code handover (GitHub or ZIP) and a concise usage guide.',
         },
       ],
       guaranteesTitle: 'Client Guarantees & Post-Launch Support',
@@ -340,32 +340,32 @@ export const UI_COPY = {
       ownershipTitle: 'Catatan 100% Kepemilikan Klien:',
       ownershipText:
         'Domain & hosting didaftarkan langsung atas nama klien untuk kepemilikan penuh dan permanen tanpa ketergantungan platform.',
-      processTitle: 'Cara Kerja Kami — Proses Transparan 4 Langkah',
+      processTitle: 'Alur Kerja — Proses Transparan 4 Langkah',
       processTag: '03 // ALUR KERJA',
       processSteps: [
         {
           step: '01',
           title: 'Diskusi & Penawaran Pasti',
           description:
-            'Diskusikan tujuan bisnis, referensi desain, dan ruang lingkup. Dapatkan roadmap jelas & harga tetap tanpa biaya tersembunyi.',
+            'Diskusikan tujuan bisnis, referensi visual, dan fitur yang dibutuhkan. Anda akan menerima rincian ruang lingkup kerja, estimasi waktu, dan harga tetap tanpa biaya tersembunyi.',
         },
         {
           step: '02',
-          title: 'DP 50% & Pengembangan',
+          title: 'Desain & Pengembangan',
           description:
-            'Pengerjaan dimulai setelah DP 50% (atau 30/40/30 untuk aplikasi besar) & serah terima materi, dengan update live-preview berkala.',
+            'Pengerjaan dimulai setelah konfirmasi DP 50% (atau skema 30/40/30 untuk aplikasi besar) dan pengiriman materi. Anda akan menerima pembaruan progres secara berkala.',
         },
         {
           step: '03',
-          title: 'Live Preview & Revisi',
+          title: 'Pratinjau Langsung & Revisi',
           description:
-            'Uji coba di link staging live pada desktop & mobile serta ajukan hingga 3 kali revisi minor.',
+            'Uji coba website secara langsung melalui live preview di perangkat desktop maupun mobile, lalu ajukan hingga 3 kali revisi minor hingga setiap detail sesuai ekspektasi.',
         },
         {
           step: '04',
-          title: 'Pelunasan 50% & Serah Terima Penuh',
+          title: 'Peluncuran & Serah Terima Penuh',
           description:
-            'Deploy ke domain Anda + transfer 100% Full Source Code (repo GitHub atau ZIP) + panduan singkat.',
+            'Setelah pelunasan 50%, website langsung dipublikasikan ke domain Anda disertai penyerahan 100% full source code (GitHub atau ZIP) dan panduan penggunaan singkat.',
         },
       ],
       guaranteesTitle: 'Jaminan Klien & Dukungan Pasca-Rilis',
