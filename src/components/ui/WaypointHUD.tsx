@@ -40,7 +40,9 @@ export function WaypointHUD() {
     isLoaded && !modalActive && activeBranch === null && distFromHero < 0.12
 
   const showGalleryControls =
-    isLoaded && !modalActive && (activeBranch !== null || currentPos === 1)
+    isLoaded &&
+    !modalActive &&
+    (activeBranch !== null || currentPos === 1 || currentPos === 4)
 
   const showPos5LoopCue =
     isLoaded && !modalActive && activeBranch === null && currentPos === 5

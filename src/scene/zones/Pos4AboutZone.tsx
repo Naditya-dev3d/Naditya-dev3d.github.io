@@ -26,7 +26,7 @@ function wrapLines(
   return lines
 }
 
-function AboutMonolithPanel({
+function FloatingAboutTypography({
   panel,
   position,
   rotationY,
@@ -41,88 +41,96 @@ function AboutMonolithPanel({
 }) {
   const groupRef = useRef<THREE.Group>(null)
 
+  // Transparent CanvasTexture: pure floating structured typography with ZERO card/box frames
   const texture = useMemo(() => {
     const canvas = document.createElement('canvas')
-    canvas.width = 720
-    canvas.height = 880
+    canvas.width = 760
+    canvas.height = 680
     const ctx = canvas.getContext('2d')
 
     if (ctx) {
-      const bg = ctx.createLinearGradient(0, 0, 720, 880)
-      if (isLight) {
-        bg.addColorStop(0, '#FFFFFF')
-        bg.addColorStop(1, '#F0F9FF')
-      } else {
-        bg.addColorStop(0, '#0E192A')
-        bg.addColorStop(1, '#08101C')
-      }
-      ctx.fillStyle = bg
-      ctx.fillRect(0, 0, 720, 880)
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
 
-      ctx.fillStyle = isLight ? '#0284C7' : '#22D3EE'
-      ctx.fillRect(48, 46, 54, 4)
+      const accent = isLight ? '#0284C7' : '#22D3EE'
+      const cyan = isLight ? '#06B6D4' : '#38BDF8'
+      const ink = isLight ? '#0F172A' : '#F8FAFC'
+      const bodyInk = isLight ? '#334155' : '#CBD5E1'
+      const bulletInk = isLight ? '#1E293B' : '#E2E8F0'
+      const muted = isLight ? '#64748B' : '#94A3B8'
 
-      ctx.font = '600 18px "JetBrains Mono", monospace'
-      ctx.fillStyle = isLight ? '#0284C7' : '#38BDF8'
-      ctx.fillText(`${panel.index} // ${panel.category}`, 48, 92)
+      // Subtle architectural shadow halo only for crisp legibility against bright/dark space
+      ctx.shadowColor = isLight
+        ? 'rgba(242, 247, 252, 0.92)'
+        : 'rgba(7, 11, 18, 0.9)'
+      ctx.shadowBlur = 12
 
-      ctx.font = '700 42px "Space Grotesk", sans-serif'
-      ctx.fillStyle = isLight ? '#0F172A' : '#F8FAFC'
-      const titleLines = wrapLines(ctx, panel.title, 624)
-      let cursorY = 152
+      // Minimal hairline vertical accent bar on the left (no box!)
+      ctx.fillStyle = accent
+      ctx.fillRect(28, 36, 4, 108)
+
+      // Chapter index & category
+      ctx.font = '700 18px "JetBrains Mono", monospace'
+      ctx.fillStyle = cyan
+      ctx.fillText(`${panel.index}  —  ${panel.category}`, 52, 62)
+
+      // Large floating editorial title
+      ctx.font = '700 50px "Space Grotesk", sans-serif'
+      ctx.fillStyle = ink
+      const titleLines = wrapLines(ctx, panel.title, 676)
+      let cursorY = 122
       titleLines.forEach((line) => {
-        ctx.fillText(line, 48, cursorY)
-        cursorY += 50
+        ctx.fillText(line, 52, cursorY)
+        cursorY += 58
       })
 
-      cursorY += 12
+      // Crisp single horizontal hairline rule
+      cursorY += 10
+      ctx.shadowBlur = 0
       ctx.strokeStyle = isLight
-        ? 'rgba(2, 132, 199, 0.2)'
-        : 'rgba(56, 189, 248, 0.18)'
-      ctx.lineWidth = 1.5
+        ? 'rgba(2, 132, 199, 0.45)'
+        : 'rgba(56, 189, 248, 0.45)'
+      ctx.lineWidth = 2
       ctx.beginPath()
-      ctx.moveTo(48, cursorY)
-      ctx.lineTo(672, cursorY)
+      ctx.moveTo(52, cursorY)
+      ctx.lineTo(708, cursorY)
       ctx.stroke()
-      cursorY += 42
 
-      ctx.font = '400 22px "Inter", sans-serif'
-      ctx.fillStyle = isLight ? '#334155' : '#CBD5E1'
-      const summaryLines = wrapLines(ctx, panel.summary, 624)
+      ctx.shadowBlur = 10
+      cursorY += 48
+
+      // Floating paragraph summary
+      ctx.font = '400 25px "Inter", sans-serif'
+      ctx.fillStyle = bodyInk
+      const summaryLines = wrapLines(ctx, panel.summary, 668)
       summaryLines.forEach((line) => {
-        ctx.fillText(line, 48, cursorY)
-        cursorY += 34
+        ctx.fillText(line, 52, cursorY)
+        cursorY += 38
       })
 
-      cursorY += 32
+      cursorY += 30
 
+      // Clean floating bullet points with minimal diamond markers
       panel.bullets.forEach((bullet) => {
-        ctx.fillStyle = isLight ? '#06B6D4' : '#22D3EE'
-        ctx.fillRect(48, cursorY - 12, 8, 8)
-        ctx.font = '500 20px "Inter", sans-serif'
-        ctx.fillStyle = isLight ? '#0F172A' : '#E2E8F0'
-        const bLines = wrapLines(ctx, bullet, 594)
+        ctx.fillStyle = cyan
+        ctx.save()
+        ctx.translate(60, cursorY - 9)
+        ctx.rotate(Math.PI / 4)
+        ctx.fillRect(-5, -5, 10, 10)
+        ctx.restore()
+
+        ctx.font = '500 21px "Inter", sans-serif'
+        ctx.fillStyle = bulletInk
+        const bLines = wrapLines(ctx, bullet, 636)
         bLines.forEach((line, idx) => {
-          ctx.fillText(line, 74, cursorY + idx * 30)
+          ctx.fillText(line, 84, cursorY + idx * 32)
         })
-        cursorY += bLines.length * 30 + 22
+        cursorY += bLines.length * 32 + 20
       })
 
-      ctx.strokeStyle = isLight
-        ? 'rgba(2, 132, 199, 0.2)'
-        : 'rgba(56, 189, 248, 0.18)'
-      ctx.beginPath()
-      ctx.moveTo(48, 804)
-      ctx.lineTo(672, 804)
-      ctx.stroke()
-
-      ctx.font = '600 16px "JetBrains Mono", monospace'
-      ctx.fillStyle = isLight ? '#475569' : '#94A3B8'
-      ctx.fillText(panel.footerTag, 48, 842)
-      ctx.textAlign = 'right'
-      ctx.fillStyle = isLight ? '#0284C7' : '#38BDF8'
-      ctx.fillText('RUANG ABOUT // POS 04', 672, 842)
-      ctx.textAlign = 'left'
+      // Subtle floating tag line at bottom
+      ctx.font = '600 15px "JetBrains Mono", monospace'
+      ctx.fillStyle = muted
+      ctx.fillText(panel.footerTag, 52, Math.min(cursorY + 26, 650))
     }
 
     const tex = new THREE.CanvasTexture(canvas)
@@ -138,30 +146,22 @@ function AboutMonolithPanel({
   useFrame((state) => {
     if (!groupRef.current) return
     const t = state.clock.getElapsedTime()
-    groupRef.current.position.y = position[1] + Math.sin(t * 0.75 + phase) * 0.08
+    groupRef.current.position.y =
+      position[1] + Math.sin(t * 0.65 + phase) * 0.14
   })
 
   return (
     <group ref={groupRef} position={position} rotation={[0, rotationY, 0]}>
       <mesh>
-        <boxGeometry args={[2.55, 3.12, 0.07]} />
-        <meshStandardMaterial
-          color={isLight ? '#E0F2FE' : '#111C2D'}
-          metalness={isLight ? 0.28 : 0.85}
-          roughness={isLight ? 0.22 : 0.24}
+        <planeGeometry args={[4.6, 4.1]} />
+        <meshBasicMaterial
+          map={texture}
+          transparent
+          alphaTest={0.01}
+          side={THREE.DoubleSide}
+          depthWrite={false}
+          toneMapped={false}
         />
-      </mesh>
-      <mesh position={[0, 0, -0.005]}>
-        <boxGeometry args={[2.6, 3.17, 0.03]} />
-        <meshStandardMaterial
-          color={isLight ? '#0284C7' : '#38BDF8'}
-          emissive={isLight ? '#06B6D4' : '#38BDF8'}
-          emissiveIntensity={isLight ? 0.25 : 0.45}
-        />
-      </mesh>
-      <mesh position={[0, 0, 0.04]}>
-        <planeGeometry args={[2.45, 3.02]} />
-        <meshBasicMaterial map={texture} toneMapped={false} />
       </mesh>
     </group>
   )
@@ -170,37 +170,98 @@ function AboutMonolithPanel({
 export function Pos4AboutZone() {
   const theme = usePortfolioStore((s) => s.theme)
   const isLight = theme === 'light'
+  const orbitRingRef = useRef<THREE.Mesh>(null)
 
-  const layout: { pos: [number, number, number]; rotY: number }[] = [
-    { pos: [-3.15, 0.1, 0.6], rotY: 0.24 },
-    { pos: [0, 0.2, 0], rotY: 0 },
-    { pos: [3.15, 0.1, 0.6], rotY: -0.24 },
-  ]
+  useFrame((_, delta) => {
+    if (orbitRingRef.current) {
+      orbitRingRef.current.rotation.z += delta * 0.08
+    }
+  })
+
+  // Arrange the 3 About chapters + 1 sculptural horizon ring in a sweeping 360° circle around the camera (-24, 10.5, -138)
+  const chapters = useMemo(() => {
+    const anglesDeg = [-58, 0, 58]
+    const radius = 8.4
+    const dummy = new THREE.Object3D()
+    return ABOUT_PANELS.map((panel, idx) => {
+      const rad = THREE.MathUtils.degToRad(anglesDeg[idx])
+      const x = Math.sin(rad) * radius
+      const y = idx === 1 ? 0.35 : 0.05
+      const z = -Math.cos(rad) * radius
+      dummy.position.set(x, y, z)
+      dummy.lookAt(0, 0, 0)
+      return {
+        panel,
+        position: [x, y, z] as [number, number, number],
+        rotationY: dummy.rotation.y,
+        phase: idx * 1.6,
+      }
+    })
+  }, [])
+
+  // Add a fourth floating poetic statement at the rear (180°) so rotating full 360° is rich and balanced
+  const rearStatement = useMemo<AboutPanelData>(
+    () => ({
+      id: 'about-vision',
+      index: '04',
+      category: 'KOLABORASI & VISI',
+      title: 'Bangun Karya Digital Berkelas.',
+      summary:
+        'Setiap proyek dirancang agar tampil bersih, ringan di semua perangkat, dan memiliki identitas visual yang membedakan brand Anda dari kompetitor.',
+      bullets: [
+        'Komunikasi langsung & jadwal milestone transparan',
+        'Kode sumber rapi, terdokumentasi & mudah dikembangkan',
+        'Siap membantu UMKM, startup, hingga brand internasional',
+      ],
+      footerTag: 'BALI, INDONESIA • GMT+8',
+    }),
+    []
+  )
 
   return (
-    <group position={[-24, 10.6, -146.5]}>
-      <pointLight position={[0, 4.5, 4.5]} intensity={isLight ? 20 : 16} distance={26} color="#FFFFFF" />
-      <pointLight position={[0, -1.6, 2.5]} intensity={10} distance={18} color="#38BDF8" />
+    <group position={[-24, 10.6, -138]}>
+      {/* Airy Open Gallery Lighting */}
+      <pointLight position={[0, 6.0, 0]} intensity={isLight ? 22 : 16} distance={30} color="#FFFFFF" />
+      <pointLight position={[0, -2.0, 0]} intensity={10} distance={20} color="#38BDF8" />
 
-      <mesh position={[0, -2.9, 2]}>
-        <boxGeometry args={[12.5, 0.14, 7.2]} />
+      {/* Delicate 360° Halo Ring underfoot & overhead tying the floating text together */}
+      <mesh position={[0, -2.95, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[8.8, 0.025, 12, 96]} />
         <meshStandardMaterial
-          color={isLight ? '#FFFFFF' : '#101A2B'}
-          metalness={isLight ? 0.2 : 0.82}
-          roughness={isLight ? 0.25 : 0.3}
+          color={isLight ? '#0284C7' : '#22D3EE'}
+          emissive={isLight ? '#06B6D4' : '#22D3EE'}
+          emissiveIntensity={isLight ? 0.55 : 0.8}
+        />
+      </mesh>
+      <mesh ref={orbitRingRef} position={[0, 4.1, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[6.8, 0.018, 12, 96]} />
+        <meshStandardMaterial
+          color={isLight ? '#38BDF8' : '#38BDF8'}
+          emissive={isLight ? '#38BDF8' : '#38BDF8'}
+          emissiveIntensity={0.45}
         />
       </mesh>
 
-      {ABOUT_PANELS.map((panel, idx) => (
-        <AboutMonolithPanel
-          key={panel.id}
-          panel={panel}
-          position={layout[idx].pos}
-          rotationY={layout[idx].rotY}
-          phase={idx * 1.4}
+      {/* Frameless Floating Structured Typography (Front-Left, Front-Center, Front-Right) */}
+      {chapters.map((ch) => (
+        <FloatingAboutTypography
+          key={ch.panel.id}
+          panel={ch.panel}
+          position={ch.position}
+          rotationY={ch.rotationY}
+          phase={ch.phase}
           isLight={isLight}
         />
       ))}
+
+      {/* Rear 180° Floating Statement to complete the 360° Ruang About experience */}
+      <FloatingAboutTypography
+        panel={rearStatement}
+        position={[0, 0.15, 8.6]}
+        rotationY={Math.PI}
+        phase={4.2}
+        isLight={isLight}
+      />
     </group>
   )
 }
