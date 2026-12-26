@@ -73,6 +73,7 @@ export function App() {
   const theme = usePortfolioStore((s) => s.theme)
   const lang = usePortfolioStore((s) => s.lang)
   const isAutoPlaying = usePortfolioStore((s) => s.isAutoPlaying)
+  const autoPlayIntervalSec = usePortfolioStore((s) => s.autoPlayIntervalSec)
 
   // Sync theme class & HTML lang attribute
   useEffect(() => {
@@ -82,7 +83,7 @@ export function App() {
     root.lang = lang
   }, [theme, lang])
 
-  // Auto-Play 5-second Pos-to-Pos infinite loop + click empty space to stop
+  // Auto-Play configurable Pos-to-Pos infinite loop + click empty space to stop
   useEffect(() => {
     if (!isAutoPlaying) return
 
@@ -93,13 +94,13 @@ export function App() {
       }
       const nextPos = ((st.currentPos + 1) % 6) as 0 | 1 | 2 | 3 | 4 | 5
       st.jumpToPos(nextPos)
-    }, 5000)
+    }, autoPlayIntervalSec * 1000)
 
     const onPointerDown = (e: PointerEvent) => {
       const target = e.target as HTMLElement | null
       if (!target) return
-      // Clicking any empty canvas area (outside navbar/buttons/modals) immediately stops Auto-Play
-      if (target.closest('header, button, a, input, [role="dialog"]')) return
+      // Clicking any empty canvas area (outside navbar/buttons/select/modals) immediately stops Auto-Play
+      if (target.closest('header, button, a, input, select, [role="dialog"]')) return
       usePortfolioStore.getState().stopAutoPlay()
     }
 
@@ -115,7 +116,7 @@ export function App() {
       window.removeEventListener('pointerdown', onPointerDown)
       window.removeEventListener('wheel', onWheel)
     }
-  }, [isAutoPlaying])
+  }, [isAutoPlaying, autoPlayIntervalSec])
 
   // Global Escape handler: close active modal first, otherwise exit active sub-branch
   useEffect(() => {

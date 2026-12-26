@@ -15,12 +15,16 @@ export function Navbar() {
   const lang = usePortfolioStore((s) => s.lang)
   const enable360 = usePortfolioStore((s) => s.enable360)
   const isAutoPlaying = usePortfolioStore((s) => s.isAutoPlaying)
+  const autoPlayIntervalSec = usePortfolioStore((s) => s.autoPlayIntervalSec)
   const jumpToPos = usePortfolioStore((s) => s.jumpToPos)
   const setServicesModalOpen = usePortfolioStore((s) => s.setServicesModalOpen)
   const toggleTheme = usePortfolioStore((s) => s.toggleTheme)
   const toggleLang = usePortfolioStore((s) => s.toggleLang)
   const toggle360 = usePortfolioStore((s) => s.toggle360)
   const toggleAutoPlay = usePortfolioStore((s) => s.toggleAutoPlay)
+  const setAutoPlayIntervalSec = usePortfolioStore(
+    (s) => s.setAutoPlayIntervalSec
+  )
 
   const isLight = theme === 'light'
   const activeWaypoint = WAYPOINTS[currentPos]
@@ -101,42 +105,102 @@ export function Navbar() {
           </span>
         </div>
 
-        {/* Right: Ultra-Compact [Play] + [360°] + [EN/ID] + [Light/Dark] + [Freelance Services] */}
+        {/* Right: Ultra-Compact [Play + Interval] + [360°] + [EN/ID] + [Light/Dark] + [Freelance Services] */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          {/* Compact Auto-Play Tour Toggle (Every 5s Loop, Click Empty Space to Stop) */}
-          <button
-            id="nav-autoplay-btn"
-            type="button"
-            onClick={toggleAutoPlay}
-            title={
-              isAutoPlaying
-                ? lang === 'id'
-                  ? 'Hentikan Auto-Play (atau klik area kosong)'
-                  : 'Pause Auto-Tour (or click empty space)'
-                : lang === 'id'
-                  ? 'Putar Tur Otomatis (pindah pos tiap 5 detik)'
-                  : 'Start Auto-Tour (advance every 5 seconds)'
-            }
-            aria-label={isAutoPlaying ? 'Pause auto tour' : 'Play auto tour'}
-            className={`inline-flex h-7 cursor-pointer items-center justify-center gap-1 rounded-full border px-2 font-mono text-[10px] font-semibold tracking-wider transition sm:h-7.5 sm:px-2.5 ${
+          {/* Unified Compact Auto-Play + Configurable Interval Selector */}
+          <div
+            className={`inline-flex h-7 items-center overflow-hidden rounded-full border transition sm:h-7.5 ${
               isAutoPlaying
                 ? isLight
-                  ? 'border-cyan-500 bg-cyan-500 text-white shadow-sm shadow-cyan-500/30 hover:bg-cyan-600'
-                  : 'border-cyan-400 bg-cyan-400 text-slate-950 shadow-sm shadow-cyan-400/30 hover:bg-cyan-300'
+                  ? 'border-cyan-500 bg-cyan-500 text-white shadow-sm shadow-cyan-500/30'
+                  : 'border-cyan-400 bg-cyan-400 text-slate-950 shadow-sm shadow-cyan-400/30'
                 : isLight
-                  ? 'border-sky-200 bg-white text-sky-700 hover:border-sky-500 hover:bg-sky-50'
-                  : 'border-cyan-400/25 bg-white/[0.04] text-cyan-200 hover:border-cyan-400/60 hover:bg-white/[0.08]'
+                  ? 'border-sky-200 bg-white text-sky-700'
+                  : 'border-cyan-400/25 bg-white/[0.04] text-cyan-200'
             }`}
           >
-            {isAutoPlaying ? (
-              <Pause className="h-3 w-3 fill-current" />
-            ) : (
-              <Play className="h-3 w-3 fill-current" />
-            )}
-            <span className="hidden sm:inline">
-              {isAutoPlaying ? 'PAUSE' : 'PLAY'}
-            </span>
-          </button>
+            <button
+              id="nav-autoplay-btn"
+              type="button"
+              onClick={toggleAutoPlay}
+              title={
+                isAutoPlaying
+                  ? lang === 'id'
+                    ? 'Hentikan Auto-Play (atau klik area kosong)'
+                    : 'Pause Auto-Tour (or click empty space)'
+                  : lang === 'id'
+                    ? `Putar Tur Otomatis (pindah pos tiap ${autoPlayIntervalSec} detik)`
+                    : `Start Auto-Tour (advance every ${autoPlayIntervalSec}s)`
+              }
+              aria-label={isAutoPlaying ? 'Pause auto tour' : 'Play auto tour'}
+              className={`inline-flex h-full cursor-pointer items-center gap-1 px-2 font-mono text-[10px] font-semibold tracking-wider transition sm:px-2.5 ${
+                isAutoPlaying
+                  ? isLight
+                    ? 'hover:bg-cyan-600'
+                    : 'hover:bg-cyan-300'
+                  : isLight
+                    ? 'hover:bg-sky-50'
+                    : 'hover:bg-white/[0.08]'
+              }`}
+            >
+              {isAutoPlaying ? (
+                <Pause className="h-3 w-3 fill-current" />
+              ) : (
+                <Play className="h-3 w-3 fill-current" />
+              )}
+              <span className="hidden sm:inline">
+                {isAutoPlaying ? 'PAUSE' : 'PLAY'}
+              </span>
+            </button>
+
+            <span
+              aria-hidden="true"
+              className={`h-3.5 w-px ${
+                isAutoPlaying
+                  ? isLight
+                    ? 'bg-white/35'
+                    : 'bg-slate-950/25'
+                  : isLight
+                    ? 'bg-sky-200'
+                    : 'bg-cyan-400/25'
+              }`}
+            />
+
+            <select
+              id="nav-autoplay-interval-select"
+              value={autoPlayIntervalSec}
+              onChange={(e) => setAutoPlayIntervalSec(Number(e.target.value))}
+              aria-label={
+                lang === 'id'
+                  ? 'Atur durasi perpindahan pos (detik)'
+                  : 'Set auto-play interval in seconds'
+              }
+              title={
+                lang === 'id'
+                  ? 'Durasi pindah antar pos'
+                  : 'Seconds per waypoint'
+              }
+              className={`h-full cursor-pointer bg-transparent pr-1.5 pl-1 font-mono text-[10px] font-semibold focus:outline-none ${
+                isAutoPlaying
+                  ? isLight
+                    ? 'text-white'
+                    : 'text-slate-950'
+                  : isLight
+                    ? 'text-sky-700'
+                    : 'text-cyan-200'
+              }`}
+            >
+              {[3, 5, 8, 10, 15].map((sec) => (
+                <option
+                  key={sec}
+                  value={sec}
+                  className={isLight ? 'bg-white text-slate-900' : 'bg-slate-900 text-sky-100'}
+                >
+                  {sec}s
+                </option>
+              ))}
+            </select>
+          </div>
 
           {/* Compact 360° Free-Look Toggle */}
           <button

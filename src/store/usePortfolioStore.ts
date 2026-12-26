@@ -87,6 +87,7 @@ interface PortfolioState {
   lookSensitivity: number
   enable360: boolean
   isAutoPlaying: boolean
+  autoPlayIntervalSec: number
   jumpRequest: { pos: WaypointPos; nonce: number } | null
 
   setScrollTelemetry: (progress: number, pos: WaypointPos) => void
@@ -102,6 +103,7 @@ interface PortfolioState {
   toggle360: () => void
   toggleAutoPlay: () => void
   stopAutoPlay: () => void
+  setAutoPlayIntervalSec: (sec: number) => void
   setLookSensitivity: (val: number) => void
 }
 
@@ -130,6 +132,7 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
   lookSensitivity: 1.0,
   enable360: true,
   isAutoPlaying: false,
+  autoPlayIntervalSec: 5,
   jumpRequest: null,
 
   setScrollTelemetry: (progress, pos) =>
@@ -225,6 +228,9 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
     }),
 
   stopAutoPlay: () => set({ isAutoPlaying: false }),
+
+  setAutoPlayIntervalSec: (sec) =>
+    set({ autoPlayIntervalSec: Math.max(2, Math.min(30, Math.round(sec))) }),
 
   setLookSensitivity: (val) =>
     set({ lookSensitivity: Math.max(0.3, Math.min(2.5, val)) }),
