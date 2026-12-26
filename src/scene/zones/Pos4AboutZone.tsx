@@ -133,7 +133,7 @@ export function Pos4AboutZone() {
   // Break every About chapter into TWO separate floating 3D planes at different depths,
   // heights, and angles — using exact Math.atan2(-x, -z) so text is NEVER mirrored!
   const fragments = useMemo(() => {
-    const baseAngles = [-14, -104, 76, 166]
+    const baseAngles = [0, -90, 90, 180]
     const items: {
       key: string
       eyebrow: string
@@ -148,15 +148,14 @@ export function Pos4AboutZone() {
 
     ABOUT_PANELS.forEach((panel, idx) => {
       const accent = FRAGMENT_ACCENTS[idx % FRAGMENT_ACCENTS.length]
-      const headDeg = baseAngles[idx % baseAngles.length]
-      const detailDeg = headDeg + 26
+      const deg = baseAngles[idx % baseAngles.length]
+      const rad = THREE.MathUtils.degToRad(deg)
 
-      // Fragment A: Bold Floating Headline + Core Summary (higher, closer)
-      const hRad = THREE.MathUtils.degToRad(headDeg)
-      const hR = 9.4 + (idx % 2) * 0.9
-      const hY = 1.45 + (idx % 2 === 0 ? 0.35 : -0.25)
-      const hx = Math.sin(hRad) * hR
-      const hz = -Math.cos(hRad) * hR
+      // Fragment A: Bold Floating Headline + Core Summary (upper, straight ahead of viewer)
+      const hR = 9.8
+      const hY = 1.55
+      const hx = Math.sin(rad) * hR
+      const hz = -Math.cos(rad) * hR
       items.push({
         key: `${panel.id}-head`,
         eyebrow: `${panel.index} · ${panel.category}`,
@@ -165,16 +164,15 @@ export function Pos4AboutZone() {
         accent,
         position: [hx, hY, hz],
         rotationY: Math.atan2(-hx, -hz),
-        size: [5.6, 2.7],
+        size: [5.8, 2.78],
         phase: idx * 1.4,
       })
 
-      // Fragment B: Detached Floating Key Highlights (lower, slightly further right & deeper)
-      const dRad = THREE.MathUtils.degToRad(detailDeg)
-      const dR = 11.4 + (idx % 2) * 0.7
-      const dY = -1.35 + (idx % 2 === 0 ? -0.25 : 0.35)
-      const dx = Math.sin(dRad) * dR
-      const dz = -Math.cos(dRad) * dR
+      // Fragment B: Detached Floating Key Highlights (lower, slightly deeper for 3D parallax, still straight & easy to read)
+      const dR = 11.2
+      const dY = -1.35
+      const dx = Math.sin(rad) * dR
+      const dz = -Math.cos(rad) * dR
       items.push({
         key: `${panel.id}-detail`,
         eyebrow: `${panel.index} · KEY HIGHLIGHTS`,
@@ -183,7 +181,7 @@ export function Pos4AboutZone() {
         accent,
         position: [dx, dY, dz],
         rotationY: Math.atan2(-dx, -dz),
-        size: [5.4, 2.6],
+        size: [5.6, 2.68],
         phase: idx * 1.4 + 2.1,
       })
     })

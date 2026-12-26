@@ -291,10 +291,11 @@ export function Pos5TechOfferZone() {
   })
 
   // Exact inward-facing yaw = Math.atan2(-x, -z) guarantees 100% front-facing, unmirrored text at all 360°!
+  // Cardinal angles [90, 0, -90, 180] align SYS-01 squarely ahead of pos5-tech arrival (+X)!
   const techBlocks = useMemo(() => {
-    const anglesDeg = [-45, 45, 135, -135]
-    const heights = [1.25, -0.95, 1.1, -0.85]
-    const radii = [10.6, 11.4, 10.8, 11.2]
+    const anglesDeg = [90, 0, -90, 180]
+    const heights = [0.25, 0.25, 0.25, 0.25]
+    const radii = [10.8, 10.8, 10.8, 10.8]
     return TECH_STACK_GROUPS.map((group, idx) => {
       const rad = THREE.MathUtils.degToRad(anglesDeg[idx])
       const r = radii[idx % radii.length]
