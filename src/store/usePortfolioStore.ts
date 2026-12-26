@@ -89,9 +89,11 @@ interface PortfolioState {
   isAutoPlaying: boolean
   autoPlayIntervalSec: number
   jumpRequest: { pos: WaypointPos; nonce: number } | null
+  scrubRequest: { t: number; nonce: number } | null
 
   setScrollTelemetry: (progress: number, pos: WaypointPos) => void
   jumpToPos: (pos: WaypointPos) => void
+  scrubToProgress: (t: number) => void
   enterBranch: (branch: BranchId) => void
   exitBranch: () => void
   openProjectModal: (project: ShowcaseProject, slideIndex?: number) => void
@@ -134,6 +136,7 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
   isAutoPlaying: false,
   autoPlayIntervalSec: 5,
   jumpRequest: null,
+  scrubRequest: null,
 
   setScrollTelemetry: (progress, pos) =>
     set((state) => {
@@ -151,6 +154,17 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
       activeBranch: null,
       selectedProject: null,
       jumpRequest: { pos, nonce: (state.jumpRequest?.nonce ?? 0) + 1 },
+    })),
+
+  scrubToProgress: (t) =>
+    set((state) => ({
+      activeBranch: null,
+      selectedProject: null,
+      isAutoPlaying: false,
+      scrubRequest: {
+        t: Math.max(0, Math.min(5 / 6, t)),
+        nonce: (state.scrubRequest?.nonce ?? 0) + 1,
+      },
     })),
 
   enterBranch: (branch) =>

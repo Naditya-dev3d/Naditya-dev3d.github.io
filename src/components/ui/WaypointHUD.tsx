@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowDown,
@@ -11,6 +12,9 @@ import {
 } from '../../store/usePortfolioStore'
 
 export function WaypointHUD() {
+  const railTrackRef = useRef<HTMLDivElement>(null)
+  const [isScrubbingRail, setIsScrubbingRail] = useState(false)
+
   const scrollProgress = usePortfolioStore((s) => s.scrollProgress)
   const currentPos = usePortfolioStore((s) => s.currentPos)
   const activeBranch = usePortfolioStore((s) => s.activeBranch)
@@ -22,6 +26,7 @@ export function WaypointHUD() {
   const lookSensitivity = usePortfolioStore((s) => s.lookSensitivity)
   const enable360 = usePortfolioStore((s) => s.enable360)
   const jumpToPos = usePortfolioStore((s) => s.jumpToPos)
+  const scrubToProgress = usePortfolioStore((s) => s.scrubToProgress)
   const exitBranch = usePortfolioStore((s) => s.exitBranch)
   const setLookSensitivity = usePortfolioStore((s) => s.setLookSensitivity)
 
@@ -254,19 +259,106 @@ export function WaypointHUD() {
         )}
       </AnimatePresence>
 
-      {/* RIGHT VERTICAL WAYPOINT RAIL (DESKTOP — BOXLESS MODERN TIMELINE) */}
+      {/* RIGHT VERTICAL WAYPOINT RAIL (DESKTOP — DRAGGABLE BLUE SCRUBBER TIMELINE) */}
       <aside
         aria-label="Spatial Waypoints"
-        className="pointer-events-auto fixed top-1/2 right-7 hidden -translate-y-1/2 flex-col items-end lg:flex xl:right-10"
+        className="pointer-events-auto fixed top-1/2 right-7 hidden -translate-y-1/2 flex-col items-end select-none lg:flex xl:right-10"
       >
-        <div className="relative flex flex-col gap-5 pr-4">
-          {/* Continuous Vertical Hairline Spine */}
-          <span
-            aria-hidden="true"
-            className={`pointer-events-none absolute top-2 right-[3.5px] bottom-2 w-px ${
-              isLight ? 'bg-sky-300/80' : 'bg-cyan-400/25'
-            }`}
-          />
+        <div className="relative flex flex-col gap-5 pr-6">
+          {/* Interactive Draggable Track + Glowing Blue Scrubber Dot */}
+          {(() => {
+            const clampedRatio = Math.max(
+              0,
+              Math.min(1, scrollProgress / (5 / 6))
+            )
+
+            const updateFromClientY = (clientY: number) => {
+              const el = railTrackRef.current
+              if (!el) return
+              const rect = el.getBoundingClientRect()
+              if (rect.height <= 0) return
+              const ratio = Math.max(
+                0,
+                Math.min(1, (clientY - rect.top) / rect.height)
+              )
+              scrubToProgress(ratio * (5 / 6))
+            }
+
+            return (
+              <div
+                ref={railTrackRef}
+                role="slider"
+                aria-label={
+                  lang === 'id'
+                    ? 'Geser indikator biru untuk berpindah antar pos'
+                    : 'Drag blue indicator to navigate between waypoints'
+                }
+                aria-valuemin={0}
+                aria-valuemax={5}
+                aria-valuenow={currentPos}
+                onPointerDown={(e) => {
+                  e.stopPropagation()
+                  e.currentTarget.setPointerCapture(e.pointerId)
+                  setIsScrubbingRail(true)
+                  updateFromClientY(e.clientY)
+                }}
+                onPointerMove={(e) => {
+                  if (!isScrubbingRail) return
+                  e.stopPropagation()
+                  updateFromClientY(e.clientY)
+                }}
+                onPointerUp={(e) => {
+                  if (!isScrubbingRail) return
+                  e.stopPropagation()
+                  setIsScrubbingRail(false)
+                  if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                    e.currentTarget.releasePointerCapture(e.pointerId)
+                  }
+                }}
+                onPointerCancel={() => setIsScrubbingRail(false)}
+                title={
+                  lang === 'id'
+                    ? 'Tahan & geser bulatan biru untuk berjalan antar pos'
+                    : 'Drag the blue dot up/down to scrub through waypoints'
+                }
+                className={`absolute top-2 right-0 bottom-9 z-20 w-6 touch-none ${
+                  isScrubbingRail ? 'cursor-grabbing' : 'cursor-grab'
+                }`}
+              >
+                {/* Continuous Vertical Hairline Spine */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-y-0 left-1/2 w-[2px] -translate-x-1/2 rounded-full ${
+                    isLight ? 'bg-sky-200/90' : 'bg-cyan-400/20'
+                  }`}
+                />
+
+                {/* Active Blue-Cyan Progress Fill */}
+                <span
+                  aria-hidden="true"
+                  style={{ height: `${clampedRatio * 100}%` }}
+                  className={`pointer-events-none absolute top-0 left-1/2 w-[2px] -translate-x-1/2 rounded-full ${
+                    isLight
+                      ? 'bg-gradient-to-b from-blue-600 to-cyan-500'
+                      : 'bg-gradient-to-b from-sky-400 to-cyan-300'
+                  }`}
+                />
+
+                {/* Draggable Glowing Blue Dot Thumb */}
+                <span
+                  id="waypoint-rail-scrubber-dot"
+                  style={{ top: `${clampedRatio * 100}%` }}
+                  className={`pointer-events-none absolute left-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 shadow-md transition-transform ${
+                    isScrubbingRail ? 'scale-125' : 'scale-100 hover:scale-115'
+                  } ${
+                    isLight
+                      ? 'border-white bg-sky-600 ring-4 ring-sky-500/30 shadow-sky-600/40'
+                      : 'border-slate-950 bg-cyan-400 ring-4 ring-cyan-400/30 shadow-cyan-400/40'
+                  }`}
+                />
+              </div>
+            )
+          })()}
 
           {WAYPOINTS.map((wp) => {
             const isActive = currentPos === wp.pos && activeBranch === null
@@ -307,16 +399,15 @@ export function WaypointHUD() {
                   </span>
                 </div>
 
-                {/* Timeline Node Dot Aligned on Vertical Hairline */}
+                {/* Subtle Static Waypoint Tick on Track */}
                 <span
-                  className={`absolute -right-4 h-2 w-2 rounded-full transition-all ${
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -right-4 h-1.5 w-1.5 rounded-full transition-opacity ${
                     isActive
-                      ? isLight
-                        ? 'scale-125 bg-sky-600 ring-4 ring-sky-500/25'
-                        : 'scale-125 bg-cyan-400 ring-4 ring-cyan-400/25'
+                      ? 'opacity-0'
                       : isLight
-                        ? 'scale-75 bg-sky-300 group-hover:scale-100 group-hover:bg-sky-600'
-                        : 'scale-75 bg-slate-600 group-hover:scale-100 group-hover:bg-cyan-400'
+                        ? 'bg-sky-300/80 group-hover:bg-sky-500'
+                        : 'bg-slate-600 group-hover:bg-cyan-400'
                   }`}
                 />
               </button>

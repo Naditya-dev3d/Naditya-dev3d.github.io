@@ -233,6 +233,7 @@ export function CameraRig() {
   const scratchEulerRef = useRef(new THREE.Euler(0, 0, 0, 'YXZ'))
 
   const jumpRequest = usePortfolioStore((s) => s.jumpRequest)
+  const scrubRequest = usePortfolioStore((s) => s.scrubRequest)
   const setScrollTelemetry = usePortfolioStore((s) => s.setScrollTelemetry)
 
   useEffect(() => {
@@ -247,6 +248,14 @@ export function CameraRig() {
     freeLookYawRef.current = 0
     recenterPendingRef.current = true
   }, [jumpRequest])
+
+  useEffect(() => {
+    if (!scrubRequest) return
+    const currentBase = Math.floor(rawScrollRef.current)
+    rawScrollRef.current = currentBase + scrubRequest.t
+    freeLookYawRef.current = 0
+    recenterPendingRef.current = true
+  }, [scrubRequest])
 
   useEffect(() => {
     const dom = gl.domElement
