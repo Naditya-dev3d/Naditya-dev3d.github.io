@@ -10,6 +10,7 @@ import { usePortfolioStore } from '../../store/usePortfolioStore'
 import { BRANCH_CHAMBERS } from '../CameraRig'
 import { FloatingCard360 } from '../components/FloatingCard360'
 import { SpatialPortalNode } from '../components/SpatialPortalNode'
+import { ZoneKineticProps } from '../components/ZoneKineticProps'
 
 function SanctuaryVillaSculpture({ isLight }: { isLight: boolean }) {
   const sunLightRef = useRef<THREE.PointLight>(null)
@@ -144,10 +145,10 @@ function Pos3FloatingWelcome({
     const ctx = canvas.getContext('2d')
     if (ctx) {
       ctx.clearRect(0, 0, canvas.width, canvas.height)
-      const ink = isLight ? '#171412' : '#F6F1E9'
-      const muted = isLight ? '#5C534A' : '#CFC3B4'
-      const accent = isLight ? '#C85A2B' : '#E8B959'
-      const rule = isLight ? 'rgba(23, 20, 18, 0.14)' : 'rgba(232, 185, 89, 0.24)'
+      const ink = isLight ? '#0F172A' : '#F0F9FF'
+      const muted = isLight ? '#475569' : '#CBD5E1'
+      const accent = isLight ? '#0284C7' : '#22D3EE'
+      const rule = isLight ? 'rgba(2, 132, 199, 0.18)' : 'rgba(34, 211, 238, 0.24)'
       const cx = canvas.width / 2
 
       ctx.textAlign = 'center'
@@ -352,6 +353,7 @@ export function Pos3SpatialZone() {
       {/* THEME 1 CHAMBER (SEALED UNTIL ENTERED — WEIGHTLESS) */}
       {activeBranch === 'pos3-sanctuary' && (
         <group position={sanctuaryBranch.center}>
+          <ZoneKineticProps themeId="pos3-sanctuary" isLight={isLight} />
           <SanctuaryVillaSculpture isLight={isLight} />
           {sanctuaryPlacements.map((placement) => (
             <FloatingCard360
@@ -367,6 +369,7 @@ export function Pos3SpatialZone() {
       {activeBranch === 'pos3-neural' && (
         <group position={neuralBranch.center}>
           <pointLight position={[0, 5.0, 0]} intensity={22} distance={32} color="#F0F9FF" />
+          <ZoneKineticProps themeId="pos3-neural" isLight={isLight} />
           <BrutalistMonolithSculpture isLight={isLight} />
           {neuralPlacements.map((placement) => (
             <FloatingCard360
@@ -383,6 +386,7 @@ export function Pos3SpatialZone() {
         <group position={gameBranch.center}>
           <pointLight position={[0, 5.0, 0]} intensity={22} distance={32} color="#FFFFFF" />
           <pointLight position={[0, -1.5, 0]} intensity={10} distance={22} color="#06B6D4" />
+          <ZoneKineticProps themeId="pos3-game" isLight={isLight} />
           <GameArenaSculpture isLight={isLight} />
           {gamePlacements.map((placement) => (
             <FloatingCard360

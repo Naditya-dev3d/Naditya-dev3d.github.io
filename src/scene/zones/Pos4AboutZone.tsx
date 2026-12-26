@@ -4,6 +4,7 @@ import { Float } from '@react-three/drei'
 import * as THREE from 'three'
 import { ABOUT_PANELS } from '../../data/services'
 import { usePortfolioStore } from '../../store/usePortfolioStore'
+import { ZoneKineticProps } from '../components/ZoneKineticProps'
 
 function wrapLines(
   ctx: CanvasRenderingContext2D,
@@ -27,8 +28,8 @@ function wrapLines(
   return lines
 }
 
-// Warm Gallery Palette accents for Pos 4 multi-depth floating fragments
-const FRAGMENT_ACCENTS = ['#C85A2B', '#1E5B4C', '#C49A45', '#4F46E5']
+// Bright Modern Blue & Cyan Accents for Pos 4 multi-depth floating fragments
+const FRAGMENT_ACCENTS = ['#0284C7', '#06B6D4', '#2563EB', '#0EA5E9']
 
 function FloatingFragmentPlane({
   eyebrow,
@@ -61,10 +62,10 @@ function FloatingFragmentPlane({
 
     if (ctx) {
       ctx.clearRect(0, 0, canvas.width, canvas.height)
-      const ink = isLight ? '#171412' : '#F6F1E9'
-      const muted = isLight ? '#5C534A' : '#CFC3B4'
+      const ink = isLight ? '#0F172A' : '#F0F9FF'
+      const muted = isLight ? '#475569' : '#CBD5E1'
 
-      // Minimal horizontal copper/gold accent dash
+      // Minimal horizontal azure/cyan accent dash
       ctx.fillStyle = accent
       ctx.fillRect(24, 34, 42, 5)
 
@@ -191,37 +192,40 @@ export function Pos4AboutZone() {
 
   return (
     <group position={[-42, 18.0, -228]}>
-      {/* Warm Sunlit Open-Sky Lighting — Zero Floor */}
+      {/* Bright Open-Sky Lighting — Zero Floor */}
       <pointLight
         position={[0, 6.5, 0]}
-        intensity={isLight ? 24 : 18}
+        intensity={isLight ? 26 : 18}
         distance={36}
-        color="#FFF4E0"
+        color="#FFFFFF"
       />
       <pointLight
         position={[0, -3.0, 0]}
         intensity={12}
         distance={26}
-        color="#E8B959"
+        color="#22D3EE"
       />
+
+      {/* Contextual Kinetic 3D Mini-Gyroscopes & Orbitals Framing Pos 4 */}
+      <ZoneKineticProps themeId="pos4-about" isLight={isLight} />
 
       {/* Sculptural Aerial Accents Floating Between the Multi-Depth Fragments */}
       <Float speed={1.2} floatIntensity={0.45}>
         <mesh position={[-5.4, 3.4, -7.2]}>
           <octahedronGeometry args={[0.42, 0]} />
           <meshStandardMaterial
-            color="#C85A2B"
-            emissive="#C85A2B"
-            emissiveIntensity={0.28}
+            color="#0284C7"
+            emissive="#0284C7"
+            emissiveIntensity={0.32}
             wireframe
           />
         </mesh>
         <mesh position={[5.8, -2.4, -6.2]}>
           <icosahedronGeometry args={[0.38, 0]} />
           <meshStandardMaterial
-            color="#1E5B4C"
-            emissive="#1E5B4C"
-            emissiveIntensity={0.32}
+            color="#06B6D4"
+            emissive="#06B6D4"
+            emissiveIntensity={0.38}
             wireframe
           />
         </mesh>

@@ -38,20 +38,20 @@ const LIQUID_CORE_FRAGMENT = /* glsl */ `
     vec3 viewDir = normalize(vViewPosition);
     float fresnel = pow(1.0 - max(dot(normal, viewDir), 0.0), 2.4);
 
-    // Rich gallery palette: Volcanic Espresso / Molten Copper / Burnished Champagne Gold / Emerald Glint
-    vec3 deepCore = mix(vec3(0.08, 0.06, 0.05), vec3(0.14, 0.11, 0.09), uIsLight);
-    vec3 moltenCopper = vec3(0.82, 0.37, 0.17);
-    vec3 liquidGold = vec3(0.95, 0.76, 0.36);
-    vec3 pearlSheen = vec3(1.0, 0.96, 0.88);
-    vec3 jadeAccent = vec3(0.12, 0.42, 0.35);
+    // Modern Luminous Palette: Deep Cobalt / Electric Azure / Radiant Cyan / Ice Pearl
+    vec3 deepCore = mix(vec3(0.03, 0.12, 0.28), vec3(0.05, 0.22, 0.48), uIsLight);
+    vec3 royalBlue = vec3(0.08, 0.48, 0.92);
+    vec3 electricCyan = vec3(0.06, 0.82, 0.94);
+    vec3 icePearl = vec3(0.95, 0.99, 1.0);
+    vec3 aquaMint = vec3(0.14, 0.78, 0.78);
 
     float ridge = smoothstep(-0.14, 0.16, vDisplacement);
     float shimmer = 0.5 + 0.5 * sin(uTime * 0.9 + vDisplacement * 14.0);
 
-    vec3 col = mix(deepCore, moltenCopper, ridge * 0.78);
-    col = mix(col, jadeAccent, (1.0 - ridge) * 0.22 * shimmer);
-    col = mix(col, liquidGold, fresnel * 0.88);
-    col += pearlSheen * pow(fresnel, 4.0) * 0.55;
+    vec3 col = mix(deepCore, royalBlue, ridge * 0.82);
+    col = mix(col, aquaMint, (1.0 - ridge) * 0.24 * shimmer);
+    col = mix(col, electricCyan, fresnel * 0.92);
+    col += icePearl * pow(fresnel, 3.6) * 0.65;
 
     gl_FragColor = vec4(col, 1.0);
   }
@@ -88,7 +88,7 @@ export function Pos0HeroZone() {
     []
   )
 
-  // 12 Horological radial ticks around the outer machined gold ring
+  // 12 Horological radial ticks around the outer machined cyan-silver ring
   const dialTicks = useMemo(
     () =>
       Array.from({ length: 12 }, (_, i) => {
@@ -163,32 +163,32 @@ export function Pos0HeroZone() {
     }
   })
 
-  const brushedGold = isLight ? '#C49A45' : '#E8B959'
-  const moltenCopper = isLight ? '#C85A2B' : '#E0723F'
-  const ceramicAlabaster = isLight ? '#FAF6EE' : '#26201B'
-  const jadeColor = isLight ? '#1E5B4C' : '#2D8A73'
+  const brushedGold = isLight ? '#06B6D4' : '#22D3EE'
+  const moltenCopper = isLight ? '#0284C7' : '#38BDF8'
+  const ceramicAlabaster = isLight ? '#FFFFFF' : '#11223A'
+  const jadeColor = isLight ? '#2563EB' : '#60A5FA'
 
   return (
     <group position={[0, 0, -6.8]}>
       <group ref={rootGroupRef} position={[anchorX, baseY, 0]} scale={sculptureScale}>
-        {/* Warm Sculptural Studio Lights */}
+        {/* Crisp Bright Studio Lights */}
         <pointLight
           position={[-3.0, 3.6, 3.2]}
-          intensity={isLight ? 16 : 14}
+          intensity={isLight ? 18 : 15}
           distance={18}
-          color="#FFF3DC"
+          color="#FFFFFF"
         />
         <pointLight
           position={[3.4, -1.6, 1.5]}
-          intensity={isLight ? 12 : 14}
+          intensity={isLight ? 14 : 15}
           distance={16}
-          color="#E8B959"
+          color="#22D3EE"
         />
         <pointLight
           position={[0, 0, 0.5]}
-          intensity={isLight ? 6 : 9}
+          intensity={isLight ? 7 : 10}
           distance={10}
-          color="#D96B38"
+          color="#0284C7"
         />
 
         <Float speed={1.25} rotationIntensity={0.08} floatIntensity={0.24}>

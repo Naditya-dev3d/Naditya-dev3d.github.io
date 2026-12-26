@@ -25,10 +25,10 @@ export function AmbientEnvironment() {
     const pos = new Float32Array(count * 3)
     const col = new Float32Array(count * 3)
 
-    const cGold = new THREE.Color(isLight ? '#C49A45' : '#E8B959')
-    const cCopper = new THREE.Color(isLight ? '#C85A2B' : '#E0723F')
-    const cJade = new THREE.Color(isLight ? '#1E5B4C' : '#34D399')
-    const cStone = new THREE.Color(isLight ? '#B5A695' : '#D6C7B2')
+    const cCyan = new THREE.Color(isLight ? '#06B6D4' : '#22D3EE')
+    const cAzure = new THREE.Color(isLight ? '#0284C7' : '#38BDF8')
+    const cRoyal = new THREE.Color(isLight ? '#2563EB' : '#60A5FA')
+    const cIce = new THREE.Color(isLight ? '#7DD3FC' : '#BAE6FD')
 
     for (let i = 0; i < count; i++) {
       const s1 = Math.sin(i * 12.9898) * 43758.5453
@@ -44,12 +44,12 @@ export function AmbientEnvironment() {
 
       const pick =
         i % 5 === 0
-          ? cJade
+          ? cRoyal
           : i % 3 === 0
-            ? cCopper
+            ? cAzure
             : i % 2 === 0
-              ? cGold
-              : cStone
+              ? cCyan
+              : cIce
       col[i * 3] = pick.r
       col[i * 3 + 1] = pick.g
       col[i * 3 + 2] = pick.b
@@ -58,10 +58,10 @@ export function AmbientEnvironment() {
     return { positions: pos, colors: col }
   }, [isLight])
 
-  // Weightless aerial 3D gallery mobiles & brushed-gold rings scattered along the flight path
+  // Weightless aerial 3D sky mobiles & luminous cyan-blue rings scattered along the flight path
   const aerialNodes = useMemo<FloatingOrbNode[]>(() => {
-    const paletteLight = ['#C85A2B', '#C49A45', '#1E5B4C', '#7C3AED', '#B45309']
-    const paletteDark = ['#E8B959', '#E0723F', '#34D399', '#C084FC', '#F59E0B']
+    const paletteLight = ['#0284C7', '#06B6D4', '#2563EB', '#0EA5E9', '#14B8A6']
+    const paletteDark = ['#22D3EE', '#38BDF8', '#60A5FA', '#06B6D4', '#2DD4BF']
     const kinds: FloatingOrbNode['kind'][] = ['octa', 'ring', 'icosa']
 
     const seeds: [number, number, number][] = [

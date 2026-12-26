@@ -10,6 +10,7 @@ import {
 import { usePortfolioStore } from '../../store/usePortfolioStore'
 import { BRANCH_CHAMBERS } from '../CameraRig'
 import { SpatialPortalNode } from '../components/SpatialPortalNode'
+import { ZoneKineticProps } from '../components/ZoneKineticProps'
 
 function wrapLines(
   ctx: CanvasRenderingContext2D,
@@ -87,10 +88,10 @@ function createTechGroupTexture(
 
   if (ctx) {
     ctx.clearRect(0, 0, canvas.width, canvas.height)
-    const accent = isLight ? '#C85A2B' : '#E8B959'
-    const secondary = isLight ? '#1E5B4C' : '#E0723F'
-    const ink = isLight ? '#171412' : '#F6F1E9'
-    const sub = isLight ? '#4A4139' : '#DFD4C4'
+    const accent = isLight ? '#0284C7' : '#22D3EE'
+    const secondary = isLight ? '#06B6D4' : '#38BDF8'
+    const ink = isLight ? '#0F172A' : '#F0F9FF'
+    const sub = isLight ? '#334155' : '#CBD5E1'
 
     ctx.fillStyle = accent
     ctx.fillRect(32, 42, 5, 92)
@@ -104,8 +105,8 @@ function createTechGroupTexture(
     ctx.fillText(category, 58, 126)
 
     ctx.strokeStyle = isLight
-      ? 'rgba(200, 90, 43, 0.35)'
-      : 'rgba(232, 185, 89, 0.35)'
+      ? 'rgba(2, 132, 199, 0.32)'
+      : 'rgba(34, 211, 238, 0.35)'
     ctx.lineWidth = 2
     ctx.beginPath()
     ctx.moveTo(58, 154)
@@ -151,11 +152,11 @@ function createServiceTierTexture(
 
   if (ctx) {
     ctx.clearRect(0, 0, canvas.width, canvas.height)
-    const accent = isLight ? '#C85A2B' : '#E8B959'
-    const secondary = isLight ? '#1E5B4C' : '#E0723F'
-    const ink = isLight ? '#171412' : '#F6F1E9'
-    const sub = isLight ? '#3B332C' : '#DFD4C4'
-    const muted = isLight ? '#6B5F53' : '#B5A695'
+    const accent = isLight ? '#0284C7' : '#22D3EE'
+    const secondary = isLight ? '#06B6D4' : '#38BDF8'
+    const ink = isLight ? '#0F172A' : '#F0F9FF'
+    const sub = isLight ? '#334155' : '#CBD5E1'
+    const muted = isLight ? '#475569' : '#94A3B8'
 
     ctx.fillStyle = accent
     ctx.fillRect(32, 38, 5, 132)
@@ -173,8 +174,8 @@ function createServiceTierTexture(
     ctx.fillText(price, 56, 166)
 
     ctx.strokeStyle = isLight
-      ? 'rgba(200, 90, 43, 0.35)'
-      : 'rgba(232, 185, 89, 0.35)'
+      ? 'rgba(2, 132, 199, 0.32)'
+      : 'rgba(34, 211, 238, 0.35)'
     ctx.lineWidth = 2
     ctx.beginPath()
     ctx.moveTo(56, 194)
@@ -228,10 +229,10 @@ function createInfoClusterTexture(
 
   if (ctx) {
     ctx.clearRect(0, 0, canvas.width, canvas.height)
-    const accent = isLight ? '#C85A2B' : '#E8B959'
-    const secondary = isLight ? '#1E5B4C' : '#E0723F'
-    const ink = isLight ? '#171412' : '#F6F1E9'
-    const sub = isLight ? '#4A4139' : '#DFD4C4'
+    const accent = isLight ? '#0284C7' : '#22D3EE'
+    const secondary = isLight ? '#06B6D4' : '#38BDF8'
+    const ink = isLight ? '#0F172A' : '#F0F9FF'
+    const sub = isLight ? '#334155' : '#CBD5E1'
 
     ctx.fillStyle = accent
     ctx.fillRect(32, 38, 5, 92)
@@ -245,8 +246,8 @@ function createInfoClusterTexture(
     ctx.fillText(title, 56, 120)
 
     ctx.strokeStyle = isLight
-      ? 'rgba(200, 90, 43, 0.35)'
-      : 'rgba(232, 185, 89, 0.35)'
+      ? 'rgba(2, 132, 199, 0.32)'
+      : 'rgba(34, 211, 238, 0.35)'
     ctx.lineWidth = 2
     ctx.beginPath()
     ctx.moveTo(56, 148)
@@ -397,10 +398,10 @@ export function Pos5TechOfferZone() {
     const ctx = canvas.getContext('2d')
     if (ctx) {
       ctx.clearRect(0, 0, canvas.width, canvas.height)
-      const ink = isLight ? '#171412' : '#F6F1E9'
-      const muted = isLight ? '#5C534A' : '#CFC3B4'
-      const accent = isLight ? '#C85A2B' : '#E8B959'
-      const rule = isLight ? 'rgba(23, 20, 18, 0.14)' : 'rgba(232, 185, 89, 0.25)'
+      const ink = isLight ? '#0F172A' : '#F0F9FF'
+      const muted = isLight ? '#475569' : '#CBD5E1'
+      const accent = isLight ? '#0284C7' : '#22D3EE'
+      const rule = isLight ? 'rgba(2, 132, 199, 0.18)' : 'rgba(34, 211, 238, 0.25)'
       const cx = canvas.width / 2
 
       ctx.textAlign = 'center'
@@ -578,15 +579,15 @@ export function Pos5TechOfferZone() {
       <group position={[34, 10.0, -152]} rotation={[0, Math.PI, 0]}>
         <pointLight
           position={[0, 5.2, 0]}
-          intensity={isLight ? 22 : 16}
+          intensity={isLight ? 24 : 16}
           distance={34}
-          color="#FFF4E0"
+          color="#FFFFFF"
         />
         <pointLight
           position={[0, -1.8, 0]}
           intensity={10}
           distance={22}
-          color="#E8B959"
+          color="#22D3EE"
         />
 
         {activeBranch === null && (
@@ -601,13 +602,13 @@ export function Pos5TechOfferZone() {
           </mesh>
         )}
 
-        {/* Return Transit Golden Halo Ring leading Infinite Loop back to Pos 0 */}
+        {/* Return Transit Luminous Cyan Halo Ring leading Infinite Loop back to Pos 0 */}
         <mesh ref={archRingRef} position={[0, 0.3, -12.5]}>
           <torusGeometry args={[3.8, 0.036, 16, 96]} />
           <meshStandardMaterial
-            color={isLight ? '#C49A45' : '#E8B959'}
-            emissive={isLight ? '#C85A2B' : '#E8B959'}
-            emissiveIntensity={isLight ? 0.35 : 0.75}
+            color={isLight ? '#0284C7' : '#22D3EE'}
+            emissive={isLight ? '#06B6D4' : '#22D3EE'}
+            emissiveIntensity={isLight ? 0.38 : 0.78}
           />
         </mesh>
       </group>
@@ -643,15 +644,16 @@ export function Pos5TechOfferZone() {
         <group position={techBranch.center}>
           <pointLight
             position={[0, 6.5, 0]}
-            intensity={isLight ? 22 : 16}
+            intensity={isLight ? 24 : 16}
             distance={36}
-            color="#FFF4E0"
+            color="#FFFFFF"
           />
+          <ZoneKineticProps themeId="pos5-tech" isLight={isLight} />
           <mesh position={[0, 4.8, 0]} rotation={[Math.PI / 2, 0, 0]}>
             <torusGeometry args={[10.5, 0.03, 14, 96]} />
             <meshStandardMaterial
-              color={isLight ? '#C49A45' : '#E8B959'}
-              emissive={isLight ? '#C85A2B' : '#E8B959'}
+              color={isLight ? '#0284C7' : '#22D3EE'}
+              emissive={isLight ? '#06B6D4' : '#22D3EE'}
               emissiveIntensity={0.35}
               transparent
               opacity={0.55}
@@ -675,15 +677,16 @@ export function Pos5TechOfferZone() {
         <group position={servicesBranch.center}>
           <pointLight
             position={[0, 6.5, 0]}
-            intensity={isLight ? 22 : 16}
+            intensity={isLight ? 24 : 16}
             distance={38}
-            color="#FFF4E0"
+            color="#FFFFFF"
           />
+          <ZoneKineticProps themeId="pos5-services" isLight={isLight} />
           <mesh position={[0, 5.2, 0]} rotation={[Math.PI / 2, 0, 0]}>
             <torusGeometry args={[11.8, 0.032, 14, 96]} />
             <meshStandardMaterial
-              color={isLight ? '#C85A2B' : '#E8B959'}
-              emissive={isLight ? '#C85A2B' : '#E8B959'}
+              color={isLight ? '#06B6D4' : '#38BDF8'}
+              emissive={isLight ? '#0284C7' : '#22D3EE'}
               emissiveIntensity={0.35}
               transparent
               opacity={0.55}

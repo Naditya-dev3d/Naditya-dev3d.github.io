@@ -82,8 +82,8 @@ export function Experience() {
     <div
       className={`fixed inset-0 z-0 h-full w-full transition-colors duration-500 ${
         isLight
-          ? 'bg-[radial-gradient(ellipse_at_24%_22%,#FAF7F0_0%,#F2EBE0_55%,#E6DAC8_100%)]'
-          : 'bg-[radial-gradient(ellipse_at_50%_30%,#171310_0%,#0B0A09_65%,#050404_100%)]'
+          ? 'bg-[radial-gradient(ellipse_at_24%_20%,#FFFFFF_0%,#ECF7FF_48%,#D4EEFF_100%)]'
+          : 'bg-[radial-gradient(ellipse_at_50%_28%,#0E1F3A_0%,#060D1A_64%,#030711_100%)]'
       }`}
     >
       <CanvasErrorBoundary>
@@ -94,70 +94,70 @@ export function Experience() {
             antialias: true,
             alpha: false,
             powerPreference: 'high-performance',
-            toneMappingExposure: isLight ? 1.04 : 1.08,
+            toneMappingExposure: isLight ? 1.06 : 1.08,
           }}
         >
-          {/* Warm Sunlit Alabaster Atelier (Light) / Nocturnal Obsidian Void (Dark) */}
-          <color attach="background" args={[isLight ? '#F2ECE1' : '#0B0A09']} />
+          {/* Luminous Bright Sky-White & Cyan Horizon (Light) / Deep Sapphire (Dark) */}
+          <color attach="background" args={[isLight ? '#EDF7FF' : '#060D1A']} />
           <fogExp2
             attach="fog"
-            args={[isLight ? '#F2ECE1' : '#0B0A09', isLight ? 0.0056 : 0.0082]}
+            args={[isLight ? '#EDF7FF' : '#060D1A', isLight ? 0.0052 : 0.0078]}
           />
 
-          {/* Gallery Sculptural Lighting Rig */}
+          {/* Crisp Modern Bright Blue & Cyan Studio Lighting Rig */}
           <ambientLight
-            intensity={isLight ? 0.72 : 0.36}
-            color={isLight ? '#FFF8EE' : '#E7D8C4'}
+            intensity={isLight ? 0.78 : 0.38}
+            color={isLight ? '#F8FCFF' : '#BAE6FD'}
           />
           <hemisphereLight
             args={[
-              isLight ? '#FFFDF8' : '#E8B959',
-              isLight ? '#D7C4AC' : '#14100D',
-              isLight ? 0.92 : 0.38,
+              isLight ? '#FFFFFF' : '#38BDF8',
+              isLight ? '#BAE6FD' : '#0B172A',
+              isLight ? 0.96 : 0.42,
             ]}
           />
-          {/* Warm Sunlight Key from Top-Left */}
+          {/* Crisp Daylight Key from Top-Left */}
           <directionalLight
             position={[-16, 26, 18]}
-            intensity={isLight ? 1.95 : 1.45}
-            color="#FFF4E0"
+            intensity={isLight ? 2.05 : 1.45}
+            color="#FFFFFF"
           />
-          {/* Molten Copper / Champagne Rim from Right-Rear */}
+          {/* Vibrant Azure / Cyan Rim from Right-Rear */}
           <directionalLight
             position={[20, 12, -16]}
-            intensity={isLight ? 1.05 : 1.15}
-            color={isLight ? '#F2B880' : '#E8B959'}
+            intensity={isLight ? 1.15 : 1.25}
+            color={isLight ? '#38BDF8' : '#22D3EE'}
           />
 
           <Environment resolution={256}>
             <Lightformer
               form="rect"
-              intensity={isLight ? 3.2 : 2.4}
-              color="#FFF8EC"
+              intensity={isLight ? 3.4 : 2.5}
+              color="#FFFFFF"
               position={[-8, 12, 6]}
               rotation={[Math.PI / 2.6, 0.25, 0]}
               scale={[22, 10, 1]}
             />
             <Lightformer
               form="rect"
-              intensity={isLight ? 2.2 : 2.3}
-              color="#F5C77E"
+              intensity={isLight ? 2.4 : 2.5}
+              color="#38BDF8"
               position={[14, 5, 4]}
               rotation={[0, -Math.PI / 2.5, 0]}
               scale={[10, 14, 1]}
             />
             <Lightformer
               form="rect"
-              intensity={isLight ? 1.6 : 1.9}
-              color="#D97343"
+              intensity={isLight ? 2.0 : 2.2}
+              color="#06B6D4"
               position={[-14, 2, -8]}
               rotation={[0, Math.PI / 2.8, 0]}
               scale={[10, 14, 1]}
             />
             <Lightformer
               form="ring"
-              intensity={isLight ? 1.4 : 1.2}
-              color="#FFEBD2"
+              intensity={isLight ? 1.6 : 1.3}
+              color="#E0F2FE"
               position={[0, -6, 0]}
               rotation={[-Math.PI / 2, 0, 0]}
               scale={[18, 18, 1]}

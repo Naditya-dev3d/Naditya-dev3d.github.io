@@ -10,6 +10,7 @@ import { usePortfolioStore } from '../../store/usePortfolioStore'
 import { BRANCH_CHAMBERS } from '../CameraRig'
 import { FloatingCard360 } from '../components/FloatingCard360'
 import { SpatialPortalNode } from '../components/SpatialPortalNode'
+import { ZoneKineticProps } from '../components/ZoneKineticProps'
 
 function LuxuryMetallicCardSculpture({ isLight }: { isLight: boolean }) {
   const cardRef = useRef<THREE.Group>(null)
@@ -343,6 +344,7 @@ export function Pos2InteractiveZone() {
         <group position={leftBranch.center}>
           <pointLight position={[0, 5.0, 0]} intensity={22} distance={32} color="#FFFFFF" />
           <pointLight position={[0, -1.5, 0]} intensity={10} distance={22} color="#0284C7" />
+          <ZoneKineticProps themeId="pos2-fintech" isLight={isLight} />
           <LuxuryMetallicCardSculpture isLight={isLight} />
           {leftPlacements.map((placement) => (
             <FloatingCard360
@@ -359,6 +361,7 @@ export function Pos2InteractiveZone() {
         <group position={rightBranch.center}>
           <pointLight position={[0, 5.0, 0]} intensity={22} distance={32} color="#F0F9FF" />
           <pointLight position={[0, -1.5, 0]} intensity={10} distance={22} color="#06B6D4" />
+          <ZoneKineticProps themeId="pos2-scrollytelling" isLight={isLight} />
           <PerfumeVesselSculpture isLight={isLight} />
           {rightPlacements.map((placement) => (
             <FloatingCard360

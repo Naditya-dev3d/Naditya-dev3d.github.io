@@ -5,12 +5,12 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-void: #F4EFE6;
-  --color-obsidian: #0B0A09;
-  --color-copper: #C85A2B;
-  --color-gold: #C49A45;
-  --color-espresso: #171412;
-  --color-stone-muted: #5C534A;
+  --color-void: #F3F9FF;
+  --color-obsidian: #060D1A;
+  --color-copper: #0284C7;
+  --color-gold: #06B6D4;
+  --color-espresso: #0F172A;
+  --color-stone-muted: #475569;
 }
 
 @layer base {
@@ -28,15 +28,15 @@
   html.light,
   html.light body,
   html.light #root {
-    background-color: #F4EFE6;
-    color: #171412;
+    background-color: #F3F9FF;
+    color: #0F172A;
   }
 
   html.dark,
   html.dark body,
   html.dark #root {
-    background-color: #0B0A09;
-    color: #F6F1E9;
+    background-color: #060D1A;
+    color: #F0F9FF;
   }
 
   h1,
@@ -48,18 +48,18 @@
 }
 
 /* =========================================================
-   LIGHT MODE (Default): Sunlit Alabaster & Molten Copper Atelier
+   LIGHT MODE (Default): Luminous Crisp White, Azure Blue & Cyan
    ========================================================= */
 html.light .hud-glass {
-  background: rgba(252, 249, 243, 0.86);
+  background: rgba(255, 255, 255, 0.84);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(180, 152, 118, 0.34);
+  border: 1px solid rgba(14, 165, 233, 0.24);
   box-shadow:
-    0 12px 34px -14px rgba(42, 28, 16, 0.12),
-    0 2px 6px -2px rgba(42, 28, 16, 0.05),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.96);
-  color: #171412;
+    0 12px 34px -14px rgba(2, 132, 199, 0.16),
+    0 2px 6px -2px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.98);
+  color: #0F172A;
 }
 
 html.light .hud-glass-interactive {
@@ -67,27 +67,27 @@ html.light .hud-glass-interactive {
 }
 
 html.light .hud-glass-interactive:hover {
-  border-color: rgba(200, 90, 43, 0.55);
+  border-color: rgba(6, 182, 212, 0.6);
   box-shadow:
-    0 16px 38px -14px rgba(200, 90, 43, 0.2),
+    0 16px 38px -14px rgba(6, 182, 212, 0.25),
     inset 0 1px 0 0 rgba(255, 255, 255, 1);
 }
 
 html.light .hud-capsule {
   position: relative;
-  background: linear-gradient(125deg, #C85A2B, #C49A45, #1E5B4C);
+  background: linear-gradient(125deg, #2563EB, #0284C7, #06B6D4);
   padding: 1.5px;
-  box-shadow: 0 6px 20px -8px rgba(200, 90, 43, 0.36);
+  box-shadow: 0 8px 22px -8px rgba(2, 132, 199, 0.42);
 }
 
 html.light .hud-capsule-inner {
-  background: #171412;
-  color: #FAF6F0;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  background: linear-gradient(135deg, #0F172A, #0C2544);
+  color: #F0F9FF;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 html.light .hud-capsule:hover .hud-capsule-inner {
-  background: #C85A2B;
+  background: linear-gradient(125deg, #0284C7, #06B6D4);
   color: #FFFFFF;
 }
 
@@ -95,26 +95,26 @@ html.light .hud-vignette {
   background: radial-gradient(
     ellipse 88% 82% at 50% 50%,
     transparent 64%,
-    rgba(196, 174, 146, 0.24) 100%
+    rgba(14, 165, 233, 0.14) 100%
   );
 }
 
 /* =========================================================
-   DARK MODE: Nocturnal Obsidian & Liquid Gold Atelier
+   DARK MODE: Deep Sapphire & Electric Cyan
    ========================================================= */
 html.dark .hud-glass {
   background: linear-gradient(
     145deg,
-    rgba(22, 19, 17, 0.88),
-    rgba(13, 11, 10, 0.82)
+    rgba(12, 24, 44, 0.86),
+    rgba(7, 15, 29, 0.82)
   );
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(232, 185, 89, 0.24);
+  border: 1px solid rgba(34, 211, 238, 0.24);
   box-shadow:
     0 20px 50px -24px rgba(0, 0, 0, 0.9),
-    inset 0 1px 0 0 rgba(255, 240, 210, 0.06);
-  color: #F6F1E9;
+    inset 0 1px 0 0 rgba(186, 230, 253, 0.08);
+  color: #F0F9FF;
 }
 
 html.dark .hud-glass-interactive {
@@ -122,35 +122,35 @@ html.dark .hud-glass-interactive {
 }
 
 html.dark .hud-glass-interactive:hover {
-  border-color: rgba(232, 185, 89, 0.6);
+  border-color: rgba(34, 211, 238, 0.62);
   box-shadow:
-    0 22px 54px -22px rgba(232, 185, 89, 0.24),
-    inset 0 1px 0 0 rgba(255, 240, 210, 0.12);
+    0 22px 54px -22px rgba(6, 182, 212, 0.3),
+    inset 0 1px 0 0 rgba(186, 230, 253, 0.14);
 }
 
 html.dark .hud-capsule {
   position: relative;
-  background: linear-gradient(125deg, #E8B959, #D96B38, #F4D58D);
+  background: linear-gradient(125deg, #22D3EE, #38BDF8, #3B82F6);
   padding: 1.5px;
-  box-shadow: 0 10px 30px -12px rgba(232, 185, 89, 0.35);
+  box-shadow: 0 10px 30px -12px rgba(34, 211, 238, 0.42);
 }
 
 html.dark .hud-capsule-inner {
-  background: linear-gradient(145deg, #191512, #100D0B);
-  color: #FAF3E3;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  background: linear-gradient(145deg, #0B192E, #071020);
+  color: #E0F2FE;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 html.dark .hud-capsule:hover .hud-capsule-inner {
-  background: #E8B959;
-  color: #120F0D;
+  background: linear-gradient(125deg, #22D3EE, #38BDF8);
+  color: #04101F;
 }
 
 html.dark .hud-vignette {
   background: radial-gradient(
     ellipse 82% 76% at 50% 50%,
     transparent 56%,
-    rgba(6, 5, 4, 0.62) 100%
+    rgba(4, 10, 22, 0.62) 100%
   );
 }
 
@@ -161,19 +161,19 @@ html.dark .hud-vignette {
 }
 
 html.light .hud-scroll::-webkit-scrollbar-track {
-  background: rgba(244, 239, 230, 0.9);
+  background: rgba(240, 249, 255, 0.9);
 }
 
 html.light .hud-scroll::-webkit-scrollbar-thumb {
-  background: rgba(200, 90, 43, 0.38);
+  background: rgba(2, 132, 199, 0.35);
   border-radius: 9999px;
 }
 
 html.dark .hud-scroll::-webkit-scrollbar-track {
-  background: rgba(15, 13, 12, 0.85);
+  background: rgba(8, 16, 30, 0.85);
 }
 
 html.dark .hud-scroll::-webkit-scrollbar-thumb {
-  background: rgba(232, 185, 89, 0.32);
+  background: rgba(34, 211, 238, 0.35);
   border-radius: 9999px;
 }
