@@ -323,9 +323,17 @@ export function Pos3SpatialZone() {
             position={sanctuaryBranch.portalPosition}
             rotationY={sanctuaryBranch.portalRotationY}
             scale={1.1}
-            badge="PROYEK 01 • 90° KIRI [A]"
+            badge={
+              lang === 'id'
+                ? 'PROYEK 01 • 90° KIRI [A]'
+                : 'PROJECT 01 • 90° LEFT [A]'
+            }
             title="Sanctuary Architecture"
-            subtitle="Tur Vila 3D & Transisi Siang-Malam Real-Time"
+            subtitle={
+              lang === 'id'
+                ? 'Tur Vila 3D & Transisi Siang-Malam Real-Time'
+                : '3D Villa Tour & Real-Time Day-Night Lighting'
+            }
           />
           <SpatialPortalNode
             branchId="pos3-neural"
@@ -333,9 +341,17 @@ export function Pos3SpatialZone() {
             position={neuralBranch.portalPosition}
             rotationY={neuralBranch.portalRotationY}
             scale={1.1}
-            badge="PROYEK 02 • 90° KANAN [D]"
+            badge={
+              lang === 'id'
+                ? 'PROYEK 02 • 90° KANAN [D]'
+                : 'PROJECT 02 • 90° RIGHT [D]'
+            }
             title="Neural Core / Brutalist"
-            subtitle="Lorong Pameran Teknologi, Game & Industrial"
+            subtitle={
+              lang === 'id'
+                ? 'Lorong Pameran Teknologi, Game & Industrial'
+                : 'Brutalist Tech, Gaming & Industrial Exhibition'
+            }
           />
           <SpatialPortalNode
             branchId="pos3-game"
@@ -343,9 +359,17 @@ export function Pos3SpatialZone() {
             position={gameBranch.portalPosition}
             rotationY={gameBranch.portalRotationY}
             scale={1.1}
-            badge="PROYEK 03 • 180° BELAKANG [S]"
+            badge={
+              lang === 'id'
+                ? 'PROYEK 03 • 180° BELAKANG [S]'
+                : 'PROJECT 03 • 180° BEHIND [S]'
+            }
             title="Game Apps"
-            subtitle="Simulasi Interaktif & Catur 3D Langsung di Browser"
+            subtitle={
+              lang === 'id'
+                ? 'Simulasi Interaktif & Catur 3D Langsung di Browser'
+                : 'Interactive Simulation & Playable 3D Chess in Browser'
+            }
           />
         </>
       )}

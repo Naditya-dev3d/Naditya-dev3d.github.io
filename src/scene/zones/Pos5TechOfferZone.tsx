@@ -2,10 +2,10 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import {
-  CLIENT_GUARANTEES,
-  FREELANCE_TIERS,
-  TECH_STACK_GROUPS,
-  WORKFLOW_STEPS,
+  getClientGuarantees,
+  getFreelanceTiers,
+  getTechStackGroups,
+  getWorkflowSteps,
 } from '../../data/services'
 import { usePortfolioStore } from '../../store/usePortfolioStore'
 import { BRANCH_CHAMBERS } from '../CameraRig'
@@ -299,6 +299,8 @@ function createInfoClusterTexture(
 export function Pos5TechOfferZone() {
   const archRingRef = useRef<THREE.Mesh>(null)
   const theme = usePortfolioStore((s) => s.theme)
+  const lang = usePortfolioStore((s) => s.lang)
+  const activeBranch = usePortfolioStore((s) => s.activeBranch)
   const isLight = theme === 'light'
 
   const techBranch = BRANCH_CHAMBERS['pos5-tech']
@@ -313,17 +315,18 @@ export function Pos5TechOfferZone() {
   // Exact inward-facing yaw = Math.atan2(-x, -z) guarantees 100% front-facing, unmirrored text at all 360°!
   // Cardinal angles [90, 0, -90, 180] on R = 13.0 align SYS-FE squarely ahead of pos5-tech arrival (+X) with zero overlap!
   const techBlocks = useMemo(() => {
+    const groups = getTechStackGroups(lang)
     const anglesDeg = [90, 0, -90, 180]
     const heights = [0.25, 0.25, 0.25, 0.25]
     const radii = [13.0, 13.0, 13.0, 13.0]
-    return TECH_STACK_GROUPS.map((group, idx) => {
+    return groups.map((group, idx) => {
       const rad = THREE.MathUtils.degToRad(anglesDeg[idx])
       const r = radii[idx % radii.length]
       const x = Math.sin(rad) * r
       const y = heights[idx % heights.length]
       const z = Math.cos(rad) * r
       return {
-        key: group.code,
+        key: `${group.code}-${lang}`,
         texture: createTechGroupTexture(
           group.code,
           group.category,
@@ -336,9 +339,13 @@ export function Pos5TechOfferZone() {
         phase: idx * 1.3,
       }
     })
-  }, [isLight])
+  }, [isLight, lang])
 
   const serviceBlocks = useMemo(() => {
+    const tiers = getFreelanceTiers(lang)
+    const workflow = getWorkflowSteps(lang)
+    const guarantees = getClientGuarantees(lang)
+
     const entries: {
       key: string
       texture: THREE.CanvasTexture
@@ -346,8 +353,8 @@ export function Pos5TechOfferZone() {
       radius: number
       y: number
     }[] = [
-      ...FREELANCE_TIERS.map((tier, idx) => ({
-        key: tier.id,
+      ...tiers.map((tier, idx) => ({
+        key: `${tier.id}-${lang}`,
         angleDeg: [-90, -30, 30, 90][idx],
         radius: 14.8,
         y: [0.3, 0.55, 0.15, 0.45][idx],
@@ -363,14 +370,14 @@ export function Pos5TechOfferZone() {
         ),
       })),
       {
-        key: 'workflow',
+        key: `workflow-${lang}`,
         angleDeg: 150,
         radius: 14.8,
         y: 0.2,
         texture: createInfoClusterTexture(
-          'WORKFLOW // 4 LANGKAH',
-          'Alur Kerja Transparan',
-          WORKFLOW_STEPS.map((w) => ({
+          lang === 'id' ? 'WORKFLOW // 4 LANGKAH' : 'WORKFLOW // 4-STEP PROCESS',
+          lang === 'id' ? 'Alur Kerja Transparan' : 'Transparent Workflow',
+          workflow.map((w) => ({
             heading: `STEP ${w.step} — ${w.title}`,
             desc: w.description,
           })),
@@ -378,14 +385,14 @@ export function Pos5TechOfferZone() {
         ),
       },
       {
-        key: 'guarantees',
+        key: `guarantees-${lang}`,
         angleDeg: -150,
         radius: 14.8,
         y: 0.35,
         texture: createInfoClusterTexture(
-          'ASSURANCE // GARANSI KLIEN',
-          'Jaminan & Dukungan',
-          CLIENT_GUARANTEES.map((g) => ({
+          lang === 'id' ? 'ASSURANCE // GARANSI KLIEN' : 'ASSURANCE // CLIENT GUARANTEES',
+          lang === 'id' ? 'Jaminan & Dukungan' : 'Guarantees & Support',
+          guarantees.map((g) => ({
             heading: g.title,
             desc: g.description,
           })),
@@ -406,10 +413,7 @@ export function Pos5TechOfferZone() {
         phase: idx * 1.1,
       }
     })
-  }, [isLight])
-
-  const lang = usePortfolioStore((s) => s.lang)
-  const activeBranch = usePortfolioStore((s) => s.activeBranch)
+  }, [isLight, lang])
 
   const welcomeTexture = useMemo(() => {
     const canvas = document.createElement('canvas')
@@ -641,9 +645,13 @@ export function Pos5TechOfferZone() {
             parentPos={5}
             position={techBranch.portalPosition}
             rotationY={techBranch.portalRotationY}
-            badge="PILIHAN KIRI • 05A"
+            badge={lang === 'id' ? 'PILIHAN KIRI • 05A' : 'LEFT WING • 05A'}
             title="Core Tech Stack"
-            subtitle="Frontend, 3D/WebGL, Backend & AI Engineering"
+            subtitle={
+              lang === 'id'
+                ? 'Frontend, 3D/WebGL, Backend & AI Engineering'
+                : 'Frontend, 3D/WebGL, Backend & AI Engineering'
+            }
           />
 
           {/* RIGHT PORTAL: SERVICE PACKAGES */}
@@ -652,9 +660,13 @@ export function Pos5TechOfferZone() {
             parentPos={5}
             position={servicesBranch.portalPosition}
             rotationY={servicesBranch.portalRotationY}
-            badge="PILIHAN KANAN • 05B"
+            badge={lang === 'id' ? 'PILIHAN KANAN • 05B' : 'RIGHT WING • 05B'}
             title="Service Packages"
-            subtitle="4 Tier Layanan, Alur Kerja & Garansi Lengkap"
+            subtitle={
+              lang === 'id'
+                ? '4 Tier Layanan, Alur Kerja & Garansi Lengkap'
+                : '4 Service Tiers, Workflow & Client Guarantees'
+            }
           />
         </>
       )}

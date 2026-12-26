@@ -9,11 +9,11 @@ import {
   X,
 } from 'lucide-react'
 import {
-  CLIENT_GUARANTEES,
   CONTACT_LINKS,
-  FREELANCE_TIERS,
-  TECH_STACK_GROUPS,
-  WORKFLOW_STEPS,
+  getClientGuarantees,
+  getFreelanceTiers,
+  getTechStackGroups,
+  getWorkflowSteps,
   type FreelanceTier,
 } from '../../data/services'
 import { usePortfolioStore } from '../../store/usePortfolioStore'
@@ -48,8 +48,16 @@ function formatTierPrice(
 export function FreelanceModal() {
   const isOpen = usePortfolioStore((s) => s.isServicesModalOpen)
   const setServicesModalOpen = usePortfolioStore((s) => s.setServicesModalOpen)
-  const [currency, setCurrency] = useState<Currency>('IDR')
+  const theme = usePortfolioStore((s) => s.theme)
+  const lang = usePortfolioStore((s) => s.lang)
+  const isLight = theme === 'light'
+
+  const [currency, setCurrency] = useState<Currency>(lang === 'en' ? 'USD' : 'IDR')
   const [rate, setRate] = useState(FALLBACK_RATE)
+
+  useEffect(() => {
+    setCurrency(lang === 'en' ? 'USD' : 'IDR')
+  }, [lang])
 
   useEffect(() => {
     let mounted = true
@@ -69,6 +77,11 @@ export function FreelanceModal() {
     }
   }, [])
 
+  const tiers = getFreelanceTiers(lang)
+  const workflowSteps = getWorkflowSteps(lang)
+  const techGroups = getTechStackGroups(lang)
+  const guarantees = getClientGuarantees(lang)
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -79,37 +92,60 @@ export function FreelanceModal() {
           aria-labelledby="freelance-modal-title"
           className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5"
         >
-          {/* Backdrop */}
+          {/* Theme-Aware Luminous Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setServicesModalOpen(false)}
-            className="absolute inset-0 bg-[#040508]/85 backdrop-blur-md"
+            className={`absolute inset-0 backdrop-blur-md ${
+              isLight ? 'bg-slate-900/35' : 'bg-[#030711]/80'
+            }`}
           />
 
-          {/* Modal Container */}
+          {/* Modal Container — High-Contrast Bright White/Sky (Light) / Deep Sapphire (Dark) */}
           <motion.div
-            initial={{ opacity: 0, y: 26, scale: 0.97 }}
+            initial={{ opacity: 0, y: 24, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 18, scale: 0.97 }}
+            exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ type: 'spring', damping: 28, stiffness: 320 }}
-            className="hud-glass relative z-10 flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-[#D4AF37]/30"
+            className={`relative z-10 flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border shadow-2xl ${
+              isLight
+                ? 'border-sky-200/90 bg-[#F8FCFF] text-slate-900 shadow-sky-900/15'
+                : 'border-cyan-400/30 bg-[#071122] text-sky-50 shadow-black/80'
+            }`}
           >
             {/* Header */}
-            <div className="shrink-0 border-b border-white/10 bg-[#090B10]/95 px-5 py-4 sm:px-8 sm:py-5">
+            <div
+              className={`shrink-0 border-b px-5 py-4 sm:px-8 sm:py-5 ${
+                isLight
+                  ? 'border-sky-100 bg-gradient-to-r from-white via-[#F0F9FF] to-[#E6F7FF]'
+                  : 'border-cyan-400/15 bg-gradient-to-r from-[#09162B] via-[#0B1E38] to-[#081A2E]'
+              }`}
+            >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="max-w-2xl">
-                  <div className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-[#D4AF37] uppercase">
+                  <div
+                    className={`inline-flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.16em] uppercase ${
+                      isLight ? 'text-sky-600' : 'text-cyan-400'
+                    }`}
+                  >
                     <Sparkles className="h-3.5 w-3.5" />
-                    <span>FREELANCE SERVICES • NADITYA MAHARDIKA</span>
+                    <span>
+                      {lang === 'id'
+                        ? 'LAYANAN FREELANCE • NADITYA MAHARDIKA'
+                        : 'FREELANCE SERVICES • NADITYA MAHARDIKA'}
+                    </span>
                   </div>
                   <h2
                     id="freelance-modal-title"
-                    className="mt-1 font-display text-xl font-bold text-[#F8FAFC] sm:text-2xl"
+                    className={`mt-1 font-display text-xl font-bold sm:text-2xl ${
+                      isLight ? 'text-slate-900' : 'text-white'
+                    }`}
                   >
-                    Custom Landing Pages, Interactive 3D &amp; Living Spatial
-                    Web — Built with AI-Accelerated Engineering.
+                    {lang === 'id'
+                      ? 'Landing Page Kustom, Website 3D Interaktif & Spatial Web — Direkayasa Cepat 60 FPS.'
+                      : 'Custom Landing Pages, Interactive 3D & Living Spatial Web — Built with AI-Accelerated Engineering.'}
                   </h2>
                 </div>
 
@@ -118,7 +154,11 @@ export function FreelanceModal() {
                   <div
                     role="group"
                     aria-label="Currency selector"
-                    className="inline-flex rounded-xl border border-white/15 bg-[#0C0F16] p-1 font-mono text-xs"
+                    className={`inline-flex rounded-xl border p-1 font-mono text-xs ${
+                      isLight
+                        ? 'border-sky-200 bg-white shadow-sm'
+                        : 'border-cyan-400/25 bg-[#0C1D36]'
+                    }`}
                   >
                     <button
                       id="currency-toggle-idr"
@@ -126,8 +166,12 @@ export function FreelanceModal() {
                       onClick={() => setCurrency('IDR')}
                       className={`cursor-pointer rounded-lg px-3 py-1.5 font-semibold transition ${
                         currency === 'IDR'
-                          ? 'bg-[#D4AF37] text-[#07080B]'
-                          : 'text-slate-300 hover:text-white'
+                          ? isLight
+                            ? 'bg-sky-600 text-white shadow-sm'
+                            : 'bg-cyan-400 text-slate-950'
+                          : isLight
+                            ? 'text-slate-600 hover:text-sky-700'
+                            : 'text-slate-300 hover:text-white'
                       }`}
                     >
                       IDR (Rp)
@@ -138,8 +182,12 @@ export function FreelanceModal() {
                       onClick={() => setCurrency('USD')}
                       className={`cursor-pointer rounded-lg px-3 py-1.5 font-semibold transition ${
                         currency === 'USD'
-                          ? 'bg-[#D4AF37] text-[#07080B]'
-                          : 'text-slate-300 hover:text-white'
+                          ? isLight
+                            ? 'bg-sky-600 text-white shadow-sm'
+                            : 'bg-cyan-400 text-slate-950'
+                          : isLight
+                            ? 'text-slate-600 hover:text-sky-700'
+                            : 'text-slate-300 hover:text-white'
                       }`}
                     >
                       USD ($)
@@ -151,7 +199,11 @@ export function FreelanceModal() {
                     type="button"
                     onClick={() => setServicesModalOpen(false)}
                     aria-label="Close freelance services modal"
-                    className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-300 transition hover:border-[#D4AF37]/50 hover:text-white"
+                    className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border transition ${
+                      isLight
+                        ? 'border-sky-200 bg-white text-slate-600 hover:border-sky-500 hover:bg-sky-50 hover:text-sky-700'
+                        : 'border-cyan-400/25 bg-white/5 text-slate-300 hover:border-cyan-400/60 hover:text-white'
+                    }`}
                   >
                     <X className="h-5 w-5" />
                   </button>
@@ -164,55 +216,117 @@ export function FreelanceModal() {
               {/* 1. Service Packages */}
               <section>
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-display text-lg font-bold text-[#F8FAFC] sm:text-xl">
-                    Paket Layanan &amp; Matriks Kompleksitas
+                  <h3
+                    className={`font-display text-lg font-bold sm:text-xl ${
+                      isLight ? 'text-slate-900' : 'text-white'
+                    }`}
+                  >
+                    {lang === 'id'
+                      ? 'Paket Layanan & Matriks Kompleksitas'
+                      : 'Service Packages & Complexity Matrix'}
                   </h3>
-                  <span className="font-mono text-xs text-[#E5C158]">
+                  <span
+                    className={`rounded-full px-3 py-1 font-mono text-xs font-semibold ${
+                      isLight
+                        ? 'bg-sky-100 text-sky-700'
+                        : 'bg-cyan-400/15 text-cyan-300'
+                    }`}
+                  >
                     $1 ≈ Rp {rate.toLocaleString('id-ID')}
                   </span>
                 </div>
 
                 <div className="grid gap-4 lg:grid-cols-2">
-                  {FREELANCE_TIERS.map((tier) => (
+                  {tiers.map((tier) => (
                     <div
                       key={tier.id}
                       className={`relative rounded-2xl border p-5 transition ${
                         tier.popular
-                          ? 'border-[#D4AF37]/55 bg-gradient-to-b from-[#17140D] to-[#0C0F16]'
-                          : 'border-white/12 bg-white/[0.02] hover:border-white/25'
+                          ? isLight
+                            ? 'border-sky-400 bg-gradient-to-br from-white via-sky-50/70 to-cyan-50/80 shadow-md shadow-sky-500/10'
+                            : 'border-cyan-400/60 bg-gradient-to-br from-[#0E2440] to-[#0A182E] shadow-lg shadow-cyan-500/10'
+                          : isLight
+                            ? 'border-sky-200/80 bg-white shadow-sm hover:border-sky-400'
+                            : 'border-white/12 bg-white/[0.03] hover:border-cyan-400/40'
                       }`}
                     >
                       {tier.popular && (
-                        <span className="absolute top-4 right-4 rounded-full bg-[#D4AF37] px-3 py-0.5 font-mono text-[10px] font-bold text-[#07080B]">
-                          MOST POPULAR
+                        <span
+                          className={`absolute top-4 right-4 rounded-full px-3 py-0.5 font-mono text-[10px] font-bold tracking-wider ${
+                            isLight
+                              ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white'
+                              : 'bg-cyan-400 text-slate-950'
+                          }`}
+                        >
+                          {lang === 'id' ? 'PALING POPULER' : 'MOST POPULAR'}
                         </span>
                       )}
 
-                      <span className="font-mono text-[11px] tracking-[0.14em] text-slate-400">
+                      <span
+                        className={`font-mono text-[11px] font-semibold tracking-[0.14em] ${
+                          isLight ? 'text-sky-600' : 'text-cyan-300'
+                        }`}
+                      >
                         {tier.tier}
                       </span>
-                      <h4 className="mt-1 font-display text-lg font-bold text-[#F8FAFC]">
+                      <h4
+                        className={`mt-1 font-display text-lg font-bold ${
+                          isLight ? 'text-slate-900' : 'text-white'
+                        }`}
+                      >
                         {tier.name}
                       </h4>
-                      <p className="text-xs text-slate-400">{tier.subtitle}</p>
+                      <p
+                        className={`text-xs ${
+                          isLight ? 'text-slate-500' : 'text-slate-300'
+                        }`}
+                      >
+                        {tier.subtitle}
+                      </p>
 
-                      <div className="mt-3 font-display text-xl font-bold text-[#E5C158] sm:text-2xl">
+                      <div
+                        className={`mt-3 font-display text-xl font-bold sm:text-2xl ${
+                          isLight ? 'text-blue-700' : 'text-cyan-300'
+                        }`}
+                      >
                         {formatTierPrice(tier, currency, rate)}
                       </div>
 
                       <div className="mt-3 flex flex-wrap gap-2 font-mono text-[11px]">
-                        <span className="rounded-md border border-white/12 bg-white/5 px-2.5 py-1 text-slate-200">
-                          Complexity: {tier.complexity}
+                        <span
+                          className={`rounded-lg border px-2.5 py-1 font-medium ${
+                            isLight
+                              ? 'border-slate-200 bg-slate-50 text-slate-700'
+                              : 'border-white/15 bg-white/5 text-slate-200'
+                          }`}
+                        >
+                          {lang === 'id' ? 'Kompleksitas' : 'Complexity'}:{' '}
+                          {tier.complexity}
                         </span>
-                        <span className="rounded-md border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-2.5 py-1 text-[#E5C158]">
-                          Timeline: {tier.timeline}
+                        <span
+                          className={`rounded-lg border px-2.5 py-1 font-medium ${
+                            isLight
+                              ? 'border-cyan-200 bg-cyan-50 text-cyan-800'
+                              : 'border-cyan-400/35 bg-cyan-400/10 text-cyan-200'
+                          }`}
+                        >
+                          {lang === 'id' ? 'Estimasi' : 'Timeline'}:{' '}
+                          {tier.timeline}
                         </span>
                       </div>
 
-                      <ul className="mt-4 space-y-2 text-sm text-slate-300">
+                      <ul
+                        className={`mt-4 space-y-2 text-sm ${
+                          isLight ? 'text-slate-700' : 'text-slate-200'
+                        }`}
+                      >
                         {tier.features.map((feat) => (
                           <li key={feat} className="flex items-start gap-2">
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" />
+                            <CheckCircle2
+                              className={`mt-0.5 h-4 w-4 shrink-0 ${
+                                isLight ? 'text-sky-600' : 'text-cyan-400'
+                              }`}
+                            />
                             <span>{feat}</span>
                           </li>
                         ))}
@@ -225,26 +339,52 @@ export function FreelanceModal() {
               {/* 2. 4-Step Transparent Workflow */}
               <section>
                 <div className="mb-4 flex items-center justify-between">
-                  <h3 className="font-display text-lg font-bold text-[#F8FAFC] sm:text-xl">
-                    Alur Kerja — Proses Transparan 4 Langkah
+                  <h3
+                    className={`font-display text-lg font-bold sm:text-xl ${
+                      isLight ? 'text-slate-900' : 'text-white'
+                    }`}
+                  >
+                    {lang === 'id'
+                      ? 'Alur Kerja — Proses Transparan 4 Langkah'
+                      : 'Workflow — 4-Step Transparent Process'}
                   </h3>
-                  <span className="font-mono text-xs text-slate-400">
+                  <span
+                    className={`font-mono text-xs font-semibold ${
+                      isLight ? 'text-sky-600' : 'text-cyan-400'
+                    }`}
+                  >
                     WORKFLOW
                   </span>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  {WORKFLOW_STEPS.map((item) => (
+                  {workflowSteps.map((item) => (
                     <div
                       key={item.step}
-                      className="rounded-2xl border border-white/10 bg-white/[0.02] p-4"
+                      className={`rounded-2xl border p-4 ${
+                        isLight
+                          ? 'border-sky-200/80 bg-white shadow-sm'
+                          : 'border-white/12 bg-white/[0.03]'
+                      }`}
                     >
-                      <span className="font-mono text-xs font-bold text-[#D4AF37]">
+                      <span
+                        className={`font-mono text-xs font-bold ${
+                          isLight ? 'text-sky-600' : 'text-cyan-400'
+                        }`}
+                      >
                         STEP {item.step}
                       </span>
-                      <h4 className="mt-1.5 font-display text-base font-semibold text-[#F8FAFC]">
+                      <h4
+                        className={`mt-1.5 font-display text-base font-bold ${
+                          isLight ? 'text-slate-900' : 'text-white'
+                        }`}
+                      >
                         {item.title}
                       </h4>
-                      <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                      <p
+                        className={`mt-2 text-xs leading-relaxed ${
+                          isLight ? 'text-slate-600' : 'text-slate-300'
+                        }`}
+                      >
                         {item.description}
                       </p>
                     </div>
@@ -254,25 +394,48 @@ export function FreelanceModal() {
 
               {/* 3. Tech Stack + Client Guarantees */}
               <section className="grid gap-5 lg:grid-cols-12">
-                <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 lg:col-span-7">
-                  <h3 className="font-display text-base font-bold text-[#F8FAFC]">
-                    Tech Stack &amp; AI-Accelerated Workflow
+                <div
+                  className={`rounded-2xl border p-5 lg:col-span-7 ${
+                    isLight
+                      ? 'border-sky-200/80 bg-white shadow-sm'
+                      : 'border-white/12 bg-white/[0.03]'
+                  }`}
+                >
+                  <h3
+                    className={`font-display text-base font-bold ${
+                      isLight ? 'text-slate-900' : 'text-white'
+                    }`}
+                  >
+                    {lang === 'id'
+                      ? 'Tech Stack & Alur Rekayasa Berbantuan AI'
+                      : 'Tech Stack & AI-Accelerated Workflow'}
                   </h3>
-                  <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                    {TECH_STACK_GROUPS.map((group) => (
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                    {techGroups.map((group) => (
                       <div key={group.code}>
-                        <div className="font-mono text-[10px] tracking-[0.14em] text-[#D4AF37] uppercase">
+                        <div
+                          className={`font-mono text-[10px] font-bold tracking-[0.14em] uppercase ${
+                            isLight ? 'text-sky-600' : 'text-cyan-400'
+                          }`}
+                        >
                           {group.category}
                         </div>
                         <div className="mt-1.5 flex flex-wrap gap-1.5">
-                          {group.items.map((item) => (
-                            <span
-                              key={item}
-                              className="rounded border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-slate-200"
-                            >
-                              {item}
-                            </span>
-                          ))}
+                          {group.items.map((item) => {
+                            const shortLabel = item.split('—')[0].trim()
+                            return (
+                              <span
+                                key={item}
+                                className={`rounded-md border px-2 py-0.5 font-mono text-[11px] font-medium ${
+                                  isLight
+                                    ? 'border-sky-200/80 bg-sky-50 text-slate-700'
+                                    : 'border-cyan-400/20 bg-white/[0.05] text-sky-100'
+                                }`}
+                              >
+                                {shortLabel}
+                              </span>
+                            )
+                          })}
                         </div>
                       </div>
                     ))}
@@ -280,16 +443,32 @@ export function FreelanceModal() {
                 </div>
 
                 <div className="space-y-3 lg:col-span-5">
-                  {CLIENT_GUARANTEES.map((g) => (
+                  {guarantees.map((g) => (
                     <div
                       key={g.title}
-                      className="rounded-2xl border border-white/10 bg-white/[0.02] p-4"
+                      className={`rounded-2xl border p-4 ${
+                        isLight
+                          ? 'border-sky-200/80 bg-white shadow-sm'
+                          : 'border-white/12 bg-white/[0.03]'
+                      }`}
                     >
-                      <div className="flex items-center gap-2 font-display text-sm font-semibold text-[#F8FAFC]">
-                        <ShieldCheck className="h-4 w-4 text-[#D4AF37]" />
+                      <div
+                        className={`flex items-center gap-2 font-display text-sm font-bold ${
+                          isLight ? 'text-slate-900' : 'text-white'
+                        }`}
+                      >
+                        <ShieldCheck
+                          className={`h-4 w-4 shrink-0 ${
+                            isLight ? 'text-sky-600' : 'text-cyan-400'
+                          }`}
+                        />
                         <span>{g.title}</span>
                       </div>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                      <p
+                        className={`mt-1 text-xs leading-relaxed ${
+                          isLight ? 'text-slate-600' : 'text-slate-300'
+                        }`}
+                      >
                         {g.description}
                       </p>
                     </div>
@@ -299,10 +478,23 @@ export function FreelanceModal() {
             </div>
 
             {/* Direct Booking CTA Footer */}
-            <div className="shrink-0 border-t border-white/10 bg-[#090B10]/95 px-5 py-4 sm:px-8">
+            <div
+              className={`shrink-0 border-t px-5 py-4 sm:px-8 ${
+                isLight
+                  ? 'border-sky-100 bg-white'
+                  : 'border-cyan-400/15 bg-[#09162B]'
+              }`}
+            >
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="font-mono text-xs text-slate-400">
-                  {CONTACT_LINKS.location} • Free Discovery &amp; Fixed Quote
+                <div
+                  className={`font-mono text-xs ${
+                    isLight ? 'text-slate-600' : 'text-slate-300'
+                  }`}
+                >
+                  {CONTACT_LINKS.location} •{' '}
+                  {lang === 'id'
+                    ? 'Konsultasi Gratis & Penawaran Pasti'
+                    : 'Free Discovery & Fixed Quote'}
                 </div>
                 <div className="flex flex-wrap items-center gap-2.5">
                   <a
@@ -310,19 +502,33 @@ export function FreelanceModal() {
                     href={CONTACT_LINKS.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#D4AF37] px-4 py-2.5 text-xs font-semibold text-[#07080B] transition hover:bg-[#E5C158] sm:text-sm"
+                    className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition sm:text-sm ${
+                      isLight
+                        ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-md shadow-sky-500/25 hover:from-blue-700 hover:to-cyan-600'
+                        : 'bg-cyan-400 text-slate-950 hover:bg-cyan-300'
+                    }`}
                   >
                     <MessageCircle className="h-4 w-4" />
-                    <span>Chat WhatsApp</span>
+                    <span>
+                      {lang === 'id' ? 'Chat WhatsApp' : 'WhatsApp Chat'}
+                    </span>
                   </a>
                   <a
                     id="freelance-gmail-cta"
                     href={CONTACT_LINKS.gmailUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-[#D4AF37]/50 hover:text-white sm:text-sm"
+                    className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold transition sm:text-sm ${
+                      isLight
+                        ? 'border-sky-200 bg-sky-50 text-sky-800 hover:border-sky-400 hover:bg-sky-100'
+                        : 'border-cyan-400/30 bg-white/5 text-sky-100 hover:border-cyan-400/60 hover:bg-white/10'
+                    }`}
                   >
-                    <Mail className="h-4 w-4 text-[#D4AF37]" />
+                    <Mail
+                      className={`h-4 w-4 ${
+                        isLight ? 'text-sky-600' : 'text-cyan-400'
+                      }`}
+                    />
                     <span>Email (Gmail)</span>
                   </a>
                   <a
@@ -330,7 +536,11 @@ export function FreelanceModal() {
                     href={CONTACT_LINKS.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-[#D4AF37]/50 hover:text-white sm:text-sm"
+                    className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold transition sm:text-sm ${
+                      isLight
+                        ? 'border-slate-200 bg-white text-slate-700 hover:border-sky-400 hover:text-sky-700'
+                        : 'border-white/15 bg-white/5 text-slate-200 hover:border-cyan-400/50 hover:text-white'
+                    }`}
                   >
                     <GitHubSvg className="h-4 w-4" />
                     <span>GitHub</span>

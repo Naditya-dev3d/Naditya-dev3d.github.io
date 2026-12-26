@@ -1,3 +1,5 @@
+import type { LangMode } from '../store/usePortfolioStore'
+
 export interface AboutPanelData {
   id: string
   index: string
@@ -37,6 +39,11 @@ export interface WorkflowStep {
   description: string
 }
 
+export interface ClientGuarantee {
+  title: string
+  description: string
+}
+
 export const CONTACT_LINKS = {
   whatsappUrl:
     'https://wa.me/6285861522495?text=Halo%20Naditya,%20saya%20tertarik%20mendiskusikan%20pembuatan%20website%20dari%20portofolio%203D%20Anda.',
@@ -48,7 +55,7 @@ export const CONTACT_LINKS = {
   location: 'Bali, Indonesia (WITA / GMT+8)',
 } as const
 
-export const ABOUT_PANELS: AboutPanelData[] = [
+export const ABOUT_PANELS_ID: AboutPanelData[] = [
   {
     id: 'about-profile',
     index: '01',
@@ -93,7 +100,52 @@ export const ABOUT_PANELS: AboutPanelData[] = [
   },
 ]
 
-export const TECH_STACK_GROUPS: TechStackGroup[] = [
+export const ABOUT_PANELS_EN: AboutPanelData[] = [
+  {
+    id: 'about-profile',
+    index: '01',
+    category: 'PROFILE & PHILOSOPHY',
+    title: 'Naditya Mahardika',
+    summary:
+      'Full-Stack & 3D Web Developer based in Bali, Indonesia. Crafting precision web interfaces that unite modern architectural aesthetics, smooth 60 FPS performance, and measurable business structure to turn visitors into real clients.',
+    bullets: [
+      '100% custom-built from scratch — zero generic templates or bloated page builders',
+      'Relentless focus on typographic clarity, fast load times, mobile responsiveness & client conversion',
+      'Available for both Indonesian local businesses and remote international teams (WITA / GMT+8)',
+    ],
+    footerTag: 'NADITYA-DEV3D // BALI',
+  },
+  {
+    id: 'about-expertise',
+    index: '02',
+    category: 'CORE EXPERTISE',
+    title: 'Full-Stack, 3D & Spatial',
+    summary:
+      'Bridging modern full-stack software engineering with real-time WebGL graphics to deliver fast, interactive, scalable digital products that leave a lasting visual impression across both desktop and mobile devices.',
+    bullets: [
+      'Ultra-fast, SEO-ready General Landing Pages engineered for clinics, SMBs & corporate brands',
+      'Interactive 3D Websites (PBR Materials, 3D Product Configurators, Scrollytelling & Custom Shaders)',
+      'Living Spatial Web (3D architectural tours, 360° digital exhibitions, full-stack apps & playable web games)',
+    ],
+    footerTag: '60 FPS // PBR WEBGL',
+  },
+  {
+    id: 'about-ai-workflow',
+    index: '03',
+    category: 'AI-ACCELERATED ENGINEERING',
+    title: 'AI-Integrated Workflow',
+    summary:
+      'Modern AI coding tools are embedded directly into every stage of engineering — accelerating architecture research, 3D prototyping, and automated QA so clients receive production-grade results faster without compromising code quality.',
+    bullets: [
+      'Faster design-to-staging iterations with live preview links you can test directly on desktop & mobile',
+      'Automated edge-case checks, GPU profiling & strict TypeScript architecture for long-term maintainability',
+      '100% bespoke delivery tailored to your brand + full source code ownership handover',
+    ],
+    footerTag: 'RAPID // CLEAN CODE',
+  },
+]
+
+export const TECH_STACK_GROUPS_ID: TechStackGroup[] = [
   {
     category: 'Frontend Architecture',
     code: 'SYS-FE',
@@ -144,7 +196,58 @@ export const TECH_STACK_GROUPS: TechStackGroup[] = [
   },
 ]
 
-export const FREELANCE_TIERS: FreelanceTier[] = [
+export const TECH_STACK_GROUPS_EN: TechStackGroup[] = [
+  {
+    category: 'Frontend Architecture',
+    code: 'SYS-FE',
+    description:
+      'Engineering ultra-responsive, modular web interfaces built on strict TypeScript component architecture and precision state management for effortless long-term scaling.',
+    items: [
+      'React 19 & TypeScript — declarative UI foundation free of runtime bugs',
+      'Vite & Tailwind CSS — instant builds with architectural design precision',
+      'Framer Motion — cinematic 60 FPS HUD transitions & micro-interactions',
+      'Zustand — lightweight spatial state without unnecessary re-renders',
+    ],
+  },
+  {
+    category: '3D, WebGL & Shaders',
+    code: 'SYS-3D',
+    description:
+      'Crafting real-time 3D experiences directly in the browser with physically based PBR lighting, damped spline camera choreography, and strict GPU budgeting across desktop and mobile.',
+    items: [
+      'Three.js & React Three Fiber — real-time 60 FPS WebGL rendering engine',
+      'Drei & Postprocessing — HDR studio environments, Bloom & Vignette',
+      'Custom GLSL Shaders — organic morphing cores, Fresnel & kinetic FX',
+      'PBR Lighting & DPR Scaling — razor-sharp visuals with low battery draw',
+    ],
+  },
+  {
+    category: 'Backend & Deployment',
+    code: 'SYS-BE',
+    description:
+      'Connecting interactive frontends to secure APIs, modern databases, and automated CI/CD pipelines so your platform stays fast, globally available, and production-resilient.',
+    items: [
+      'Node.js & REST APIs — structured backend services with fast responses',
+      'Modern SQL / NoSQL — scalable data modeling, auth & client dashboards',
+      'GitHub Actions CI/CD — automated testing & zero-downtime publishing',
+      'Vercel & GitHub Pages — global edge CDN delivery with full HTTPS',
+    ],
+  },
+  {
+    category: 'AI Engineering Workflow',
+    code: 'SYS-AI',
+    description:
+      'Leveraging AI-assisted engineering workflows to accelerate visual exploration, architectural refinement, and thorough quality verification prior to final client handover.',
+    items: [
+      'AI-Accelerated Prototyping — faster concept validation & live staging',
+      'Automated QA & Debugging — early detection of layout & logic edge cases',
+      'Clean Code Refactoring — modular, readable & well-documented codebases',
+      'Performance Profiling — bundle optimization, FPS & Core Web Vitals',
+    ],
+  },
+]
+
+export const FREELANCE_TIERS_ID: FreelanceTier[] = [
   {
     id: 'tier-landing',
     tier: 'TIER 01',
@@ -215,44 +318,186 @@ export const FREELANCE_TIERS: FreelanceTier[] = [
   },
 ]
 
-export const WORKFLOW_STEPS: WorkflowStep[] = [
+export const FREELANCE_TIERS_EN: FreelanceTier[] = [
+  {
+    id: 'tier-landing',
+    tier: 'TIER 01',
+    name: 'General Landing Page',
+    subtitle: 'SMBs, Clinics, Professional Services & Product Launches',
+    minIDR: 1_500_000,
+    maxIDR: 3_000_000,
+    priceIDR: 'Rp 1.500.000 – Rp 3.000.000',
+    complexity: 'Intermediate',
+    timeline: '3–5 Days',
+    features: [
+      'Custom single-page design — crisp, responsive & ultra-fast',
+      'SEO optimization, Open Graph & high-conversion section structure',
+      'Direct lead capture wired to WhatsApp & Gmail',
+      'Smooth motion transitions + 2 minor revisions included',
+    ],
+  },
+  {
+    id: 'tier-interactive-3d',
+    tier: 'TIER 02',
+    name: 'Interactive 3D Website',
+    subtitle: 'Fintech, Corporate Luxury & 3D Product Scrollytelling',
+    minIDR: 4_000_000,
+    maxIDR: 8_000_000,
+    priceIDR: 'Rp 4.000.000 – Rp 8.000.000',
+    complexity: 'Advanced (WebGL)',
+    timeline: '1–2 Weeks',
+    popular: true,
+    features: [
+      'Available as a 3D Landing Page or full Multi-Page Website',
+      '3D Hero Centerpiece / Metallic Card / PBR Product Scrollytelling',
+      '60 FPS GPU optimization (DPR cap) & responsive mobile adaptation',
+      'Exclusive brand art direction + 3 minor revisions included',
+    ],
+  },
+  {
+    id: 'tier-spatial-fullstack',
+    tier: 'TIER 03',
+    name: 'Spatial 3D Web / Full-Stack App',
+    subtitle: '3D Property Tours, Digital Exhibitions & Complex Web Apps',
+    minIDR: 8_000_000,
+    maxIDR: 15_000_000,
+    plus: true,
+    priceIDR: 'Rp 8.000.000 – Rp 15.000.000+',
+    complexity: 'Expert',
+    timeline: '2–4 Weeks',
+    features: [
+      'Full 3D spatial navigation (Spline Camera, Portals, 360° Galleries)',
+      'Or custom Full-Stack application (Dashboard, API, Auth & Database)',
+      'Zustand state architecture, custom shaders & scalable codebase',
+      'Production deployment + 3 minor revisions included',
+    ],
+  },
+  {
+    id: 'tier-custom',
+    tier: 'TIER 04',
+    name: 'Custom / Agency Sub-Contract',
+    subtitle: 'White-Label 3D Frontend & Bespoke Interactive Builds',
+    priceIDR: 'Custom Fixed Quote',
+    customPriceUSD: 'Custom Fixed Quote',
+    complexity: 'Tailored',
+    timeline: 'Flexible',
+    features: [
+      'White-label partnership for digital agencies & design studios',
+      'Interactive prototypes, playable web games, or custom simulations',
+      'Transparent milestone cadence & clean TypeScript handover',
+    ],
+  },
+]
+
+export const WORKFLOW_STEPS_ID: WorkflowStep[] = [
   {
     step: '01',
     title: 'Diskusi & Penawaran Pasti',
     description:
-      'Diskusikan tujuan bisnis, referensi visual, dan fitur yang dibutuhkan. Anda menerima rincian ruang lingkup, estimasi waktu, dan harga tetap tanpa biaya tersembunyi.',
+      'Diskusikan tujuan bisnis, referensi visual, dan fitur yang dibutuhkan. Anda akan menerima rincian ruang lingkup kerja, estimasi waktu, dan harga tetap tanpa biaya tersembunyi.',
   },
   {
     step: '02',
     title: 'Desain & Pengembangan',
     description:
-      'Pengerjaan dimulai setelah konfirmasi DP 50% (atau skema 30/40/30 untuk aplikasi besar) dan pengiriman materi, dengan pembaruan progres berkala.',
+      'Pengerjaan dimulai setelah konfirmasi DP 50% (atau skema 30/40/30 untuk aplikasi besar) dan pengiriman materi. Anda akan menerima pembaruan progres secara berkala.',
   },
   {
     step: '03',
     title: 'Pratinjau Langsung & Revisi',
     description:
-      'Uji coba website secara langsung melalui live preview di desktop maupun mobile, lalu ajukan hingga 3 kali revisi minor hingga setiap detail sesuai ekspektasi.',
+      'Uji coba website secara langsung melalui live preview di perangkat desktop maupun mobile, lalu ajukan hingga 3 kali revisi minor hingga setiap detail sesuai ekspektasi.',
   },
   {
     step: '04',
     title: 'Peluncuran & Serah Terima Penuh',
     description:
-      'Setelah pelunasan 50%, website dipublikasikan ke domain Anda disertai penyerahan 100% full source code (GitHub atau ZIP) dan panduan singkat.',
+      'Setelah pelunasan 50%, website langsung dipublikasikan ke domain Anda disertai penyerahan 100% full source code (GitHub atau ZIP) dan panduan penggunaan singkat.',
   },
 ]
 
-export const CLIENT_GUARANTEES = [
+export const WORKFLOW_STEPS_EN: WorkflowStep[] = [
+  {
+    step: '01',
+    title: 'Discovery & Fixed Proposal',
+    description:
+      'Share your business goals, visual references, and required features. You receive a clear scope breakdown, timeline estimate, and fixed quote with zero hidden fees.',
+  },
+  {
+    step: '02',
+    title: 'Design & Development',
+    description:
+      'Production begins upon 50% deposit confirmation (or 30/40/30 milestone split for large apps) and asset delivery, with regular progress updates along the way.',
+  },
+  {
+    step: '03',
+    title: 'Live Preview & Revisions',
+    description:
+      'Test the live staging website directly on both desktop and mobile devices, and request up to 3 minor revisions until every detail matches your expectations.',
+  },
+  {
+    step: '04',
+    title: 'Launch & Full Handover',
+    description:
+      'Upon final 50% settlement, your website is deployed live to your domain with 100% full source code ownership (GitHub or ZIP) plus a concise usage guide.',
+  },
+]
+
+export const CLIENT_GUARANTEES_ID: ClientGuarantee[] = [
   {
     title: '100% Kepemilikan Kode Sumber',
-    description: 'Tanpa jebakan biaya builder bulanan. Full source code diserahkan penuh via GitHub atau ZIP.',
+    description:
+      'Tanpa jebakan biaya builder bulanan. Full source code diserahkan penuh via GitHub atau ZIP.',
   },
   {
     title: 'Garansi Teknis Bebas Bug 30 Hari',
-    description: 'Perbaikan bug, tata letak, dan performa gratis selama 30 hari pasca-peluncuran.',
+    description:
+      'Perbaikan bug, tata letak, dan performa gratis selama 30 hari pasca-peluncuran.',
   },
   {
     title: 'Maintenance Opsional',
-    description: 'Mulai dari Rp 300.000/bln (~$19/mo) untuk pembaruan konten, backup, dan monitoring.',
+    description:
+      'Mulai dari Rp 300.000/bln (~$19/mo) untuk pembaruan konten, backup, dan monitoring.',
   },
-] as const
+]
+
+export const CLIENT_GUARANTEES_EN: ClientGuarantee[] = [
+  {
+    title: '100% Source Code Ownership',
+    description:
+      'No monthly page-builder lock-in. Complete source code is handed over in full via GitHub or ZIP.',
+  },
+  {
+    title: '30-Day Bug-Free Technical Warranty',
+    description:
+      'Complimentary fixes for any bugs, layout issues, or performance regressions for 30 days post-launch.',
+  },
+  {
+    title: 'Optional Ongoing Maintenance',
+    description:
+      'Starting from $19/mo (Rp 300k/mo) for content updates, backups, and uptime monitoring.',
+  },
+]
+
+// Bilingual getter helpers driven by the global EN/ID toggle
+export const getAboutPanels = (lang: LangMode): AboutPanelData[] =>
+  lang === 'id' ? ABOUT_PANELS_ID : ABOUT_PANELS_EN
+
+export const getTechStackGroups = (lang: LangMode): TechStackGroup[] =>
+  lang === 'id' ? TECH_STACK_GROUPS_ID : TECH_STACK_GROUPS_EN
+
+export const getFreelanceTiers = (lang: LangMode): FreelanceTier[] =>
+  lang === 'id' ? FREELANCE_TIERS_ID : FREELANCE_TIERS_EN
+
+export const getWorkflowSteps = (lang: LangMode): WorkflowStep[] =>
+  lang === 'id' ? WORKFLOW_STEPS_ID : WORKFLOW_STEPS_EN
+
+export const getClientGuarantees = (lang: LangMode): ClientGuarantee[] =>
+  lang === 'id' ? CLIENT_GUARANTEES_ID : CLIENT_GUARANTEES_EN
+
+// Default exports preserved for backwards compatibility
+export const ABOUT_PANELS = ABOUT_PANELS_EN
+export const TECH_STACK_GROUPS = TECH_STACK_GROUPS_EN
+export const FREELANCE_TIERS = FREELANCE_TIERS_EN
+export const WORKFLOW_STEPS = WORKFLOW_STEPS_EN
+export const CLIENT_GUARANTEES = CLIENT_GUARANTEES_EN

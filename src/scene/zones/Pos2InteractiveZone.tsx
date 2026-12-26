@@ -323,18 +323,34 @@ export function Pos2InteractiveZone() {
             parentPos={2}
             position={leftBranch.portalPosition}
             rotationY={leftBranch.portalRotationY}
-            badge="CABANG KIRI (90°) • TEMA 01"
+            badge={
+              lang === 'id'
+                ? 'CABANG KIRI (90°) • TEMA 01'
+                : 'LEFT WING (90°) • THEME 01'
+            }
             title="Fintech & Corporate Luxury"
-            subtitle="3D Metallic Card & Executive Product Configurator"
+            subtitle={
+              lang === 'id'
+                ? 'Kartu Logam 3D & Konfigurator Produk Eksekutif'
+                : '3D Metallic Card & Executive Product Configurator'
+            }
           />
           <SpatialPortalNode
             branchId="pos2-right"
             parentPos={2}
             position={rightBranch.portalPosition}
             rotationY={rightBranch.portalRotationY}
-            badge="CABANG KANAN (90°) • TEMA 02"
+            badge={
+              lang === 'id'
+                ? 'CABANG KANAN (90°) • TEMA 02'
+                : 'RIGHT WING (90°) • THEME 02'
+            }
             title="3D Product Scrollytelling"
-            subtitle="Refractive Perfume, Skincare & Commercial F&B"
+            subtitle={
+              lang === 'id'
+                ? 'Parfum Kaca Refraktif, Skincare & F&B Komersial'
+                : 'Refractive Perfume, Skincare & Commercial F&B'
+            }
           />
         </>
       )}

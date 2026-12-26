@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Float } from '@react-three/drei'
 import * as THREE from 'three'
-import { ABOUT_PANELS } from '../../data/services'
+import { getAboutPanels } from '../../data/services'
 import { usePortfolioStore } from '../../store/usePortfolioStore'
 import { ZoneKineticProps } from '../components/ZoneKineticProps'
 
@@ -160,6 +160,7 @@ function FloatingFragmentPlane({
 
 export function Pos4AboutZone() {
   const theme = usePortfolioStore((s) => s.theme)
+  const lang = usePortfolioStore((s) => s.lang)
   const isLight = theme === 'light'
 
   // Wide, grand, collision-free floating 3D planes for each About chapter:
@@ -167,6 +168,7 @@ export function Pos4AboutZone() {
   // Lower Fragment B (y = -1.95, h = 3.22 -> top -0.34)
   // Guaranteed 0.96-unit open vertical air gap (zero collision even during float!)
   const fragments = useMemo(() => {
+    const panels = getAboutPanels(lang)
     const baseAngles = [0, -90, 90, 180]
     const items: {
       key: string
@@ -181,7 +183,7 @@ export function Pos4AboutZone() {
       phase: number
     }[] = []
 
-    ABOUT_PANELS.forEach((panel, idx) => {
+    panels.forEach((panel, idx) => {
       const accent = FRAGMENT_ACCENTS[idx % FRAGMENT_ACCENTS.length]
       const deg = baseAngles[idx % baseAngles.length]
       const rad = THREE.MathUtils.degToRad(deg)
@@ -192,7 +194,7 @@ export function Pos4AboutZone() {
       const hx = Math.sin(rad) * hR
       const hz = -Math.cos(rad) * hR
       items.push({
-        key: `${panel.id}-head`,
+        key: `${panel.id}-head-${lang}`,
         eyebrow: `${panel.index} · ${panel.category}`,
         headline: panel.title,
         body: panel.summary,
@@ -209,8 +211,11 @@ export function Pos4AboutZone() {
       const dx = Math.sin(rad) * dR
       const dz = -Math.cos(rad) * dR
       items.push({
-        key: `${panel.id}-detail`,
-        eyebrow: `${panel.index} · KEY HIGHLIGHTS`,
+        key: `${panel.id}-detail-${lang}`,
+        eyebrow:
+          lang === 'id'
+            ? `${panel.index} · POIN UTAMA`
+            : `${panel.index} · KEY HIGHLIGHTS`,
         headline: panel.footerTag,
         bullets: panel.bullets,
         accent,
@@ -222,7 +227,7 @@ export function Pos4AboutZone() {
     })
 
     return items
-  }, [])
+  }, [lang])
 
   return (
     <group position={[-42, 18.0, -228]}>
