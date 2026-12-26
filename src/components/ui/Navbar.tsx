@@ -8,6 +8,8 @@ import {
 
 export function Navbar() {
   const [isHovered, setIsHovered] = useState(false)
+  const [showDurationTip, setShowDurationTip] = useState(false)
+  const [durationDraft, setDurationDraft] = useState<string | null>(null)
 
   const currentPos = usePortfolioStore((s) => s.currentPos)
   const activeBranch = usePortfolioStore((s) => s.activeBranch)
@@ -33,11 +35,29 @@ export function Navbar() {
     ? BRANCH_LABELS[activeBranch]
     : `${activeWaypoint.code} — ${wpLabel.toUpperCase()}`
 
+  const commitDuration = (raw: string) => {
+    const parsed = parseInt(raw, 10)
+    if (!Number.isNaN(parsed) && parsed >= 1) {
+      setAutoPlayIntervalSec(parsed)
+    }
+    setDurationDraft(null)
+  }
+
+  const recommendations = [
+    { sec: 3, label: lang === 'id' ? 'Cepat' : 'Quick' },
+    { sec: 5, label: lang === 'id' ? 'Rekomendasi' : 'Recommended', best: true },
+    { sec: 8, label: lang === 'id' ? 'Santai' : 'Relaxed' },
+    { sec: 12, label: lang === 'id' ? 'Detail' : 'Deep' },
+  ]
+
   return (
     /* Auto-hiding magnetic hover zone at top of viewport */
     <header
       onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onMouseLeave={() => {
+        setIsHovered(false)
+        setShowDurationTip(false)
+      }}
       onTouchStart={() => setIsHovered(true)}
       className="fixed inset-x-0 top-0 z-40 px-3 pt-2.5 pb-6 sm:px-6 sm:pt-4"
     >
@@ -105,11 +125,11 @@ export function Navbar() {
           </span>
         </div>
 
-        {/* Right: Ultra-Compact [Play + Interval] + [360°] + [EN/ID] + [Light/Dark] + [Freelance Services] */}
+        {/* Right: Ultra-Compact [Play + Custom Seconds Input] + [360°] + [EN/ID] + [Light/Dark] + [Freelance Services] */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          {/* Unified Compact Auto-Play + Configurable Interval Selector */}
+          {/* Unified Compact Auto-Play + Free Numeric Input with Interactive Hover Tooltip */}
           <div
-            className={`inline-flex h-7 items-center overflow-hidden rounded-full border transition sm:h-7.5 ${
+            className={`relative inline-flex h-7 items-center rounded-full border transition sm:h-7.5 ${
               isAutoPlaying
                 ? isLight
                   ? 'border-cyan-500 bg-cyan-500 text-white shadow-sm shadow-cyan-500/30'
@@ -133,7 +153,7 @@ export function Navbar() {
                     : `Start Auto-Tour (advance every ${autoPlayIntervalSec}s)`
               }
               aria-label={isAutoPlaying ? 'Pause auto tour' : 'Play auto tour'}
-              className={`inline-flex h-full cursor-pointer items-center gap-1 px-2 font-mono text-[10px] font-semibold tracking-wider transition sm:px-2.5 ${
+              className={`inline-flex h-full cursor-pointer items-center gap-1 rounded-l-full px-2 font-mono text-[10px] font-semibold tracking-wider transition sm:px-2.5 ${
                 isAutoPlaying
                   ? isLight
                     ? 'hover:bg-cyan-600'
@@ -166,40 +186,151 @@ export function Navbar() {
               }`}
             />
 
-            <select
-              id="nav-autoplay-interval-select"
-              value={autoPlayIntervalSec}
-              onChange={(e) => setAutoPlayIntervalSec(Number(e.target.value))}
-              aria-label={
-                lang === 'id'
-                  ? 'Atur durasi perpindahan pos (detik)'
-                  : 'Set auto-play interval in seconds'
-              }
-              title={
-                lang === 'id'
-                  ? 'Durasi pindah antar pos'
-                  : 'Seconds per waypoint'
-              }
-              className={`h-full cursor-pointer bg-transparent pr-1.5 pl-1 font-mono text-[10px] font-semibold focus:outline-none ${
-                isAutoPlaying
-                  ? isLight
-                    ? 'text-white'
-                    : 'text-slate-950'
-                  : isLight
-                    ? 'text-sky-700'
-                    : 'text-cyan-200'
-              }`}
+            {/* Custom Seconds Input + Hover Interactive Recommendation Popover */}
+            <div
+              onMouseEnter={() => setShowDurationTip(true)}
+              onMouseLeave={() => setShowDurationTip(false)}
+              className="relative flex h-full items-center rounded-r-full pr-2 pl-1.5"
             >
-              {[3, 5, 8, 10, 15].map((sec) => (
-                <option
-                  key={sec}
-                  value={sec}
-                  className={isLight ? 'bg-white text-slate-900' : 'bg-slate-900 text-sky-100'}
+              <input
+                id="nav-autoplay-interval-input"
+                type="text"
+                inputMode="numeric"
+                maxLength={2}
+                value={durationDraft ?? String(autoPlayIntervalSec)}
+                onFocus={() => {
+                  setShowDurationTip(true)
+                  setDurationDraft(String(autoPlayIntervalSec))
+                }}
+                onChange={(e) => {
+                  const cleaned = e.target.value.replace(/[^0-9]/g, '')
+                  setDurationDraft(cleaned)
+                  const parsed = parseInt(cleaned, 10)
+                  if (!Number.isNaN(parsed) && parsed >= 1 && parsed <= 60) {
+                    setAutoPlayIntervalSec(parsed)
+                  }
+                }}
+                onBlur={(e) => commitDuration(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    commitDuration((e.target as HTMLInputElement).value)
+                    ;(e.target as HTMLInputElement).blur()
+                  }
+                }}
+                aria-label={
+                  lang === 'id'
+                    ? 'Input durasi perpindahan pos dalam detik'
+                    : 'Custom auto-play duration in seconds'
+                }
+                className={`w-6 bg-transparent text-center font-mono text-[10px] font-bold focus:outline-none ${
+                  isAutoPlaying
+                    ? isLight
+                      ? 'text-white placeholder:text-white/60'
+                      : 'text-slate-950 placeholder:text-slate-950/60'
+                    : isLight
+                      ? 'text-sky-700 placeholder:text-sky-400'
+                      : 'text-cyan-200 placeholder:text-cyan-400/60'
+                }`}
+              />
+              <span
+                className={`pointer-events-none font-mono text-[9px] font-semibold opacity-80 ${
+                  isAutoPlaying
+                    ? isLight
+                      ? 'text-white'
+                      : 'text-slate-950'
+                    : isLight
+                      ? 'text-sky-600'
+                      : 'text-cyan-300'
+                }`}
+              >
+                s
+              </span>
+
+              {/* Interactive Hover Recommendation Tooltip (disappears when mouse leaves) */}
+              {showDurationTip && (
+                <div
+                  role="tooltip"
+                  className={`hud-glass absolute top-full right-0 z-50 mt-2.5 w-60 rounded-2xl p-3 text-left shadow-xl transition-all duration-150 ${
+                    isLight
+                      ? 'border-sky-200/90 text-slate-800'
+                      : 'border-cyan-400/35 text-sky-50'
+                  }`}
                 >
-                  {sec}s
-                </option>
-              ))}
-            </select>
+                  {/* Small invisible hover bridge so moving from input to tooltip never flickers */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute -top-3 inset-x-0 h-3 bg-transparent"
+                  />
+
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`font-mono text-[9px] font-bold tracking-[0.14em] uppercase ${
+                        isLight ? 'text-sky-600' : 'text-cyan-400'
+                      }`}
+                    >
+                      {lang === 'id' ? 'DURASI AUTO-PLAY' : 'AUTO-PLAY SPEED'}
+                    </span>
+                    <span
+                      className={`font-mono text-[9px] ${
+                        isLight ? 'text-slate-400' : 'text-slate-400'
+                      }`}
+                    >
+                      1–60s
+                    </span>
+                  </div>
+
+                  <p
+                    className={`mt-1 text-[11px] leading-snug ${
+                      isLight ? 'text-slate-600' : 'text-slate-300'
+                    }`}
+                  >
+                    {lang === 'id'
+                      ? 'Ketik angka bebas (1–60 dtk) atau pilih rekomendasi nyaman:'
+                      : 'Type any number (1–60s) or pick a comfortable preset:'}
+                  </p>
+
+                  <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+                    {recommendations.map((rec) => {
+                      const active = autoPlayIntervalSec === rec.sec
+                      return (
+                        <button
+                          key={rec.sec}
+                          type="button"
+                          onClick={() => {
+                            setAutoPlayIntervalSec(rec.sec)
+                            setDurationDraft(null)
+                          }}
+                          className={`flex cursor-pointer items-center justify-between rounded-xl border px-2 py-1.5 font-mono text-[10px] transition ${
+                            active
+                              ? isLight
+                                ? 'border-sky-500 bg-sky-500 text-white'
+                                : 'border-cyan-400 bg-cyan-400 text-slate-950'
+                              : isLight
+                                ? 'border-sky-100 bg-sky-50/70 text-slate-700 hover:border-sky-400 hover:bg-sky-100/70'
+                                : 'border-white/10 bg-white/[0.04] text-sky-100 hover:border-cyan-400/50 hover:bg-white/[0.08]'
+                          }`}
+                        >
+                          <span className="font-bold">{rec.sec}s</span>
+                          <span
+                            className={`text-[9px] ${
+                              active
+                                ? 'opacity-90'
+                                : rec.best
+                                  ? isLight
+                                    ? 'font-semibold text-sky-600'
+                                    : 'font-semibold text-cyan-300'
+                                  : 'opacity-70'
+                            }`}
+                          >
+                            {rec.label}
+                          </span>
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Compact 360° Free-Look Toggle */}

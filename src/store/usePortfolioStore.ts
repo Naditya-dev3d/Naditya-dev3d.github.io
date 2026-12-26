@@ -230,7 +230,7 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
   stopAutoPlay: () => set({ isAutoPlaying: false }),
 
   setAutoPlayIntervalSec: (sec) =>
-    set({ autoPlayIntervalSec: Math.max(2, Math.min(30, Math.round(sec))) }),
+    set({ autoPlayIntervalSec: Math.max(1, Math.min(60, Math.round(sec))) }),
 
   setLookSensitivity: (val) =>
     set({ lookSensitivity: Math.max(0.3, Math.min(2.5, val)) }),
