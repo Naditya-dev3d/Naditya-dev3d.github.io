@@ -1,88 +1,85 @@
 import { useEffect, useState } from 'react'
-import { AmbientSpace3D } from './components/AmbientSpace3D'
-import { ArsenalSection } from './components/ArsenalSection'
-import { FooterSection } from './components/FooterSection'
-import { FreelanceHubModal } from './components/FreelanceHubModal'
-import { HeroSection } from './components/HeroSection'
-import { Navbar } from './components/Navbar'
-import { ProjectDetailModal } from './components/ProjectDetailModal'
-import { ProjectsSection } from './components/ProjectsSection'
-import type { PortfolioProject } from './data/projects'
-import { LanguageProvider, type Lang } from './i18n'
+import { AnimatePresence, motion } from 'framer-motion'
+import { FreelanceModal } from './components/ui/FreelanceModal'
+import { Navbar } from './components/ui/Navbar'
+import { ProjectDetailModal } from './components/ui/ProjectDetailModal'
+import { WaypointHUD } from './components/ui/WaypointHUD'
+import { Experience } from './scene/Experience'
+import { usePortfolioStore } from './store/usePortfolioStore'
 
-type Theme = 'dark' | 'light'
-
-export function App() {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === 'undefined') return 'dark'
-    const saved = window.localStorage.getItem('naditya-theme')
-    return saved === 'light' ? 'light' : 'dark'
-  })
-  const [lang, setLang] = useState<Lang>(() => {
-    if (typeof window === 'undefined') return 'en'
-    const saved = window.localStorage.getItem('naditya-lang')
-    return saved === 'id' ? 'id' : 'en'
-  })
-  const [isFreelanceHubOpen, setIsFreelanceHubOpen] = useState(false)
-  const [selectedProject, setSelectedProject] =
-    useState<PortfolioProject | null>(null)
+function LoadingPreloader() {
+  const isLoaded = usePortfolioStore((s) => s.isLoaded)
+  const [progress, setProgress] = useState(18)
 
   useEffect(() => {
-    const root = document.documentElement
-    root.classList.remove('dark', 'light')
-    root.classList.add(theme)
-    window.localStorage.setItem('naditya-theme', theme)
-  }, [theme])
+    if (isLoaded) return
+    const interval = window.setInterval(() => {
+      setProgress((prev) => (prev < 92 ? prev + 14 : prev))
+    }, 120)
+    return () => window.clearInterval(interval)
+  }, [isLoaded])
 
-  useEffect(() => {
-    document.documentElement.lang = lang
-    window.localStorage.setItem('naditya-lang', lang)
-  }, [lang])
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
-  }
+  const displayProgress = isLoaded ? 100 : progress
 
   return (
-    <LanguageProvider lang={lang} setLang={setLang}>
-      <div className="relative min-h-screen bg-[#05070E] text-[#F8FAFC] transition-colors duration-300">
-        {/* Scroll-Reactive Floating 3D Elements & Particles Across Entire Page */}
-        <AmbientSpace3D theme={theme} />
+    <AnimatePresence>
+      {!isLoaded && (
+        <motion.div
+          id="spatial-preloader"
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.55, ease: 'easeOut' }}
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#07080B] px-6"
+        >
+          <div className="w-full max-w-xs text-center">
+            <div className="font-mono text-[11px] tracking-[0.28em] text-[#D4AF37] uppercase">
+              NADITYA // SPATIAL 3D
+            </div>
+            <div className="mt-4 h-[2px] w-full overflow-hidden rounded-full bg-white/10">
+              <motion.div
+                className="h-full bg-gradient-to-r from-[#C8D0DC] via-[#D4AF37] to-[#E5C158]"
+                animate={{ width: `${displayProgress}%` }}
+                transition={{ duration: 0.25 }}
+              />
+            </div>
+            <div className="mt-3 flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-slate-400 uppercase">
+              <span>Initializing WebGL Rig</span>
+              <span>{displayProgress}%</span>
+            </div>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
+}
 
-        <Navbar
-          theme={theme}
-          onToggleTheme={toggleTheme}
-          onOpenFreelanceHub={() => setIsFreelanceHubOpen(true)}
-        />
+export function App() {
+  // Global Escape handler: close active modal first, otherwise exit active sub-branch
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      const st = usePortfolioStore.getState()
+      if (st.selectedProject !== null) {
+        st.closeProjectModal()
+      } else if (st.isServicesModalOpen) {
+        st.setServicesModalOpen(false)
+      } else if (st.activeBranch !== null) {
+        st.exitBranch()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
 
-        <main className="relative z-10">
-          <HeroSection
-            theme={theme}
-            onOpenFreelanceHub={() => setIsFreelanceHubOpen(true)}
-          />
-          <ProjectsSection
-            onSelectProject={(project) => setSelectedProject(project)}
-          />
-          <ArsenalSection />
-        </main>
-
-        <div className="relative z-10">
-          <FooterSection
-            onOpenFreelanceHub={() => setIsFreelanceHubOpen(true)}
-          />
-        </div>
-
-        {/* Interactive Modals */}
-        <FreelanceHubModal
-          isOpen={isFreelanceHubOpen}
-          onClose={() => setIsFreelanceHubOpen(false)}
-        />
-        <ProjectDetailModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
-      </div>
-    </LanguageProvider>
+  return (
+    <div className="relative h-full w-full overflow-hidden bg-[#07080B] text-[#F8FAFC]">
+      <LoadingPreloader />
+      <Experience />
+      <Navbar />
+      <WaypointHUD />
+      <ProjectDetailModal />
+      <FreelanceModal />
+    </div>
   )
 }
 
