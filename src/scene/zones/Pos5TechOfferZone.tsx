@@ -314,15 +314,17 @@ export function Pos5TechOfferZone() {
   // Build 360° ring coordinates around each chamber center
   const techBlocks = useMemo(() => {
     const anglesDeg = [-45, 45, 135, -135]
-    const radius = 8.4
+    const heights = [1.45, -1.15, 1.25, -1.05]
+    const radii = [10.4, 11.4, 10.6, 11.2]
     const dummy = new THREE.Object3D()
     return TECH_STACK_GROUPS.map((group, idx) => {
       const rad = THREE.MathUtils.degToRad(anglesDeg[idx])
-      const x = Math.sin(rad) * radius
-      const y = idx % 2 === 0 ? 0.35 : -0.15
-      const z = Math.cos(rad) * radius
+      const r = radii[idx % radii.length]
+      const x = Math.sin(rad) * r
+      const y = heights[idx % heights.length]
+      const z = Math.cos(rad) * r
       dummy.position.set(x, y, z)
-      dummy.lookAt(0, 0, 0)
+      dummy.lookAt(0, y * 0.25, 0)
       return {
         key: group.code,
         texture: createTechGroupTexture(
@@ -339,18 +341,19 @@ export function Pos5TechOfferZone() {
   }, [isLight])
 
   const serviceBlocks = useMemo(() => {
-    const radius = 9.4
     const dummy = new THREE.Object3D()
     const entries: {
       key: string
       texture: THREE.CanvasTexture
       angleDeg: number
+      radius: number
       y: number
     }[] = [
       ...FREELANCE_TIERS.map((tier, idx) => ({
         key: tier.id,
         angleDeg: [-90, -30, 30, 90][idx],
-        y: idx === 1 ? 0.35 : 0.0,
+        radius: [11.8, 12.8, 12.0, 12.6][idx],
+        y: [0.55, 1.85, -1.25, 1.45][idx],
         texture: createServiceTierTexture(
           tier.tier,
           tier.name,
@@ -364,8 +367,9 @@ export function Pos5TechOfferZone() {
       })),
       {
         key: 'workflow',
-        angleDeg: 145,
-        y: 0.25,
+        angleDeg: 150,
+        radius: 12.4,
+        y: -1.15,
         texture: createInfoClusterTexture(
           'WORKFLOW // 4 LANGKAH',
           'Alur Kerja Transparan',
@@ -378,8 +382,9 @@ export function Pos5TechOfferZone() {
       },
       {
         key: 'guarantees',
-        angleDeg: -145,
-        y: 0.1,
+        angleDeg: -150,
+        radius: 12.2,
+        y: 1.55,
         texture: createInfoClusterTexture(
           'ASSURANCE // GARANSI KLIEN',
           'Jaminan & Dukungan',
@@ -394,10 +399,10 @@ export function Pos5TechOfferZone() {
 
     return entries.map((entry, idx) => {
       const rad = THREE.MathUtils.degToRad(entry.angleDeg)
-      const x = Math.sin(rad) * radius
-      const z = -Math.cos(rad) * radius
+      const x = Math.sin(rad) * entry.radius
+      const z = -Math.cos(rad) * entry.radius
       dummy.position.set(x, entry.y, z)
-      dummy.lookAt(0, 0, 0)
+      dummy.lookAt(0, entry.y * 0.2, 0)
       return {
         key: entry.key,
         texture: entry.texture,
@@ -418,10 +423,10 @@ export function Pos5TechOfferZone() {
     const ctx = canvas.getContext('2d')
     if (ctx) {
       ctx.clearRect(0, 0, canvas.width, canvas.height)
-      const ink = isLight ? '#0F172A' : '#F8FAFC'
-      const muted = isLight ? '#475569' : '#CBD5E1'
-      const accent = isLight ? '#0284C7' : '#22D3EE'
-      const rule = isLight ? 'rgba(15, 23, 42, 0.14)' : 'rgba(148, 163, 184, 0.25)'
+      const ink = isLight ? '#171412' : '#F6F1E9'
+      const muted = isLight ? '#5C534A' : '#CFC3B4'
+      const accent = isLight ? '#C85A2B' : '#E8B959'
+      const rule = isLight ? 'rgba(23, 20, 18, 0.14)' : 'rgba(232, 185, 89, 0.25)'
       const cx = canvas.width / 2
 
       ctx.textAlign = 'center'
@@ -601,13 +606,13 @@ export function Pos5TechOfferZone() {
           position={[0, 5.2, 0]}
           intensity={isLight ? 22 : 16}
           distance={34}
-          color="#FFFFFF"
+          color="#FFF4E0"
         />
         <pointLight
           position={[0, -1.8, 0]}
           intensity={10}
           distance={22}
-          color="#38BDF8"
+          color="#E8B959"
         />
 
         {activeBranch === null && (
@@ -622,13 +627,13 @@ export function Pos5TechOfferZone() {
           </mesh>
         )}
 
-        {/* Return Transit Halo Ring leading Infinite Loop back to Pos 0 */}
+        {/* Return Transit Golden Halo Ring leading Infinite Loop back to Pos 0 */}
         <mesh ref={archRingRef} position={[0, 0.3, -12.5]}>
           <torusGeometry args={[3.8, 0.036, 16, 96]} />
           <meshStandardMaterial
-            color={isLight ? '#06B6D4' : '#22D3EE'}
-            emissive={isLight ? '#06B6D4' : '#22D3EE'}
-            emissiveIntensity={isLight ? 0.55 : 0.8}
+            color={isLight ? '#C49A45' : '#E8B959'}
+            emissive={isLight ? '#C85A2B' : '#E8B959'}
+            emissiveIntensity={isLight ? 0.35 : 0.75}
           />
         </mesh>
       </group>
@@ -659,15 +664,25 @@ export function Pos5TechOfferZone() {
         </>
       )}
 
-      {/* CHAMBER 05A: FRAMELESS 360° CORE TECH STACK (WEIGHTLESS) */}
+      {/* CHAMBER 05A: GRAND MULTI-TIER 360° CORE TECH STACK (WEIGHTLESS) */}
       {activeBranch === 'pos5-tech' && (
         <group position={techBranch.center}>
           <pointLight
-            position={[0, 5.5, 0]}
+            position={[0, 6.5, 0]}
             intensity={isLight ? 22 : 16}
-            distance={34}
-            color="#FFFFFF"
+            distance={36}
+            color="#FFF4E0"
           />
+          <mesh position={[0, 4.8, 0]} rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[10.5, 0.03, 14, 96]} />
+            <meshStandardMaterial
+              color={isLight ? '#C49A45' : '#E8B959'}
+              emissive={isLight ? '#C85A2B' : '#E8B959'}
+              emissiveIntensity={0.35}
+              transparent
+              opacity={0.55}
+            />
+          </mesh>
           {techBlocks.map((block) => (
             <FloatingTextBlock
               key={block.key}
@@ -675,21 +690,31 @@ export function Pos5TechOfferZone() {
               position={block.position}
               rotationY={block.rotationY}
               phase={block.phase}
-              size={[4.8, 3.8]}
+              size={[5.4, 4.2]}
             />
           ))}
         </group>
       )}
 
-      {/* CHAMBER 05B: FRAMELESS 360° SERVICE PACKAGES (WEIGHTLESS) */}
+      {/* CHAMBER 05B: GRAND MULTI-TIER 360° SERVICE PACKAGES (WEIGHTLESS) */}
       {activeBranch === 'pos5-services' && (
         <group position={servicesBranch.center}>
           <pointLight
-            position={[0, 5.5, 0]}
+            position={[0, 6.5, 0]}
             intensity={isLight ? 22 : 16}
-            distance={36}
-            color="#FFFFFF"
+            distance={38}
+            color="#FFF4E0"
           />
+          <mesh position={[0, 5.2, 0]} rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[11.8, 0.032, 14, 96]} />
+            <meshStandardMaterial
+              color={isLight ? '#C85A2B' : '#E8B959'}
+              emissive={isLight ? '#C85A2B' : '#E8B959'}
+              emissiveIntensity={0.35}
+              transparent
+              opacity={0.55}
+            />
+          </mesh>
           {serviceBlocks.map((block) => (
             <FloatingTextBlock
               key={block.key}
@@ -697,7 +722,7 @@ export function Pos5TechOfferZone() {
               position={block.position}
               rotationY={block.rotationY}
               phase={block.phase}
-              size={[4.8, 4.3]}
+              size={[5.4, 4.8]}
             />
           ))}
         </group>

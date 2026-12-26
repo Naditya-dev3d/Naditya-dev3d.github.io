@@ -52,14 +52,14 @@ const PORTAL_STYLES: Record<BranchId, PortalPreviewStyle> = {
     secondary: '#2563EB',
     bgEnd: '#F5F3FF',
     highlights: ['Brutalist 3D Tech Hall', 'Monolith Spatial Showcase', 'High-Contrast WebGL Motion'],
-    shortcut: 'PRESS [ W ] OR CLICK TO ENTER',
+    shortcut: 'PRESS [ D ] OR CLICK TO ENTER',
   },
   'pos3-game': {
     accent: '#C026D3',
     secondary: '#0284C7',
     bgEnd: '#FDF4FF',
     highlights: ['Playable 3D Chess & Arena', 'Interactive Browser Physics', 'Zero-Install WebGL Gaming'],
-    shortcut: 'PRESS [ D ] OR CLICK TO ENTER',
+    shortcut: 'PRESS [ S ] OR CLICK TO ENTER',
   },
   'pos5-tech': {
     accent: '#0284C7',

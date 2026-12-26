@@ -139,55 +139,116 @@ function Pos3FloatingWelcome({
 }) {
   const texture = useMemo(() => {
     const canvas = document.createElement('canvas')
-    canvas.width = 1600
-    canvas.height = 460
+    canvas.width = 1640
+    canvas.height = 880
     const ctx = canvas.getContext('2d')
     if (ctx) {
       ctx.clearRect(0, 0, canvas.width, canvas.height)
-      const ink = isLight ? '#0F172A' : '#F8FAFC'
-      const muted = isLight ? '#475569' : '#CBD5E1'
-      const accent = isLight ? '#0284C7' : '#22D3EE'
+      const ink = isLight ? '#171412' : '#F6F1E9'
+      const muted = isLight ? '#5C534A' : '#CFC3B4'
+      const accent = isLight ? '#C85A2B' : '#E8B959'
+      const rule = isLight ? 'rgba(23, 20, 18, 0.14)' : 'rgba(232, 185, 89, 0.24)'
       const cx = canvas.width / 2
 
       ctx.textAlign = 'center'
-      ctx.font = '600 22px "JetBrains Mono", monospace'
+      ctx.font = '700 22px "JetBrains Mono", monospace'
       ctx.fillStyle = accent
       ctx.fillText(
         lang === 'id'
-          ? 'POS 03  ·  ATRIUM SPATIAL WEB (3 TEMA)'
-          : 'POS 03  ·  SPATIAL WEB ATRIUM (3 THEMES)',
+          ? 'POS 03  ·  ATRIUM SPATIAL WEB (3 PROYEK 3D)'
+          : 'POS 03  ·  SPATIAL WEB ATRIUM (3 3D PROJECTS)',
         cx,
-        66
+        82
       )
 
-      ctx.font = '600 58px "Space Grotesk", sans-serif'
+      ctx.font = '700 62px "Space Grotesk", sans-serif'
       ctx.fillStyle = ink
       ctx.fillText(
         lang === 'id'
           ? 'Eksplorasi 3 Dunia Spatial Web'
-          : 'Explore 3 Spatial Web Worlds',
+          : 'Explore 3 Living Spatial Web Worlds',
         cx,
-        146
+        166
       )
 
       ctx.font = '400 25px "Inter", sans-serif'
       ctx.fillStyle = muted
       ctx.fillText(
         lang === 'id'
-          ? '[ A ] Kiri 90°: Sanctuary Villa   ·   [ W ] Depan: Neural Core   ·   [ D ] Kanan 90°: Game Apps'
-          : '[ A ] 90° Left: Sanctuary Villa   ·   [ W ] Ahead: Neural Core   ·   [ D ] 90° Right: Game Apps',
+          ? 'Tiga portal proyek berada di sisi Kiri, Kanan, dan Belakang Anda. Tekan shortcut atau putar kamera untuk masuk.'
+          : 'Three project portals surround you to the Left, Right, and Behind. Press a shortcut or turn to enter.',
         cx,
-        226
+        228
       )
 
-      ctx.font = '600 20px "JetBrains Mono", monospace'
-      ctx.fillStyle = accent
+      ctx.strokeStyle = rule
+      ctx.lineWidth = 1.5
+      ctx.beginPath()
+      ctx.moveTo(140, 282)
+      ctx.lineTo(canvas.width - 140, 282)
+      ctx.stroke()
+
+      // 3 Balanced Columns: Left [A] | Right [D] | Behind [S]
+      const cols = [
+        {
+          x: 310,
+          keyLabel: lang === 'id' ? '[ A ]  ←  KIRI (90°)' : '[ A ]  ←  LEFT (90°)',
+          project: '01 · Sanctuary Villa',
+          desc:
+            lang === 'id'
+              ? 'Tur properti 3D & transisi siang-malam'
+              : '3D villa tour & live day-night lighting',
+        },
+        {
+          x: cx,
+          keyLabel: lang === 'id' ? '[ D ]  →  KANAN (90°)' : '[ D ]  →  RIGHT (90°)',
+          project: '02 · Neural Core',
+          desc:
+            lang === 'id'
+              ? 'Lorong brutalist 3D teknologi & produk'
+              : 'Brutalist 3D tech & industrial showcase',
+        },
+        {
+          x: canvas.width - 310,
+          keyLabel: lang === 'id' ? '[ S ]  ↓  BELAKANG (180°)' : '[ S ]  ↓  BEHIND (180°)',
+          project: '03 · Game Apps',
+          desc:
+            lang === 'id'
+              ? 'Arena catur & simulasi 3D di browser'
+              : 'Playable 3D chess & browser arena',
+        },
+      ]
+
+      cols.forEach((col) => {
+        ctx.textAlign = 'center'
+        ctx.font = '700 22px "JetBrains Mono", monospace'
+        ctx.fillStyle = accent
+        ctx.fillText(col.keyLabel, col.x, 366)
+
+        ctx.font = '700 34px "Space Grotesk", sans-serif'
+        ctx.fillStyle = ink
+        ctx.fillText(col.project, col.x, 434)
+
+        ctx.font = '400 22px "Inter", sans-serif'
+        ctx.fillStyle = muted
+        ctx.fillText(col.desc, col.x, 488)
+      })
+
+      ctx.strokeStyle = rule
+      ctx.beginPath()
+      ctx.moveTo(140, 580)
+      ctx.lineTo(canvas.width - 140, 580)
+      ctx.stroke()
+
+      ctx.textAlign = 'center'
+      ctx.font = '700 21px "JetBrains Mono", monospace'
+      ctx.fillStyle = ink
       ctx.fillText(
         lang === 'id'
-          ? 'TEKAN [ A ] / [ W ] / [ D ]  ATAU  KLIK PORTAL UNTUK MASUK'
-          : 'PRESS [ A ] / [ W ] / [ D ]  OR  CLICK ANY PORTAL TO ENTER',
+          ? 'SHORTCUT:  [ A ] KIRI   ·   [ D ] KANAN   ·   [ S ] BELAKANG   ·   [ SPACE ] KEMBALI'
+          : 'SHORTCUTS:  [ A ] LEFT   ·   [ D ] RIGHT   ·   [ S ] BEHIND   ·   [ SPACE ] EXIT',
         cx,
-        304
+        652
       )
     }
 
@@ -199,8 +260,9 @@ function Pos3FloatingWelcome({
 
   return (
     <Float speed={1.0} rotationIntensity={0.015} floatIntensity={0.1}>
-      <mesh position={[0, 4.45, -10.5]} raycast={() => null}>
-        <planeGeometry args={[10.8, 3.1]} />
+      {/* Lowered cleanly to eye-level center directly ahead of arriving camera */}
+      <mesh position={[0, 0.25, -9.8]} raycast={() => null}>
+        <planeGeometry args={[10.4, 5.58]} />
         <meshBasicMaterial
           map={texture}
           transparent
@@ -259,8 +321,8 @@ export function Pos3SpatialZone() {
             parentPos={3}
             position={sanctuaryBranch.portalPosition}
             rotationY={sanctuaryBranch.portalRotationY}
-            scale={1.12}
-            badge="TEMA 01 • 90° KIRI"
+            scale={1.1}
+            badge="PROYEK 01 • 90° KIRI [A]"
             title="Sanctuary Architecture"
             subtitle="Tur Vila 3D & Transisi Siang-Malam Real-Time"
           />
@@ -269,8 +331,8 @@ export function Pos3SpatialZone() {
             parentPos={3}
             position={neuralBranch.portalPosition}
             rotationY={neuralBranch.portalRotationY}
-            scale={1.12}
-            badge="TEMA 02 • DEPAN (0°)"
+            scale={1.1}
+            badge="PROYEK 02 • 90° KANAN [D]"
             title="Neural Core / Brutalist"
             subtitle="Lorong Pameran Teknologi, Game & Industrial"
           />
@@ -279,8 +341,8 @@ export function Pos3SpatialZone() {
             parentPos={3}
             position={gameBranch.portalPosition}
             rotationY={gameBranch.portalRotationY}
-            scale={1.12}
-            badge="TEMA 03 • 90° KANAN"
+            scale={1.1}
+            badge="PROYEK 03 • 180° BELAKANG [S]"
             title="Game Apps"
             subtitle="Simulasi Interaktif & Catur 3D Langsung di Browser"
           />

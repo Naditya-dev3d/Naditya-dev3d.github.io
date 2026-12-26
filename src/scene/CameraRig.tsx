@@ -40,7 +40,8 @@ export const BRANCH_CHAMBERS: Record<BranchId, BranchChamberConfig> = {
     center: [-8, 22.0, -96],
     initialYaw: -Math.PI / 2,
   },
-  // POS 3: Triple Spatial Themes at -90° LEFT, 0° STRAIGHT AHEAD, and +90° RIGHT of visitor (-42, 46.0, -148) facing -Z
+  // POS 3: Triple Spatial Themes at -90° LEFT (A), +90° RIGHT (D), and 180° BEHIND (S) of visitor (-42, 46.0, -148) facing -Z
+  // Directly ahead (-Z) is reserved cleanly for the lowered Pos 3 floating explanation!
   'pos3-sanctuary': {
     id: 'pos3-sanctuary',
     parentPos: 3,
@@ -52,18 +53,18 @@ export const BRANCH_CHAMBERS: Record<BranchId, BranchChamberConfig> = {
   'pos3-neural': {
     id: 'pos3-neural',
     parentPos: 3,
-    portalPosition: [-42, 46.0, -161],
-    portalRotationY: 0,
-    center: [-42, 46.0, -184],
-    initialYaw: 0,
-  },
-  'pos3-game': {
-    id: 'pos3-game',
-    parentPos: 3,
     portalPosition: [-29, 46.0, -148],
     portalRotationY: -Math.PI / 2,
     center: [-6, 46.0, -148],
     initialYaw: -Math.PI / 2,
+  },
+  'pos3-game': {
+    id: 'pos3-game',
+    parentPos: 3,
+    portalPosition: [-42, 46.0, -135],
+    portalRotationY: Math.PI,
+    center: [-42, 46.0, -112],
+    initialYaw: Math.PI,
   },
   // POS 5: Camera sits at (34, 10.0, -152) facing +Z (yaw = PI)
   // Visitor's LEFT is +X; Visitor's RIGHT is -X
@@ -403,7 +404,7 @@ export function CameraRig() {
         }
         if (st.currentPos === 3) {
           e.preventDefault()
-          st.enterBranch('pos3-game')
+          st.enterBranch('pos3-neural')
           return
         }
         if (st.currentPos === 5) {
@@ -418,9 +419,9 @@ export function CameraRig() {
         return
       }
 
-      if (lower === 'w' && st.currentPos === 3) {
+      if (lower === 's' && st.currentPos === 3) {
         e.preventDefault()
-        st.enterBranch('pos3-neural')
+        st.enterBranch('pos3-game')
         return
       }
 
