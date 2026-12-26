@@ -176,98 +176,134 @@ export function WaypointHUD() {
         )}
       </AnimatePresence>
 
-      {/* POS 02 & POS 03 JUNCTION DIRECTION SELECTOR HUD */}
+      {/* POS 02, POS 03 & POS 05 JUNCTION DIRECTION SELECTOR HUD */}
       <AnimatePresence>
-        {isLoaded && !modalActive && activeBranch === null && (currentPos === 2 || currentPos === 3) && (
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
-            transition={{ duration: 0.25 }}
-            className="pointer-events-auto absolute inset-x-0 bottom-16 flex flex-col items-center px-3 sm:bottom-8"
-          >
-            <div className="hud-glass flex flex-col items-center gap-2 rounded-2xl px-4 py-3 text-center">
-              <span
-                className={`font-mono text-[10px] font-semibold tracking-[0.18em] uppercase ${
-                  isLight ? 'text-sky-700' : 'text-cyan-400'
-                }`}
-              >
-                {currentPos === 2
-                  ? lang === 'id'
-                    ? 'POS 02 • Pilih Cabang (90° Kiri / Kanan)'
-                    : 'POS 02 • Choose Branch (90° Left / Right)'
-                  : lang === 'id'
-                    ? 'POS 03 • Pilih Tema Spatial (Kiri / Depan / Kanan)'
-                    : 'POS 03 • Choose Spatial Theme (Left / Ahead / Right)'}
-              </span>
+        {isLoaded &&
+          !modalActive &&
+          activeBranch === null &&
+          (currentPos === 2 || currentPos === 3 || currentPos === 5) && (
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 10 }}
+              transition={{ duration: 0.25 }}
+              className="pointer-events-auto absolute inset-x-0 bottom-16 flex flex-col items-center px-3 sm:bottom-14"
+            >
+              <div className="hud-glass flex flex-col items-center gap-2 rounded-2xl px-4 py-3 text-center">
+                <span
+                  className={`font-mono text-[10px] font-semibold tracking-[0.18em] uppercase ${
+                    isLight ? 'text-sky-700' : 'text-cyan-400'
+                  }`}
+                >
+                  {currentPos === 2
+                    ? lang === 'id'
+                      ? 'POS 02 • Pilih Cabang (90° Kiri / Kanan)'
+                      : 'POS 02 • Choose Branch (90° Left / Right)'
+                    : currentPos === 3
+                      ? lang === 'id'
+                        ? 'POS 03 • Pilih Tema Spatial (Kiri / Depan / Kanan)'
+                        : 'POS 03 • Choose Spatial Theme (Left / Ahead / Right)'
+                      : lang === 'id'
+                        ? 'POS 05 • Pilih Tujuan (Tech Stack atau Paket Layanan)'
+                        : 'POS 05 • Choose View (Core Tech Stack or Service Packages)'}
+                </span>
 
-              <div className="flex flex-wrap items-center justify-center gap-2">
-                {currentPos === 2 ? (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => usePortfolioStore.getState().enterBranch('pos2-left')}
-                      className={`cursor-pointer rounded-xl border px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
-                        isLight
-                          ? 'border-sky-300 bg-white text-sky-800 hover:bg-sky-600 hover:text-white'
-                          : 'border-cyan-500/35 bg-white/[0.04] text-cyan-300 hover:bg-cyan-400 hover:text-slate-950'
-                      }`}
-                    >
-                      ← {lang === 'id' ? 'Kiri 90°: Fintech' : 'Left 90°: Fintech'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => usePortfolioStore.getState().enterBranch('pos2-right')}
-                      className={`cursor-pointer rounded-xl border px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
-                        isLight
-                          ? 'border-sky-300 bg-white text-sky-800 hover:bg-sky-600 hover:text-white'
-                          : 'border-cyan-500/35 bg-white/[0.04] text-cyan-300 hover:bg-cyan-400 hover:text-slate-950'
-                      }`}
-                    >
-                      {lang === 'id' ? 'Kanan 90°: Scrollytelling' : 'Right 90°: Scrollytelling'} →
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => usePortfolioStore.getState().enterBranch('pos3-sanctuary')}
-                      className={`cursor-pointer rounded-xl border px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
-                        isLight
-                          ? 'border-sky-300 bg-white text-sky-800 hover:bg-sky-600 hover:text-white'
-                          : 'border-cyan-500/35 bg-white/[0.04] text-cyan-300 hover:bg-cyan-400 hover:text-slate-950'
-                      }`}
-                    >
-                      ← {lang === 'id' ? 'Kiri 90°: Villa' : 'Left 90°: Sanctuary'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => usePortfolioStore.getState().enterBranch('pos3-neural')}
-                      className={`cursor-pointer rounded-xl border px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
-                        isLight
-                          ? 'border-sky-300 bg-sky-600 text-white hover:bg-sky-700'
-                          : 'border-cyan-400 bg-cyan-400/20 text-cyan-200 hover:bg-cyan-400 hover:text-slate-950'
-                      }`}
-                    >
-                      ↑ {lang === 'id' ? 'Depan: Neural Core' : 'Ahead: Neural Core'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => usePortfolioStore.getState().enterBranch('pos3-game')}
-                      className={`cursor-pointer rounded-xl border px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
-                        isLight
-                          ? 'border-sky-300 bg-white text-sky-800 hover:bg-sky-600 hover:text-white'
-                          : 'border-cyan-500/35 bg-white/[0.04] text-cyan-300 hover:bg-cyan-400 hover:text-slate-950'
-                      }`}
-                    >
-                      {lang === 'id' ? 'Kanan 90°: Game Apps' : 'Right 90°: Game Apps'} →
-                    </button>
-                  </>
-                )}
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  {currentPos === 2 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => usePortfolioStore.getState().enterBranch('pos2-left')}
+                        className={`cursor-pointer rounded-xl border px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
+                          isLight
+                            ? 'border-sky-300 bg-white text-sky-800 hover:bg-sky-600 hover:text-white'
+                            : 'border-cyan-500/35 bg-white/[0.04] text-cyan-300 hover:bg-cyan-400 hover:text-slate-950'
+                        }`}
+                      >
+                        ← {lang === 'id' ? 'Kiri 90°: Fintech' : 'Left 90°: Fintech'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => usePortfolioStore.getState().enterBranch('pos2-right')}
+                        className={`cursor-pointer rounded-xl border px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
+                          isLight
+                            ? 'border-sky-300 bg-white text-sky-800 hover:bg-sky-600 hover:text-white'
+                            : 'border-cyan-500/35 bg-white/[0.04] text-cyan-300 hover:bg-cyan-400 hover:text-slate-950'
+                        }`}
+                      >
+                        {lang === 'id' ? 'Kanan 90°: Scrollytelling' : 'Right 90°: Scrollytelling'} →
+                      </button>
+                    </>
+                  )}
+                  {currentPos === 3 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => usePortfolioStore.getState().enterBranch('pos3-sanctuary')}
+                        className={`cursor-pointer rounded-xl border px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
+                          isLight
+                            ? 'border-sky-300 bg-white text-sky-800 hover:bg-sky-600 hover:text-white'
+                            : 'border-cyan-500/35 bg-white/[0.04] text-cyan-300 hover:bg-cyan-400 hover:text-slate-950'
+                        }`}
+                      >
+                        ← {lang === 'id' ? 'Kiri 90°: Villa' : 'Left 90°: Sanctuary'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => usePortfolioStore.getState().enterBranch('pos3-neural')}
+                        className={`cursor-pointer rounded-xl border px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
+                          isLight
+                            ? 'border-sky-300 bg-sky-600 text-white hover:bg-sky-700'
+                            : 'border-cyan-400 bg-cyan-400/20 text-cyan-200 hover:bg-cyan-400 hover:text-slate-950'
+                        }`}
+                      >
+                        ↑ {lang === 'id' ? 'Depan: Neural Core' : 'Ahead: Neural Core'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => usePortfolioStore.getState().enterBranch('pos3-game')}
+                        className={`cursor-pointer rounded-xl border px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
+                          isLight
+                            ? 'border-sky-300 bg-white text-sky-800 hover:bg-sky-600 hover:text-white'
+                            : 'border-cyan-500/35 bg-white/[0.04] text-cyan-300 hover:bg-cyan-400 hover:text-slate-950'
+                        }`}
+                      >
+                        {lang === 'id' ? 'Kanan 90°: Game Apps' : 'Right 90°: Game Apps'} →
+                      </button>
+                    </>
+                  )}
+                  {currentPos === 5 && (
+                    <>
+                      <button
+                        id="pos5-choice-tech"
+                        type="button"
+                        onClick={() => usePortfolioStore.getState().enterBranch('pos5-tech')}
+                        className={`cursor-pointer rounded-xl border px-3.5 py-1.5 font-mono text-[11px] font-semibold transition ${
+                          isLight
+                            ? 'border-sky-300 bg-white text-sky-800 hover:bg-sky-600 hover:text-white'
+                            : 'border-cyan-500/35 bg-white/[0.04] text-cyan-300 hover:bg-cyan-400 hover:text-slate-950'
+                        }`}
+                      >
+                        ← {lang === 'id' ? 'Core Tech Stack' : 'Core Tech Stack'}
+                      </button>
+                      <button
+                        id="pos5-choice-services"
+                        type="button"
+                        onClick={() => usePortfolioStore.getState().enterBranch('pos5-services')}
+                        className={`cursor-pointer rounded-xl border px-3.5 py-1.5 font-mono text-[11px] font-semibold transition ${
+                          isLight
+                            ? 'border-sky-300 bg-sky-600 text-white hover:bg-sky-700'
+                            : 'border-cyan-400 bg-cyan-400/20 text-cyan-200 hover:bg-cyan-400 hover:text-slate-950'
+                        }`}
+                      >
+                        {lang === 'id' ? 'Service Packages' : 'Service Packages'} →
+                      </button>
+                    </>
+                  )}
+                </div>
               </div>
-            </div>
-          </motion.div>
-        )}
+            </motion.div>
+          )}
       </AnimatePresence>
 
       {/* 360° GALLERY DRAG HINT + MOUSE SENSITIVITY SLIDER */}

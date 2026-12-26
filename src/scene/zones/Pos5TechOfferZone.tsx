@@ -1,83 +1,138 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Html } from '@react-three/drei'
 import * as THREE from 'three'
-import { FREELANCE_TIERS, TECH_STACK_GROUPS } from '../../data/services'
+import {
+  CLIENT_GUARANTEES,
+  FREELANCE_TIERS,
+  TECH_STACK_GROUPS,
+  WORKFLOW_STEPS,
+} from '../../data/services'
 import { usePortfolioStore } from '../../store/usePortfolioStore'
+import { BRANCH_CHAMBERS } from '../CameraRig'
+import { SpatialPortalNode } from '../components/SpatialPortalNode'
 
-function createTechStackTexture(isLight: boolean): THREE.CanvasTexture {
+function wrapLines(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  maxWidth: number
+): string[] {
+  const words = text.split(' ')
+  const lines: string[] = []
+  let current = ''
+  for (const word of words) {
+    const test = current ? `${current} ${word}` : word
+    if (ctx.measureText(test).width > maxWidth && current) {
+      lines.push(current)
+      current = word
+    } else {
+      current = test
+    }
+  }
+  if (current) lines.push(current)
+  return lines
+}
+
+function FloatingTextBlock({
+  texture,
+  position,
+  rotationY,
+  phase,
+  size = [4.6, 3.8],
+}: {
+  texture: THREE.CanvasTexture
+  position: [number, number, number]
+  rotationY: number
+  phase: number
+  size?: [number, number]
+}) {
+  const ref = useRef<THREE.Group>(null)
+
+  useEffect(() => {
+    return () => texture.dispose()
+  }, [texture])
+
+  useFrame((state) => {
+    if (!ref.current) return
+    ref.current.position.y =
+      position[1] + Math.sin(state.clock.getElapsedTime() * 0.65 + phase) * 0.14
+  })
+
+  return (
+    <group ref={ref} position={position} rotation={[0, rotationY, 0]}>
+      <mesh>
+        <planeGeometry args={size} />
+        <meshBasicMaterial
+          map={texture}
+          transparent
+          alphaTest={0.01}
+          side={THREE.DoubleSide}
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </mesh>
+    </group>
+  )
+}
+
+function createTechGroupTexture(
+  code: string,
+  category: string,
+  items: string[],
+  isLight: boolean
+): THREE.CanvasTexture {
   const canvas = document.createElement('canvas')
-  canvas.width = 760
-  canvas.height = 860
+  canvas.width = 720
+  canvas.height = 560
   const ctx = canvas.getContext('2d')
 
   if (ctx) {
-    const bg = ctx.createLinearGradient(0, 0, 760, 860)
-    if (isLight) {
-      bg.addColorStop(0, '#FFFFFF')
-      bg.addColorStop(1, '#F0F9FF')
-    } else {
-      bg.addColorStop(0, '#0D1726')
-      bg.addColorStop(1, '#08101C')
-    }
-    ctx.fillStyle = bg
-    ctx.fillRect(0, 0, 760, 860)
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    const accent = isLight ? '#0284C7' : '#22D3EE'
+    const cyan = isLight ? '#06B6D4' : '#38BDF8'
+    const ink = isLight ? '#0F172A' : '#F8FAFC'
+    const sub = isLight ? '#334155' : '#CBD5E1'
 
-    ctx.fillStyle = isLight ? '#0284C7' : '#38BDF8'
-    ctx.fillRect(46, 44, 52, 4)
+    ctx.shadowColor = isLight
+      ? 'rgba(242, 247, 252, 0.92)'
+      : 'rgba(7, 11, 18, 0.9)'
+    ctx.shadowBlur = 12
 
-    ctx.font = '600 17px "JetBrains Mono", monospace'
-    ctx.fillStyle = isLight ? '#0284C7' : '#38BDF8'
-    ctx.fillText('CLUSTER 01 // ENGINEERING ARSENAL', 46, 88)
+    ctx.fillStyle = accent
+    ctx.fillRect(32, 42, 4, 86)
 
-    ctx.font = '700 40px "Space Grotesk", sans-serif'
-    ctx.fillStyle = isLight ? '#0F172A' : '#F8FAFC'
-    ctx.fillText('Core Tech Stack', 46, 144)
+    ctx.font = '700 18px "JetBrains Mono", monospace'
+    ctx.fillStyle = cyan
+    ctx.fillText(`${code} // CORE TECH STACK`, 54, 66)
 
-    let y = 200
-    TECH_STACK_GROUPS.forEach((group) => {
-      ctx.font = '600 16px "JetBrains Mono", monospace'
-      ctx.fillStyle = isLight ? '#0891B2' : '#22D3EE'
-      ctx.fillText(`${group.code} — ${group.category.toUpperCase()}`, 46, y)
-      y += 22
+    ctx.font = '700 44px "Space Grotesk", sans-serif'
+    ctx.fillStyle = ink
+    ctx.fillText(category, 54, 120)
 
-      let x = 46
-      group.items.forEach((item) => {
-        ctx.font = '500 17px "JetBrains Mono", monospace'
-        const tw = ctx.measureText(item).width
-        const bw = tw + 26
-        if (x + bw > 714) {
-          x = 46
-          y += 44
-        }
-        ctx.fillStyle = isLight
-          ? 'rgba(2, 132, 199, 0.08)'
-          : 'rgba(56, 189, 248, 0.08)'
-        ctx.fillRect(x, y, bw, 34)
-        ctx.strokeStyle = isLight
-          ? 'rgba(2, 132, 199, 0.25)'
-          : 'rgba(56, 189, 248, 0.22)'
-        ctx.lineWidth = 1
-        ctx.strokeRect(x, y, bw, 34)
-        ctx.fillStyle = isLight ? '#0F172A' : '#E2E8F0'
-        ctx.fillText(item, x + 13, y + 23)
-        x += bw + 10
-      })
-
-      y += 66
-    })
-
+    ctx.shadowBlur = 0
     ctx.strokeStyle = isLight
-      ? 'rgba(2, 132, 199, 0.2)'
-      : 'rgba(56, 189, 248, 0.18)'
+      ? 'rgba(2, 132, 199, 0.45)'
+      : 'rgba(56, 189, 248, 0.45)'
+    ctx.lineWidth = 2
     ctx.beginPath()
-    ctx.moveTo(46, 796)
-    ctx.lineTo(714, 796)
+    ctx.moveTo(54, 146)
+    ctx.lineTo(664, 146)
     ctx.stroke()
 
-    ctx.font = '600 15px "JetBrains Mono", monospace'
-    ctx.fillStyle = isLight ? '#475569' : '#94A3B8'
-    ctx.fillText('PRODUCTION GRADE • 60 FPS • ZERO LOCK-IN', 46, 834)
+    ctx.shadowBlur = 10
+    let y = 204
+    items.forEach((item) => {
+      ctx.fillStyle = cyan
+      ctx.save()
+      ctx.translate(64, y - 9)
+      ctx.rotate(Math.PI / 4)
+      ctx.fillRect(-5, -5, 10, 10)
+      ctx.restore()
+
+      ctx.font = '600 28px "Space Grotesk", sans-serif'
+      ctx.fillStyle = sub
+      ctx.fillText(item, 92, y)
+      y += 56
+    })
   }
 
   const tex = new THREE.CanvasTexture(canvas)
@@ -86,79 +141,154 @@ function createTechStackTexture(isLight: boolean): THREE.CanvasTexture {
   return tex
 }
 
-function createFreelanceOfferTexture(isLight: boolean): THREE.CanvasTexture {
+function createServiceTierTexture(
+  tierLabel: string,
+  name: string,
+  subtitle: string,
+  price: string,
+  complexity: string,
+  timeline: string,
+  features: string[],
+  isLight: boolean
+): THREE.CanvasTexture {
   const canvas = document.createElement('canvas')
   canvas.width = 760
-  canvas.height = 860
+  canvas.height = 680
   const ctx = canvas.getContext('2d')
 
   if (ctx) {
-    const bg = ctx.createLinearGradient(0, 0, 760, 860)
-    if (isLight) {
-      bg.addColorStop(0, '#FFFFFF')
-      bg.addColorStop(1, '#E0F2FE')
-    } else {
-      bg.addColorStop(0, '#0E1C2D')
-      bg.addColorStop(1, '#08101C')
-    }
-    ctx.fillStyle = bg
-    ctx.fillRect(0, 0, 760, 860)
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    const accent = isLight ? '#0284C7' : '#22D3EE'
+    const cyan = isLight ? '#06B6D4' : '#38BDF8'
+    const ink = isLight ? '#0F172A' : '#F8FAFC'
+    const sub = isLight ? '#334155' : '#CBD5E1'
+    const muted = isLight ? '#64748B' : '#94A3B8'
 
-    ctx.fillStyle = isLight ? '#06B6D4' : '#22D3EE'
-    ctx.fillRect(46, 44, 52, 4)
+    ctx.shadowColor = isLight
+      ? 'rgba(242, 247, 252, 0.94)'
+      : 'rgba(7, 11, 18, 0.9)'
+    ctx.shadowBlur = 12
 
-    ctx.font = '600 17px "JetBrains Mono", monospace'
-    ctx.fillStyle = isLight ? '#0284C7' : '#22D3EE'
-    ctx.fillText('CLUSTER 02 // FREELANCE OFFER', 46, 88)
+    ctx.fillStyle = accent
+    ctx.fillRect(32, 38, 4, 118)
 
-    ctx.font = '700 40px "Space Grotesk", sans-serif'
-    ctx.fillStyle = isLight ? '#0F172A' : '#F8FAFC'
-    ctx.fillText('Service Packages', 46, 144)
+    ctx.font = '700 17px "JetBrains Mono", monospace'
+    ctx.fillStyle = cyan
+    ctx.fillText(`${tierLabel}  •  ${timeline.toUpperCase()}  •  ${complexity.toUpperCase()}`, 54, 62)
 
-    let y = 196
-    FREELANCE_TIERS.forEach((tier) => {
-      ctx.fillStyle = tier.popular
-        ? isLight
-          ? 'rgba(2, 132, 199, 0.12)'
-          : 'rgba(6, 182, 212, 0.14)'
-        : isLight
-          ? 'rgba(241, 245, 249, 0.85)'
-          : 'rgba(56, 189, 248, 0.05)'
-      ctx.fillRect(46, y, 668, 126)
-      ctx.strokeStyle = tier.popular
-        ? isLight
-          ? 'rgba(2, 132, 199, 0.6)'
-          : 'rgba(34, 211, 238, 0.55)'
-        : isLight
-          ? 'rgba(15, 23, 42, 0.12)'
-          : 'rgba(56, 189, 248, 0.18)'
-      ctx.lineWidth = 1.5
-      ctx.strokeRect(46, y, 668, 126)
+    ctx.font = '700 44px "Space Grotesk", sans-serif'
+    ctx.fillStyle = ink
+    ctx.fillText(name, 54, 116)
 
-      ctx.font = '600 15px "JetBrains Mono", monospace'
-      ctx.fillStyle = isLight ? '#0284C7' : '#38BDF8'
-      ctx.fillText(`${tier.tier}  •  ${tier.timeline.toUpperCase()}`, 68, y + 30)
+    ctx.font = '600 32px "JetBrains Mono", monospace'
+    ctx.fillStyle = accent
+    ctx.fillText(price, 54, 162)
 
-      ctx.font = '700 24px "Space Grotesk", sans-serif'
-      ctx.fillStyle = isLight ? '#0F172A' : '#F8FAFC'
-      ctx.fillText(tier.name, 68, y + 64)
+    ctx.shadowBlur = 0
+    ctx.strokeStyle = isLight
+      ? 'rgba(2, 132, 199, 0.45)'
+      : 'rgba(56, 189, 248, 0.45)'
+    ctx.lineWidth = 2
+    ctx.beginPath()
+    ctx.moveTo(54, 188)
+    ctx.lineTo(706, 188)
+    ctx.stroke()
 
-      ctx.font = '600 21px "JetBrains Mono", monospace'
-      ctx.fillStyle = isLight ? '#0369A1' : '#22D3EE'
-      ctx.fillText(tier.priceIDR, 68, y + 100)
-
-      ctx.textAlign = 'right'
-      ctx.font = '500 14px "JetBrains Mono", monospace'
-      ctx.fillStyle = isLight ? '#475569' : '#94A3B8'
-      ctx.fillText(tier.complexity, 692, y + 30)
-      ctx.textAlign = 'left'
-
-      y += 144
+    ctx.shadowBlur = 10
+    ctx.font = '400 21px "Inter", sans-serif'
+    ctx.fillStyle = muted
+    const subLines = wrapLines(ctx, subtitle, 650)
+    let y = 228
+    subLines.forEach((line) => {
+      ctx.fillText(line, 54, y)
+      y += 30
     })
 
-    ctx.font = '600 15px "JetBrains Mono", monospace'
-    ctx.fillStyle = isLight ? '#0284C7' : '#22D3EE'
-    ctx.fillText('CLICK PANEL OR BUTTON BELOW TO OPEN FULL BOOKING HUB ↗', 46, 834)
+    y += 22
+    features.forEach((feat) => {
+      ctx.fillStyle = cyan
+      ctx.save()
+      ctx.translate(64, y - 9)
+      ctx.rotate(Math.PI / 4)
+      ctx.fillRect(-5, -5, 10, 10)
+      ctx.restore()
+
+      ctx.font = '500 22px "Inter", sans-serif'
+      ctx.fillStyle = sub
+      const fLines = wrapLines(ctx, feat, 616)
+      fLines.forEach((line, idx) => {
+        ctx.fillText(line, 90, y + idx * 32)
+      })
+      y += fLines.length * 32 + 22
+    })
+  }
+
+  const tex = new THREE.CanvasTexture(canvas)
+  tex.colorSpace = THREE.SRGBColorSpace
+  tex.anisotropy = 4
+  return tex
+}
+
+function createInfoClusterTexture(
+  tag: string,
+  title: string,
+  items: { heading: string; desc: string }[],
+  isLight: boolean
+): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas')
+  canvas.width = 760
+  canvas.height = 680
+  const ctx = canvas.getContext('2d')
+
+  if (ctx) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    const accent = isLight ? '#0284C7' : '#22D3EE'
+    const cyan = isLight ? '#06B6D4' : '#38BDF8'
+    const ink = isLight ? '#0F172A' : '#F8FAFC'
+    const sub = isLight ? '#334155' : '#CBD5E1'
+
+    ctx.shadowColor = isLight
+      ? 'rgba(242, 247, 252, 0.94)'
+      : 'rgba(7, 11, 18, 0.9)'
+    ctx.shadowBlur = 12
+
+    ctx.fillStyle = accent
+    ctx.fillRect(32, 38, 4, 90)
+
+    ctx.font = '700 18px "JetBrains Mono", monospace'
+    ctx.fillStyle = cyan
+    ctx.fillText(tag, 54, 64)
+
+    ctx.font = '700 42px "Space Grotesk", sans-serif'
+    ctx.fillStyle = ink
+    ctx.fillText(title, 54, 116)
+
+    ctx.shadowBlur = 0
+    ctx.strokeStyle = isLight
+      ? 'rgba(2, 132, 199, 0.45)'
+      : 'rgba(56, 189, 248, 0.45)'
+    ctx.lineWidth = 2
+    ctx.beginPath()
+    ctx.moveTo(54, 142)
+    ctx.lineTo(706, 142)
+    ctx.stroke()
+
+    ctx.shadowBlur = 10
+    let y = 194
+    items.forEach((it) => {
+      ctx.font = '700 22px "Space Grotesk", sans-serif'
+      ctx.fillStyle = accent
+      ctx.fillText(it.heading, 54, y)
+      y += 30
+      ctx.font = '400 19px "Inter", sans-serif'
+      ctx.fillStyle = sub
+      const lines = wrapLines(ctx, it.desc, 648)
+      lines.forEach((line) => {
+        ctx.fillText(line, 54, y)
+        y += 28
+      })
+      y += 22
+    })
   }
 
   const tex = new THREE.CanvasTexture(canvas)
@@ -169,35 +299,11 @@ function createFreelanceOfferTexture(isLight: boolean): THREE.CanvasTexture {
 
 export function Pos5TechOfferZone() {
   const archRingRef = useRef<THREE.Mesh>(null)
-  const [offerHovered, setOfferHovered] = useState(false)
-
   const theme = usePortfolioStore((s) => s.theme)
-  const lang = usePortfolioStore((s) => s.lang)
-  const currentPos = usePortfolioStore((s) => s.currentPos)
-  const activeBranch = usePortfolioStore((s) => s.activeBranch)
-  const selectedProject = usePortfolioStore((s) => s.selectedProject)
-  const isServicesModalOpen = usePortfolioStore((s) => s.isServicesModalOpen)
-  const setServicesModalOpen = usePortfolioStore((s) => s.setServicesModalOpen)
   const isLight = theme === 'light'
 
-  const techTexture = useMemo(() => createTechStackTexture(isLight), [isLight])
-  const offerTexture = useMemo(() => createFreelanceOfferTexture(isLight), [isLight])
-
-  useEffect(() => {
-    return () => {
-      techTexture.dispose()
-      offerTexture.dispose()
-    }
-  }, [techTexture, offerTexture])
-
-  useEffect(() => {
-    if (!offerHovered) return
-    const prev = document.body.style.cursor
-    document.body.style.cursor = 'pointer'
-    return () => {
-      document.body.style.cursor = prev
-    }
-  }, [offerHovered])
+  const techBranch = BRANCH_CHAMBERS['pos5-tech']
+  const servicesBranch = BRANCH_CHAMBERS['pos5-services']
 
   useFrame((_, delta) => {
     if (archRingRef.current) {
@@ -205,108 +311,216 @@ export function Pos5TechOfferZone() {
     }
   })
 
-  const showCtaHtml =
-    currentPos === 5 &&
-    activeBranch === null &&
-    selectedProject === null &&
-    !isServicesModalOpen
+  // Build 360° ring coordinates around each chamber center
+  const techBlocks = useMemo(() => {
+    const anglesDeg = [-45, 45, 135, -135]
+    const radius = 8.4
+    const dummy = new THREE.Object3D()
+    return TECH_STACK_GROUPS.map((group, idx) => {
+      const rad = THREE.MathUtils.degToRad(anglesDeg[idx])
+      const x = Math.sin(rad) * radius
+      const y = idx % 2 === 0 ? 0.35 : -0.15
+      const z = Math.cos(rad) * radius
+      dummy.position.set(x, y, z)
+      dummy.lookAt(0, 0, 0)
+      return {
+        key: group.code,
+        texture: createTechGroupTexture(
+          group.code,
+          group.category,
+          group.items,
+          isLight
+        ),
+        position: [x, y, z] as [number, number, number],
+        rotationY: dummy.rotation.y,
+        phase: idx * 1.3,
+      }
+    })
+  }, [isLight])
+
+  const serviceBlocks = useMemo(() => {
+    const radius = 9.4
+    const dummy = new THREE.Object3D()
+    const entries: {
+      key: string
+      texture: THREE.CanvasTexture
+      angleDeg: number
+      y: number
+    }[] = [
+      ...FREELANCE_TIERS.map((tier, idx) => ({
+        key: tier.id,
+        angleDeg: [-90, -30, 30, 90][idx],
+        y: idx === 1 ? 0.35 : 0.0,
+        texture: createServiceTierTexture(
+          tier.tier,
+          tier.name,
+          tier.subtitle,
+          tier.priceIDR,
+          tier.complexity,
+          tier.timeline,
+          tier.features,
+          isLight
+        ),
+      })),
+      {
+        key: 'workflow',
+        angleDeg: 145,
+        y: 0.25,
+        texture: createInfoClusterTexture(
+          'WORKFLOW // 4 LANGKAH',
+          'Alur Kerja Transparan',
+          WORKFLOW_STEPS.map((w) => ({
+            heading: `STEP ${w.step} — ${w.title}`,
+            desc: w.description,
+          })),
+          isLight
+        ),
+      },
+      {
+        key: 'guarantees',
+        angleDeg: -145,
+        y: 0.1,
+        texture: createInfoClusterTexture(
+          'ASSURANCE // GARANSI KLIEN',
+          'Jaminan & Dukungan',
+          CLIENT_GUARANTEES.map((g) => ({
+            heading: g.title,
+            desc: g.description,
+          })),
+          isLight
+        ),
+      },
+    ]
+
+    return entries.map((entry, idx) => {
+      const rad = THREE.MathUtils.degToRad(entry.angleDeg)
+      const x = Math.sin(rad) * radius
+      const z = -Math.cos(rad) * radius
+      dummy.position.set(x, entry.y, z)
+      dummy.lookAt(0, 0, 0)
+      return {
+        key: entry.key,
+        texture: entry.texture,
+        position: [x, entry.y, z] as [number, number, number],
+        rotationY: dummy.rotation.y,
+        phase: idx * 1.1,
+      }
+    })
+  }, [isLight])
 
   return (
-    <group position={[18, 6.1, -87.5]} rotation={[0, Math.PI, 0]}>
-      <pointLight position={[0, 4.5, 4.8]} intensity={isLight ? 22 : 18} distance={26} color="#FFFFFF" />
-      <pointLight position={[3, 0.5, 3.5]} intensity={12} distance={18} color="#38BDF8" />
-
-      <mesh position={[0, -2.9, 1.5]}>
-        <boxGeometry args={[12.8, 0.14, 7.2]} />
-        <meshStandardMaterial
-          color={isLight ? '#FFFFFF' : '#101A2B'}
-          metalness={isLight ? 0.2 : 0.84}
-          roughness={isLight ? 0.25 : 0.28}
+    <group>
+      {/* POS 5 JUNCTION: CLEAN TWO-PORTAL FORK (NO CRAMPED SIDE-BY-SIDE PANELS!) */}
+      <group position={[18, 6.0, -96]} rotation={[0, Math.PI, 0]}>
+        <pointLight
+          position={[0, 5.2, 0]}
+          intensity={isLight ? 22 : 16}
+          distance={30}
+          color="#FFFFFF"
         />
-      </mesh>
-
-      <mesh ref={archRingRef} position={[0, 0.3, -1.8]}>
-        <torusGeometry args={[3.4, 0.036, 16, 96]} />
-        <meshStandardMaterial
-          color={isLight ? '#06B6D4' : '#22D3EE'}
-          emissive={isLight ? '#06B6D4' : '#22D3EE'}
-          emissiveIntensity={isLight ? 0.55 : 0.75}
+        <pointLight
+          position={[0, -1.8, 0]}
+          intensity={10}
+          distance={20}
+          color="#38BDF8"
         />
-      </mesh>
 
-      {/* LEFT CLUSTER: TECH STACK */}
-      <group position={[-2.75, 0.15, 0.25]} rotation={[0, 0.16, 0]}>
-        <mesh>
-          <boxGeometry args={[3.18, 3.58, 0.08]} />
+        <mesh position={[0, -2.9, 0]}>
+          <cylinderGeometry args={[9.4, 10.0, 0.14, 64]} />
           <meshStandardMaterial
-            color={isLight ? '#E0F2FE' : '#111C2D'}
-            metalness={isLight ? 0.28 : 0.85}
-            roughness={isLight ? 0.22 : 0.24}
+            color={isLight ? '#FFFFFF' : '#101A2B'}
+            metalness={isLight ? 0.2 : 0.84}
+            roughness={isLight ? 0.25 : 0.28}
           />
         </mesh>
-        <mesh position={[0, 0, -0.005]}>
-          <boxGeometry args={[3.24, 3.64, 0.03]} />
+
+        {/* Return Transit Halo Ring leading Infinite Loop back to Pos 0 */}
+        <mesh ref={archRingRef} position={[0, 0.3, -8.5]}>
+          <torusGeometry args={[3.8, 0.036, 16, 96]} />
           <meshStandardMaterial
-            color={isLight ? '#38BDF8' : '#38BDF8'}
-            emissive="#0284C7"
-            emissiveIntensity={0.25}
+            color={isLight ? '#06B6D4' : '#22D3EE'}
+            emissive={isLight ? '#06B6D4' : '#22D3EE'}
+            emissiveIntensity={isLight ? 0.55 : 0.8}
           />
-        </mesh>
-        <mesh position={[0, 0, 0.045]}>
-          <planeGeometry args={[3.06, 3.46]} />
-          <meshBasicMaterial map={techTexture} toneMapped={false} />
         </mesh>
       </group>
 
-      {/* RIGHT CLUSTER: FREELANCE OFFER */}
-      <group position={[2.75, 0.15, 0.25]} rotation={[0, -0.16, 0]}>
-        <mesh
-          onPointerOver={(e) => {
-            e.stopPropagation()
-            setOfferHovered(true)
-          }}
-          onPointerOut={() => setOfferHovered(false)}
-          onClick={(e) => {
-            e.stopPropagation()
-            setServicesModalOpen(true)
-          }}
-        >
-          <boxGeometry args={[3.18, 3.58, 0.08]} />
-          <meshStandardMaterial
-            color={isLight ? '#E0F2FE' : '#101F33'}
-            metalness={isLight ? 0.3 : 0.86}
-            roughness={isLight ? 0.22 : 0.22}
-          />
-        </mesh>
-        <mesh position={[0, 0, -0.005]}>
-          <boxGeometry args={[3.24, 3.64, 0.03]} />
-          <meshStandardMaterial
-            color="#06B6D4"
-            emissive="#06B6D4"
-            emissiveIntensity={offerHovered ? 1.2 : 0.4}
-          />
-        </mesh>
-        <mesh position={[0, 0, 0.045]}>
-          <planeGeometry args={[3.06, 3.46]} />
-          <meshBasicMaterial map={offerTexture} toneMapped={false} />
-        </mesh>
+      {/* LEFT PORTAL: CORE TECH STACK */}
+      <SpatialPortalNode
+        branchId="pos5-tech"
+        parentPos={5}
+        position={techBranch.portalPosition}
+        rotationY={techBranch.portalRotationY}
+        badge="PILIHAN KIRI • 05A"
+        title="Core Tech Stack"
+        subtitle="Frontend, 3D/WebGL, Backend & AI Engineering"
+      />
 
-        {showCtaHtml && (
-          <Html position={[0, -2.25, 0.25]} center zIndexRange={[20, 0]} distanceFactor={10}>
-            <button
-              id="pos5-open-freelance-btn"
-              type="button"
-              onClick={() => setServicesModalOpen(true)}
-              className="hud-capsule cursor-pointer rounded-full transition-transform hover:scale-105 active:scale-95"
-            >
-              <span className="hud-capsule-inner block rounded-full px-5 py-2.5 font-mono text-xs font-semibold tracking-wider whitespace-nowrap uppercase">
-                {lang === 'id'
-                  ? 'Booking / Lihat Paket Lengkap ↗'
-                  : 'Book Project / View Packages ↗'}
-              </span>
-            </button>
-          </Html>
-        )}
+      {/* RIGHT PORTAL: SERVICE PACKAGES */}
+      <SpatialPortalNode
+        branchId="pos5-services"
+        parentPos={5}
+        position={servicesBranch.portalPosition}
+        rotationY={servicesBranch.portalRotationY}
+        badge="PILIHAN KANAN • 05B"
+        title="Service Packages"
+        subtitle="4 Tier Layanan, Alur Kerja & Garansi Lengkap"
+      />
+
+      {/* CHAMBER 05A: FRAMELESS 360° CORE TECH STACK */}
+      <group position={techBranch.center}>
+        <pointLight
+          position={[0, 5.5, 0]}
+          intensity={isLight ? 22 : 16}
+          distance={30}
+          color="#FFFFFF"
+        />
+        <mesh position={[0, -2.95, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[8.8, 0.025, 12, 96]} />
+          <meshStandardMaterial
+            color={isLight ? '#0284C7' : '#22D3EE'}
+            emissive={isLight ? '#06B6D4' : '#22D3EE'}
+            emissiveIntensity={0.6}
+          />
+        </mesh>
+        {techBlocks.map((block) => (
+          <FloatingTextBlock
+            key={block.key}
+            texture={block.texture}
+            position={block.position}
+            rotationY={block.rotationY}
+            phase={block.phase}
+            size={[4.6, 3.6]}
+          />
+        ))}
+      </group>
+
+      {/* CHAMBER 05B: FRAMELESS 360° SERVICE PACKAGES */}
+      <group position={servicesBranch.center}>
+        <pointLight
+          position={[0, 5.5, 0]}
+          intensity={isLight ? 22 : 16}
+          distance={32}
+          color="#FFFFFF"
+        />
+        <mesh position={[0, -2.95, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[9.8, 0.025, 12, 96]} />
+          <meshStandardMaterial
+            color={isLight ? '#06B6D4' : '#38BDF8'}
+            emissive={isLight ? '#06B6D4' : '#38BDF8'}
+            emissiveIntensity={0.6}
+          />
+        </mesh>
+        {serviceBlocks.map((block) => (
+          <FloatingTextBlock
+            key={block.key}
+            texture={block.texture}
+            position={block.position}
+            rotationY={block.rotationY}
+            phase={block.phase}
+            size={[4.6, 4.1]}
+          />
+        ))}
       </group>
     </group>
   )

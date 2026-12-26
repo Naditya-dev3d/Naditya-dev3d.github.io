@@ -8,6 +8,8 @@ export type BranchId =
   | 'pos3-sanctuary'
   | 'pos3-neural'
   | 'pos3-game'
+  | 'pos5-tech'
+  | 'pos5-services'
 
 export type ZoneGalleryId = 'pos1' | BranchId
 

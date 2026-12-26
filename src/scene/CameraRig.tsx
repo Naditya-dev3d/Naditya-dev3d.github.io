@@ -15,7 +15,7 @@ export const ZONE_ANCHORS = {
 
 export interface BranchChamberConfig {
   id: BranchId
-  parentPos: 2 | 3
+  parentPos: 2 | 3 | 5
   portalPosition: [number, number, number]
   portalRotationY: number
   center: [number, number, number]
@@ -64,6 +64,24 @@ export const BRANCH_CHAMBERS: Record<BranchId, BranchChamberConfig> = {
     portalRotationY: -Math.PI / 2,
     center: [1, 27.0, -82],
     initialYaw: -Math.PI / 2,
+  },
+  // POS 5: Camera sits at (18, 6.0, -96) facing +Z (yaw = PI)
+  // Visitor's LEFT is +X; Visitor's RIGHT is -X
+  'pos5-tech': {
+    id: 'pos5-tech',
+    parentPos: 5,
+    portalPosition: [27.8, 6.0, -94],
+    portalRotationY: -Math.PI / 2,
+    center: [42, 6.0, -94],
+    initialYaw: -Math.PI / 2,
+  },
+  'pos5-services': {
+    id: 'pos5-services',
+    parentPos: 5,
+    portalPosition: [8.2, 6.0, -94],
+    portalRotationY: Math.PI / 2,
+    center: [-6, 6.0, -94],
+    initialYaw: Math.PI / 2,
   },
 }
 

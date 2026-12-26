@@ -70,6 +70,8 @@ export const BRANCH_LABELS: Record<BranchId, string> = {
   'pos3-sanctuary': 'POS 03A — SANCTUARY ARCHITECTURE',
   'pos3-neural': 'POS 03B — NEURAL CORE / BRUTALIST',
   'pos3-game': 'POS 03C — PLAYABLE WEB GAME APPS',
+  'pos5-tech': 'POS 05A — CORE TECH STACK',
+  'pos5-services': 'POS 05B — SERVICE PACKAGES',
 }
 
 interface PortfolioState {
