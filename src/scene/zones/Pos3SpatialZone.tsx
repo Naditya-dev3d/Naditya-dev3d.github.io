@@ -6,11 +6,12 @@ import {
   buildHybrid360Placements,
   getProjectByGalleryId,
 } from '../../data/projects'
+import { usePortfolioStore } from '../../store/usePortfolioStore'
 import { BRANCH_CHAMBERS } from '../CameraRig'
 import { FloatingCard360 } from '../components/FloatingCard360'
 import { SpatialPortalNode } from '../components/SpatialPortalNode'
 
-function SanctuaryVillaSculpture() {
+function SanctuaryVillaSculpture({ isLight }: { isLight: boolean }) {
   const sunLightRef = useRef<THREE.PointLight>(null)
   const villaRef = useRef<THREE.Group>(null)
 
@@ -19,7 +20,6 @@ function SanctuaryVillaSculpture() {
     if (villaRef.current) {
       villaRef.current.rotation.y += delta * 0.16
     }
-    // Real-time Day-to-Night lighting cycle demonstration
     if (sunLightRef.current) {
       const cycle = (Math.sin(t * 0.45) + 1) * 0.5
       sunLightRef.current.position.set(
@@ -27,37 +27,35 @@ function SanctuaryVillaSculpture() {
         1.5 + cycle * 3.5,
         -2.2
       )
-      sunLightRef.current.intensity = 6 + cycle * 16
-      sunLightRef.current.color.setHSL(0.1 - cycle * 0.02, 0.45, 0.65 + cycle * 0.25)
+      sunLightRef.current.intensity = 10 + cycle * 16
+      sunLightRef.current.color.setHSL(0.55 - cycle * 0.04, 0.75, 0.72 + cycle * 0.2)
     }
   })
 
   return (
     <group>
-      <pointLight ref={sunLightRef} position={[2, 4, -2]} distance={22} />
+      <pointLight ref={sunLightRef} position={[2, 4, -2]} distance={24} />
       <group ref={villaRef} position={[0, -2.05, -2.5]}>
-        {/* Modern Tropical Villa Slab & Infinity Pool */}
         <mesh position={[0, 0, 0]}>
-          <boxGeometry args={[2.8, 0.14, 1.9]} />
-          <meshStandardMaterial color="#1C2028" metalness={0.5} roughness={0.4} />
+          <boxGeometry args={[2.9, 0.14, 2.0]} />
+          <meshStandardMaterial color={isLight ? '#E0F2FE' : '#132033'} metalness={0.35} roughness={0.35} />
         </mesh>
         <mesh position={[-0.45, 0.48, -0.15]}>
-          <boxGeometry args={[1.55, 0.82, 1.1]} />
-          <meshStandardMaterial color="#D6B98C" metalness={0.35} roughness={0.55} />
+          <boxGeometry args={[1.6, 0.84, 1.15]} />
+          <meshStandardMaterial color={isLight ? '#FFFFFF' : '#CBD5E1'} metalness={0.25} roughness={0.4} />
         </mesh>
-        <mesh position={[0.35, 0.92, -0.05]}>
-          <boxGeometry args={[2.1, 0.1, 1.35]} />
-          <meshStandardMaterial color="#E2E8F0" metalness={0.7} roughness={0.25} />
+        <mesh position={[0.35, 0.94, -0.05]}>
+          <boxGeometry args={[2.18, 0.1, 1.4]} />
+          <meshStandardMaterial color="#0284C7" metalness={0.45} roughness={0.25} />
         </mesh>
-        {/* Warm Interior Glass Glow */}
         <mesh position={[0.45, 0.44, 0.15]}>
-          <boxGeometry args={[0.92, 0.65, 0.72]} />
+          <boxGeometry args={[0.96, 0.66, 0.74]} />
           <meshPhysicalMaterial
-            color="#FDE68A"
-            emissive="#D97706"
-            emissiveIntensity={0.45}
-            transmission={0.6}
-            roughness={0.12}
+            color="#38BDF8"
+            emissive="#06B6D4"
+            emissiveIntensity={0.35}
+            transmission={0.65}
+            roughness={0.1}
           />
         </mesh>
       </group>
@@ -65,7 +63,7 @@ function SanctuaryVillaSculpture() {
   )
 }
 
-function BrutalistMonolithSculpture() {
+function BrutalistMonolithSculpture({ isLight }: { isLight: boolean }) {
   const groupRef = useRef<THREE.Group>(null)
   useFrame((_, delta) => {
     if (groupRef.current) {
@@ -77,15 +75,19 @@ function BrutalistMonolithSculpture() {
     <Float speed={1.1} floatIntensity={0.2}>
       <group ref={groupRef} position={[0, -1.55, -2.5]}>
         <mesh>
-          <boxGeometry args={[1.15, 1.85, 1.15]} />
-          <meshStandardMaterial color="#14161B" metalness={0.75} roughness={0.38} />
-        </mesh>
-        <mesh scale={[1.28, 1.28, 1.28]}>
-          <boxGeometry args={[1.15, 1.85, 1.15]} />
+          <boxGeometry args={[1.2, 1.9, 1.2]} />
           <meshStandardMaterial
-            color="#94A3B8"
-            emissive="#94A3B8"
-            emissiveIntensity={0.35}
+            color={isLight ? '#0284C7' : '#0F1C2E'}
+            metalness={0.72}
+            roughness={0.26}
+          />
+        </mesh>
+        <mesh scale={[1.3, 1.3, 1.3]}>
+          <boxGeometry args={[1.2, 1.9, 1.2]} />
+          <meshStandardMaterial
+            color={isLight ? '#06B6D4' : '#38BDF8'}
+            emissive={isLight ? '#06B6D4' : '#38BDF8'}
+            emissiveIntensity={0.45}
             wireframe
           />
         </mesh>
@@ -94,7 +96,7 @@ function BrutalistMonolithSculpture() {
   )
 }
 
-function GameArenaSculpture() {
+function GameArenaSculpture({ isLight }: { isLight: boolean }) {
   const groupRef = useRef<THREE.Group>(null)
   useFrame((_, delta) => {
     if (groupRef.current) {
@@ -105,23 +107,22 @@ function GameArenaSculpture() {
   return (
     <Float speed={1.4} floatIntensity={0.22}>
       <group ref={groupRef} position={[0, -1.75, -2.4]}>
-        {/* Sculpted Chess King / Telemetry Emblem */}
         <mesh position={[0, -0.35, 0]}>
-          <cylinderGeometry args={[0.85, 1.0, 0.16, 32]} />
-          <meshStandardMaterial color="#161B26" metalness={0.85} roughness={0.22} />
+          <cylinderGeometry args={[0.88, 1.05, 0.16, 32]} />
+          <meshStandardMaterial color={isLight ? '#E0F2FE' : '#112035'} metalness={0.65} roughness={0.22} />
         </mesh>
         <mesh position={[0, 0.22, 0]}>
-          <cylinderGeometry args={[0.24, 0.45, 0.98, 24]} />
-          <meshStandardMaterial color="#C8D0DC" metalness={0.9} roughness={0.2} />
+          <cylinderGeometry args={[0.24, 0.46, 1.02, 24]} />
+          <meshStandardMaterial color={isLight ? '#0284C7' : '#BAE6FD'} metalness={0.8} roughness={0.18} />
         </mesh>
-        <mesh position={[0, 0.85, 0]}>
-          <octahedronGeometry args={[0.3, 0]} />
+        <mesh position={[0, 0.88, 0]}>
+          <octahedronGeometry args={[0.32, 0]} />
           <meshStandardMaterial
-            color="#D4AF37"
-            emissive="#D4AF37"
+            color="#06B6D4"
+            emissive="#06B6D4"
             emissiveIntensity={0.85}
-            metalness={0.9}
-            roughness={0.18}
+            metalness={0.8}
+            roughness={0.15}
           />
         </mesh>
       </group>
@@ -130,6 +131,9 @@ function GameArenaSculpture() {
 }
 
 export function Pos3SpatialZone() {
+  const theme = usePortfolioStore((s) => s.theme)
+  const isLight = theme === 'light'
+
   const sanctuaryProject = useMemo(
     () => getProjectByGalleryId('pos3-sanctuary'),
     []
@@ -156,51 +160,58 @@ export function Pos3SpatialZone() {
 
   return (
     <group>
-      {/* LEVEL 3 SPATIAL WEB ATRIUM */}
-      <group position={[-18, 18.0, -80]}>
-        <pointLight position={[0, 5.5, -5]} intensity={18} distance={28} color="#F8FAFC" />
-        <mesh position={[0, -2.9, -4]}>
-          <cylinderGeometry args={[8.4, 8.9, 0.16, 56]} />
-          <meshStandardMaterial color="#12161F" metalness={0.84} roughness={0.28} />
+      {/* GRAND LEVEL 3 SPATIAL WEB ATRIUM (-24, 27.0, -82) */}
+      <group position={[-24, 27.0, -82]}>
+        <pointLight position={[0, 6.5, -2]} intensity={22} distance={36} color="#FFFFFF" />
+        <mesh position={[0, -2.9, 0]}>
+          <cylinderGeometry args={[11.2, 11.8, 0.16, 64]} />
+          <meshStandardMaterial
+            color={isLight ? '#FFFFFF' : '#101C2E'}
+            metalness={isLight ? 0.2 : 0.84}
+            roughness={isLight ? 0.28 : 0.28}
+          />
         </mesh>
       </group>
 
-      {/* 3 Spatial Theme Portals */}
       <SpatialPortalNode
         branchId="pos3-sanctuary"
         parentPos={3}
         position={sanctuaryBranch.portalPosition}
-        badge="TEMA 01 • SPATIAL"
+        rotationY={sanctuaryBranch.portalRotationY}
+        badge="TEMA 01 • 90° KIRI"
         title="Sanctuary Architecture"
         subtitle="Tur Vila 3D & Transisi Siang-Malam Real-Time"
-        accentColor="#D6B98C"
       />
       <SpatialPortalNode
         branchId="pos3-neural"
         parentPos={3}
         position={neuralBranch.portalPosition}
-        badge="TEMA 02 • SPATIAL"
+        rotationY={neuralBranch.portalRotationY}
+        badge="TEMA 02 • DEPAN (0°)"
         title="Neural Core / Brutalist"
         subtitle="Lorong Pameran Teknologi, Game & Industrial"
-        accentColor="#CBD5E1"
       />
       <SpatialPortalNode
         branchId="pos3-game"
         parentPos={3}
         position={gameBranch.portalPosition}
-        badge="TEMA 03 • PLAYABLE"
+        rotationY={gameBranch.portalRotationY}
+        badge="TEMA 03 • 90° KANAN"
         title="Game Apps"
         subtitle="Simulasi Interaktif & Catur 3D Langsung di Browser"
-        accentColor="#D4AF37"
       />
 
-      {/* THEME 1 CHAMBER: SANCTUARY ARCHITECTURE */}
+      {/* THEME 1 CHAMBER */}
       <group position={sanctuaryBranch.center}>
         <mesh position={[0, -2.85, 0]}>
-          <cylinderGeometry args={[9.0, 9.4, 0.12, 56]} />
-          <meshStandardMaterial color="#141310" metalness={0.75} roughness={0.35} />
+          <cylinderGeometry args={[10.8, 11.4, 0.14, 64]} />
+          <meshStandardMaterial
+            color={isLight ? '#F8FAFC' : '#0F1A2B'}
+            metalness={isLight ? 0.2 : 0.78}
+            roughness={isLight ? 0.3 : 0.32}
+          />
         </mesh>
-        <SanctuaryVillaSculpture />
+        <SanctuaryVillaSculpture isLight={isLight} />
         {sanctuaryPlacements.map((placement) => (
           <FloatingCard360
             key={placement.slide.id}
@@ -210,14 +221,18 @@ export function Pos3SpatialZone() {
         ))}
       </group>
 
-      {/* THEME 2 CHAMBER: NEURAL CORE / BRUTALIST EXHIBIT */}
+      {/* THEME 2 CHAMBER */}
       <group position={neuralBranch.center}>
-        <pointLight position={[0, 4.5, 0]} intensity={18} distance={24} color="#E2E8F0" />
+        <pointLight position={[0, 5.0, 0]} intensity={22} distance={28} color="#F0F9FF" />
         <mesh position={[0, -2.85, 0]}>
-          <cylinderGeometry args={[9.0, 9.4, 0.12, 56]} />
-          <meshStandardMaterial color="#0D0E12" metalness={0.85} roughness={0.3} />
+          <cylinderGeometry args={[10.8, 11.4, 0.14, 64]} />
+          <meshStandardMaterial
+            color={isLight ? '#F0F9FF' : '#0C1626'}
+            metalness={isLight ? 0.2 : 0.85}
+            roughness={isLight ? 0.28 : 0.3}
+          />
         </mesh>
-        <BrutalistMonolithSculpture />
+        <BrutalistMonolithSculpture isLight={isLight} />
         {neuralPlacements.map((placement) => (
           <FloatingCard360
             key={placement.slide.id}
@@ -227,15 +242,19 @@ export function Pos3SpatialZone() {
         ))}
       </group>
 
-      {/* THEME 3 CHAMBER: PLAYABLE WEB GAME APPS */}
+      {/* THEME 3 CHAMBER */}
       <group position={gameBranch.center}>
-        <pointLight position={[0, 4.5, 0]} intensity={18} distance={24} color="#F8FAFC" />
-        <pointLight position={[0, -1.5, 0]} intensity={10} distance={16} color="#D4AF37" />
+        <pointLight position={[0, 5.0, 0]} intensity={22} distance={28} color="#FFFFFF" />
+        <pointLight position={[0, -1.5, 0]} intensity={10} distance={20} color="#06B6D4" />
         <mesh position={[0, -2.85, 0]}>
-          <cylinderGeometry args={[9.0, 9.4, 0.12, 56]} />
-          <meshStandardMaterial color="#11151E" metalness={0.86} roughness={0.26} />
+          <cylinderGeometry args={[10.8, 11.4, 0.14, 64]} />
+          <meshStandardMaterial
+            color={isLight ? '#F8FAFC' : '#0F1A2C'}
+            metalness={isLight ? 0.2 : 0.86}
+            roughness={isLight ? 0.28 : 0.26}
+          />
         </mesh>
-        <GameArenaSculpture />
+        <GameArenaSculpture isLight={isLight} />
         {gamePlacements.map((placement) => (
           <FloatingCard360
             key={placement.slide.id}

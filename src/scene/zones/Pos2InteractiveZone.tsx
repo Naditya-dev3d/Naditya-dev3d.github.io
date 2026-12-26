@@ -6,11 +6,12 @@ import {
   buildHybrid360Placements,
   getProjectByGalleryId,
 } from '../../data/projects'
+import { usePortfolioStore } from '../../store/usePortfolioStore'
 import { BRANCH_CHAMBERS } from '../CameraRig'
 import { FloatingCard360 } from '../components/FloatingCard360'
 import { SpatialPortalNode } from '../components/SpatialPortalNode'
 
-function LuxuryMetallicCardSculpture() {
+function LuxuryMetallicCardSculpture({ isLight }: { isLight: boolean }) {
   const cardRef = useRef<THREE.Group>(null)
   useFrame((state, delta) => {
     if (!cardRef.current) return
@@ -21,28 +22,29 @@ function LuxuryMetallicCardSculpture() {
   return (
     <Float speed={1.4} floatIntensity={0.25}>
       <group ref={cardRef} position={[0, -1.65, -2.4]}>
-        {/* Brushed Titanium Luxury Card */}
         <mesh>
-          <boxGeometry args={[1.9, 1.18, 0.06]} />
-          <meshStandardMaterial color="#1A1F2B" metalness={0.92} roughness={0.18} />
-        </mesh>
-        {/* Gold EMV Chip Accent */}
-        <mesh position={[-0.55, 0.12, 0.036]}>
-          <boxGeometry args={[0.3, 0.22, 0.01]} />
+          <boxGeometry args={[2.0, 1.24, 0.06]} />
           <meshStandardMaterial
-            color="#D4AF37"
-            metalness={0.95}
-            roughness={0.15}
-            emissive="#D4AF37"
-            emissiveIntensity={0.35}
+            color={isLight ? '#0284C7' : '#0F2942'}
+            metalness={0.85}
+            roughness={0.18}
           />
         </mesh>
-        {/* Hairline Champagne Border */}
-        <mesh position={[0, 0, -0.005]}>
-          <boxGeometry args={[1.95, 1.23, 0.03]} />
+        <mesh position={[-0.58, 0.12, 0.036]}>
+          <boxGeometry args={[0.32, 0.24, 0.01]} />
           <meshStandardMaterial
-            color="#D4AF37"
-            emissive="#D4AF37"
+            color="#38BDF8"
+            metalness={0.9}
+            roughness={0.14}
+            emissive="#06B6D4"
+            emissiveIntensity={0.45}
+          />
+        </mesh>
+        <mesh position={[0, 0, -0.005]}>
+          <boxGeometry args={[2.06, 1.3, 0.03]} />
+          <meshStandardMaterial
+            color="#22D3EE"
+            emissive="#06B6D4"
             emissiveIntensity={0.45}
           />
         </mesh>
@@ -51,7 +53,7 @@ function LuxuryMetallicCardSculpture() {
   )
 }
 
-function PerfumeVesselSculpture() {
+function PerfumeVesselSculpture({ isLight }: { isLight: boolean }) {
   const vesselRef = useRef<THREE.Group>(null)
   useFrame((_, delta) => {
     if (!vesselRef.current) return
@@ -61,32 +63,33 @@ function PerfumeVesselSculpture() {
   return (
     <Float speed={1.5} floatIntensity={0.28}>
       <group ref={vesselRef} position={[0, -1.55, -2.4]}>
-        {/* Refractive Glass Flacon Body */}
         <mesh>
-          <boxGeometry args={[0.92, 1.28, 0.56]} />
+          <boxGeometry args={[0.98, 1.36, 0.6]} />
           <meshPhysicalMaterial
-            color="#E8DFC8"
-            transmission={0.9}
+            color={isLight ? '#E0F2FE' : '#BAE6FD'}
+            transmission={0.85}
             ior={1.52}
             thickness={1.4}
             roughness={0.07}
             clearcoat={1}
           />
         </mesh>
-        {/* Inner Amber Essence Core */}
         <mesh position={[0, -0.08, 0]}>
-          <boxGeometry args={[0.72, 0.96, 0.38]} />
+          <boxGeometry args={[0.74, 1.0, 0.4]} />
           <meshStandardMaterial
-            color="#D4AF37"
-            emissive="#B8860B"
-            emissiveIntensity={0.4}
+            color="#06B6D4"
+            emissive="#0284C7"
+            emissiveIntensity={0.42}
             roughness={0.2}
           />
         </mesh>
-        {/* Brushed Champagne Cap */}
-        <mesh position={[0, 0.84, 0]}>
-          <cylinderGeometry args={[0.24, 0.24, 0.38, 32]} />
-          <meshStandardMaterial color="#E5C158" metalness={0.92} roughness={0.16} />
+        <mesh position={[0, 0.9, 0]}>
+          <cylinderGeometry args={[0.25, 0.25, 0.4, 32]} />
+          <meshStandardMaterial
+            color={isLight ? '#FFFFFF' : '#E0F2FE'}
+            metalness={0.75}
+            roughness={0.16}
+          />
         </mesh>
       </group>
     </Float>
@@ -94,6 +97,8 @@ function PerfumeVesselSculpture() {
 }
 
 export function Pos2InteractiveZone() {
+  const theme = usePortfolioStore((s) => s.theme)
+  const isLight = theme === 'light'
   const leftProject = useMemo(() => getProjectByGalleryId('pos2-left'), [])
   const rightProject = useMemo(() => getProjectByGalleryId('pos2-right'), [])
 
@@ -111,48 +116,54 @@ export function Pos2InteractiveZone() {
 
   return (
     <group>
-      {/* LEVEL 2 JUNCTION LIGHTING & BIFURCATION ARCHITECTURE */}
-      <group position={[-18, 9.5, -52]}>
-        <pointLight position={[0, 4.5, -4]} intensity={16} distance={24} color="#F8FAFC" />
-        <pointLight position={[-5, 1, -8]} intensity={10} distance={18} color="#D4AF37" />
-        <pointLight position={[5, 1, -8]} intensity={10} distance={18} color="#E5C158" />
+      {/* GRAND LEVEL 2 JUNCTION (-24, 13.5, -52) */}
+      <group position={[-24, 13.5, -52]}>
+        <pointLight position={[0, 5.5, -2]} intensity={20} distance={30} color="#FFFFFF" />
+        <pointLight position={[-8, 1.2, 0]} intensity={12} distance={22} color="#38BDF8" />
+        <pointLight position={[8, 1.2, 0]} intensity={12} distance={22} color="#06B6D4" />
 
-        {/* Junction Platform Disc */}
-        <mesh position={[0, -2.85, -3]}>
-          <cylinderGeometry args={[7.2, 7.6, 0.14, 48]} />
-          <meshStandardMaterial color="#131822" metalness={0.82} roughness={0.3} />
+        <mesh position={[0, -2.85, 0]}>
+          <cylinderGeometry args={[9.8, 10.4, 0.16, 64]} />
+          <meshStandardMaterial
+            color={isLight ? '#FFFFFF' : '#101C2E'}
+            metalness={isLight ? 0.2 : 0.82}
+            roughness={isLight ? 0.25 : 0.3}
+          />
         </mesh>
       </group>
 
-      {/* Dual Interactive Branch Portals at Pos 2 */}
       <SpatialPortalNode
         branchId="pos2-left"
         parentPos={2}
         position={leftBranch.portalPosition}
-        badge="CABANG KIRI • TEMA 01"
+        rotationY={leftBranch.portalRotationY}
+        badge="CABANG KIRI (90°) • TEMA 01"
         title="Fintech & Corporate Luxury"
         subtitle="3D Metallic Card & Executive Product Configurator"
-        accentColor="#D4AF37"
       />
       <SpatialPortalNode
         branchId="pos2-right"
         parentPos={2}
         position={rightBranch.portalPosition}
-        badge="CABANG KANAN • TEMA 02"
+        rotationY={rightBranch.portalRotationY}
+        badge="CABANG KANAN (90°) • TEMA 02"
         title="3D Product Scrollytelling"
         subtitle="Refractive Perfume, Skincare & Commercial F&B"
-        accentColor="#E5C158"
       />
 
-      {/* LEFT BRANCH 360° CHAMBER (Fintech & Corporate Luxury) */}
+      {/* LEFT BRANCH 360° CHAMBER */}
       <group position={leftBranch.center}>
-        <pointLight position={[0, 4.2, 0]} intensity={18} distance={22} color="#F8FAFC" />
-        <pointLight position={[0, -1.5, 0]} intensity={10} distance={16} color="#D4AF37" />
+        <pointLight position={[0, 5.0, 0]} intensity={22} distance={28} color="#FFFFFF" />
+        <pointLight position={[0, -1.5, 0]} intensity={10} distance={20} color="#0284C7" />
         <mesh position={[0, -2.85, 0]}>
-          <cylinderGeometry args={[9.0, 9.4, 0.12, 56]} />
-          <meshStandardMaterial color="#11151E" metalness={0.85} roughness={0.28} />
+          <cylinderGeometry args={[10.8, 11.4, 0.14, 64]} />
+          <meshStandardMaterial
+            color={isLight ? '#F8FAFC' : '#0F1A2C'}
+            metalness={isLight ? 0.2 : 0.84}
+            roughness={isLight ? 0.28 : 0.28}
+          />
         </mesh>
-        <LuxuryMetallicCardSculpture />
+        <LuxuryMetallicCardSculpture isLight={isLight} />
         {leftPlacements.map((placement) => (
           <FloatingCard360
             key={placement.slide.id}
@@ -162,15 +173,19 @@ export function Pos2InteractiveZone() {
         ))}
       </group>
 
-      {/* RIGHT BRANCH 360° CHAMBER (3D Product Scrollytelling) */}
+      {/* RIGHT BRANCH 360° CHAMBER */}
       <group position={rightBranch.center}>
-        <pointLight position={[0, 4.2, 0]} intensity={18} distance={22} color="#FFFBEB" />
-        <pointLight position={[0, -1.5, 0]} intensity={10} distance={16} color="#E5C158" />
+        <pointLight position={[0, 5.0, 0]} intensity={22} distance={28} color="#F0F9FF" />
+        <pointLight position={[0, -1.5, 0]} intensity={10} distance={20} color="#06B6D4" />
         <mesh position={[0, -2.85, 0]}>
-          <cylinderGeometry args={[9.0, 9.4, 0.12, 56]} />
-          <meshStandardMaterial color="#141318" metalness={0.82} roughness={0.28} />
+          <cylinderGeometry args={[10.8, 11.4, 0.14, 64]} />
+          <meshStandardMaterial
+            color={isLight ? '#F0F9FF' : '#0D1C2B'}
+            metalness={isLight ? 0.2 : 0.82}
+            roughness={isLight ? 0.28 : 0.28}
+          />
         </mesh>
-        <PerfumeVesselSculpture />
+        <PerfumeVesselSculpture isLight={isLight} />
         {rightPlacements.map((placement) => (
           <FloatingCard360
             key={placement.slide.id}

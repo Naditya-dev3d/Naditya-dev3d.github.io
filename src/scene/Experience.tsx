@@ -46,12 +46,12 @@ class CanvasErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex h-full w-full items-center justify-center bg-[#07080B] px-6 text-center">
+        <div className="flex h-full w-full items-center justify-center bg-[#F2F7FC] px-6 text-center">
           <div className="hud-glass max-w-md rounded-2xl p-6">
-            <p className="font-mono text-xs tracking-widest text-[#D4AF37] uppercase">
+            <p className="font-mono text-xs tracking-widest text-sky-600 uppercase">
               WebGL Context Unavailable
             </p>
-            <p className="mt-2 text-sm text-slate-300">
+            <p className="mt-2 text-sm text-slate-600">
               Your browser could not initialize hardware-accelerated WebGL. Use
               the Freelance Services button above to explore packages and contact
               details directly.
@@ -74,58 +74,79 @@ function SceneReadySignal() {
 }
 
 export function Experience() {
+  const theme = usePortfolioStore((s) => s.theme)
+  const isLight = theme === 'light'
+
   return (
-    <div className="fixed inset-0 z-0 h-full w-full bg-[#07080B]">
+    <div
+      className={`fixed inset-0 z-0 h-full w-full transition-colors duration-500 ${
+        isLight ? 'bg-[#F2F7FC]' : 'bg-[#070B12]'
+      }`}
+    >
       <CanvasErrorBoundary>
         <Canvas
           dpr={[1, 2]}
-          camera={{ position: [0, 1.6, 0], fov: 48, near: 0.1, far: 220 }}
+          camera={{ position: [0, 1.6, 0], fov: 54, near: 0.1, far: 300 }}
           gl={{
             antialias: true,
             alpha: false,
             powerPreference: 'high-performance',
           }}
         >
-          <color attach="background" args={['#07080B']} />
-          <fogExp2 attach="fog" args={['#07080B', 0.0175]} />
+          {/* Luminous White-Blue Airy Void (Light) / Deep Midnight Void (Dark) */}
+          <color attach="background" args={[isLight ? '#EDF5FD' : '#070B12']} />
+          <fogExp2
+            attach="fog"
+            args={[isLight ? '#EDF5FD' : '#070B12', isLight ? 0.0072 : 0.0135]}
+          />
 
-          {/* Procedural Architectural Studio Lighting Rig */}
-          <ambientLight intensity={0.34} color="#CBD5E1" />
-          <directionalLight
-            position={[12, 26, 14]}
-            intensity={1.35}
-            color="#F8FAFC"
+          {/* Grand Architectural Studio Lighting Rig */}
+          <ambientLight
+            intensity={isLight ? 0.95 : 0.42}
+            color={isLight ? '#F0F9FF' : '#CBD5E1'}
+          />
+          <hemisphereLight
+            args={[
+              isLight ? '#FFFFFF' : '#38BDF8',
+              isLight ? '#BAE6FD' : '#0B1220',
+              isLight ? 0.85 : 0.35,
+            ]}
           />
           <directionalLight
-            position={[-16, 12, -30]}
-            intensity={0.65}
-            color="#E5C158"
+            position={[18, 36, 20]}
+            intensity={isLight ? 1.5 : 1.35}
+            color={isLight ? '#FFFFFF' : '#F8FAFC'}
+          />
+          <directionalLight
+            position={[-22, 18, -36]}
+            intensity={isLight ? 0.9 : 0.75}
+            color={isLight ? '#38BDF8' : '#06B6D4'}
           />
 
           <Environment resolution={256}>
             <Lightformer
               form="rect"
-              intensity={2.2}
-              color="#F8FAFC"
-              position={[0, 8, -4]}
+              intensity={isLight ? 2.8 : 2.2}
+              color="#FFFFFF"
+              position={[0, 12, -4]}
               rotation={[Math.PI / 2, 0, 0]}
-              scale={[14, 3, 1]}
+              scale={[22, 6, 1]}
             />
             <Lightformer
               form="rect"
-              intensity={1.9}
-              color="#E5C158"
-              position={[8, 3, 4]}
+              intensity={isLight ? 2.2 : 1.9}
+              color="#38BDF8"
+              position={[12, 4, 6]}
               rotation={[0, -Math.PI / 3, 0]}
-              scale={[6, 10, 1]}
+              scale={[8, 14, 1]}
             />
             <Lightformer
               form="rect"
-              intensity={1.5}
-              color="#94A3B8"
-              position={[-8, 2, -6]}
+              intensity={isLight ? 2.0 : 1.7}
+              color="#06B6D4"
+              position={[-12, 3, -8]}
               rotation={[0, Math.PI / 3, 0]}
-              scale={[6, 10, 1]}
+              scale={[8, 14, 1]}
             />
           </Environment>
 
@@ -133,7 +154,7 @@ export function Experience() {
             <CameraRig />
             <AmbientEnvironment />
 
-            {/* All 6 Spatial Waypoint Zones */}
+            {/* All 6 Spacious Spatial Waypoint Zones */}
             <Pos0HeroZone />
             <Pos1LandingZone />
             <Pos2InteractiveZone />
@@ -143,16 +164,18 @@ export function Experience() {
 
             <SceneReadySignal />
 
-            <PostProcessingBoundary>
-              <EffectComposer multisampling={0}>
-                <Bloom
-                  luminanceThreshold={0.86}
-                  mipmapBlur
-                  intensity={0.28}
-                />
-                <Vignette eskil={false} offset={0.2} darkness={0.62} />
-              </EffectComposer>
-            </PostProcessingBoundary>
+            {!isLight && (
+              <PostProcessingBoundary>
+                <EffectComposer multisampling={0}>
+                  <Bloom
+                    luminanceThreshold={0.86}
+                    mipmapBlur
+                    intensity={0.28}
+                  />
+                  <Vignette eskil={false} offset={0.22} darkness={0.55} />
+                </EffectComposer>
+              </PostProcessingBoundary>
+            )}
           </Suspense>
         </Canvas>
       </CanvasErrorBoundary>

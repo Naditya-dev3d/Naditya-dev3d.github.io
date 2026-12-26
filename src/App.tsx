@@ -9,6 +9,8 @@ import { usePortfolioStore } from './store/usePortfolioStore'
 
 function LoadingPreloader() {
   const isLoaded = usePortfolioStore((s) => s.isLoaded)
+  const theme = usePortfolioStore((s) => s.theme)
+  const isLight = theme === 'light'
   const [progress, setProgress] = useState(18)
 
   useEffect(() => {
@@ -29,21 +31,35 @@ function LoadingPreloader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.55, ease: 'easeOut' }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#07080B] px-6"
+          className={`fixed inset-0 z-50 flex flex-col items-center justify-center px-6 ${
+            isLight ? 'bg-[#F2F7FC]' : 'bg-[#070B12]'
+          }`}
         >
           <div className="w-full max-w-xs text-center">
-            <div className="font-mono text-[11px] tracking-[0.28em] text-[#D4AF37] uppercase">
+            <div
+              className={`font-mono text-[11px] font-semibold tracking-[0.26em] uppercase ${
+                isLight ? 'text-sky-700' : 'text-cyan-400'
+              }`}
+            >
               NADITYA // SPATIAL 3D
             </div>
-            <div className="mt-4 h-[2px] w-full overflow-hidden rounded-full bg-white/10">
+            <div
+              className={`mt-4 h-[3px] w-full overflow-hidden rounded-full ${
+                isLight ? 'bg-sky-100' : 'bg-white/10'
+              }`}
+            >
               <motion.div
-                className="h-full bg-gradient-to-r from-[#C8D0DC] via-[#D4AF37] to-[#E5C158]"
+                className="h-full bg-gradient-to-r from-[#0284C7] via-[#06B6D4] to-[#38BDF8]"
                 animate={{ width: `${displayProgress}%` }}
                 transition={{ duration: 0.25 }}
               />
             </div>
-            <div className="mt-3 flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-slate-400 uppercase">
-              <span>Initializing WebGL Rig</span>
+            <div
+              className={`mt-3 flex items-center justify-between font-mono text-[10px] tracking-[0.16em] uppercase ${
+                isLight ? 'text-slate-500' : 'text-slate-400'
+              }`}
+            >
+              <span>Initializing 3D Space</span>
               <span>{displayProgress}%</span>
             </div>
           </div>
@@ -54,6 +70,17 @@ function LoadingPreloader() {
 }
 
 export function App() {
+  const theme = usePortfolioStore((s) => s.theme)
+  const lang = usePortfolioStore((s) => s.lang)
+
+  // Sync theme class & HTML lang attribute
+  useEffect(() => {
+    const root = document.documentElement
+    root.classList.remove('light', 'dark')
+    root.classList.add(theme)
+    root.lang = lang
+  }, [theme, lang])
+
   // Global Escape handler: close active modal first, otherwise exit active sub-branch
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -72,7 +99,13 @@ export function App() {
   }, [])
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#07080B] text-[#F8FAFC]">
+    <div
+      className={`relative h-full w-full overflow-hidden transition-colors duration-300 ${
+        theme === 'light'
+          ? 'bg-[#F2F7FC] text-[#0F172A]'
+          : 'bg-[#070B12] text-[#F8FAFC]'
+      }`}
+    >
       <LoadingPreloader />
       <Experience />
       <Navbar />

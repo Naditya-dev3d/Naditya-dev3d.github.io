@@ -2,19 +2,22 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Grid } from '@react-three/drei'
 import * as THREE from 'three'
+import { usePortfolioStore } from '../../store/usePortfolioStore'
 
 export function AmbientEnvironment() {
   const dustRef = useRef<THREE.Points>(null)
+  const theme = usePortfolioStore((s) => s.theme)
+  const isLight = theme === 'light'
 
-  // Memoized architectural dust motes across the entire multi-level spatial corridor
+  // Memoized grand atmospheric dust / light motes spanning the wider multi-level atrium
   const { positions, colors } = useMemo(() => {
-    const count = 900
+    const count = 1100
     const pos = new Float32Array(count * 3)
     const col = new Float32Array(count * 3)
 
-    const platinum = new THREE.Color('#C8D0DC')
-    const champagne = new THREE.Color('#D4AF37')
-    const slate = new THREE.Color('#64748B')
+    const cPrimary = new THREE.Color(isLight ? '#0284C7' : '#38BDF8')
+    const cCyan = new THREE.Color(isLight ? '#06B6D4' : '#22D3EE')
+    const cSoft = new THREE.Color(isLight ? '#93C5FD' : '#CBD5E1')
 
     for (let i = 0; i < count; i++) {
       const s1 = Math.sin(i * 12.9898) * 43758.5453
@@ -24,173 +27,195 @@ export function AmbientEnvironment() {
       const r2 = s2 - Math.floor(s2)
       const r3 = s3 - Math.floor(s3)
 
-      pos[i * 3] = -46 + r1 * 76
-      pos[i * 3 + 1] = -2 + r2 * 34
-      pos[i * 3 + 2] = 14 - r3 * 142
+      pos[i * 3] = -60 + r1 * 105
+      pos[i * 3 + 1] = -3 + r2 * 44
+      pos[i * 3 + 2] = 20 - r3 * 165
 
-      const pick = i % 5 === 0 ? champagne : i % 2 === 0 ? platinum : slate
+      const pick = i % 3 === 0 ? cCyan : i % 2 === 0 ? cPrimary : cSoft
       col[i * 3] = pick.r
       col[i * 3 + 1] = pick.g
       col[i * 3 + 2] = pick.b
     }
 
     return { positions: pos, colors: col }
-  }, [])
+  }, [isLight])
 
-  // Straight architectural colonnade ribs guiding Pos 0 -> Pos 1
+  // Towering colonnade ribs guiding Pos 0 -> Pos 1 straight avenue
   const corridorZOffsets = useMemo(() => [-4, -10, -16, -22], [])
-
-  // Ascending architectural monolith ribs guiding Pos 2 -> Pos 3
   const level3GuideZ = useMemo(() => [-62, -68, -74], [])
 
   useFrame((_, delta) => {
     if (dustRef.current) {
-      dustRef.current.rotation.y += delta * 0.004
+      dustRef.current.rotation.y += delta * 0.0035
     }
   })
 
+  const gridCell = isLight ? '#CBD5E1' : '#1E293B'
+  const gridSection = isLight ? '#38BDF8' : '#0284C7'
+  const ribColor = isLight ? '#FFFFFF' : '#172133'
+  const lintelColor = isLight ? '#E0F2FE' : '#1E2E48'
+  const trackColor = isLight ? '#0284C7' : '#22D3EE'
+
   return (
     <group>
-      {/* Level 1 Floor Grid — Pos 0 Entrance & Pos 1 Straight Stage */}
+      {/* Vast Level 1 Floor Grid — Pos 0 Entrance & Pos 1 Straight Grand Stage */}
       <Grid
         position={[0, -1.2, -16]}
-        args={[54, 68]}
-        cellSize={2}
-        cellThickness={0.5}
-        cellColor="#1E2430"
-        sectionSize={8}
-        sectionThickness={0.9}
-        sectionColor="#334155"
-        fadeDistance={52}
-        fadeStrength={1.6}
+        args={[96, 110]}
+        cellSize={2.5}
+        cellThickness={0.55}
+        cellColor={gridCell}
+        sectionSize={10}
+        sectionThickness={1.0}
+        sectionColor={gridSection}
+        fadeDistance={88}
+        fadeStrength={1.25}
       />
 
-      {/* Level 2 Floor Grid — Pos 2 Interactive 3D Junction & Dual Branches */}
+      {/* Vast Level 2 Floor Grid — Pos 2 Interactive 3D Junction & Dual 90° Branches */}
       <Grid
-        position={[-18, 6.6, -60]}
-        args={[68, 42]}
-        cellSize={2}
-        cellThickness={0.5}
-        cellColor="#1E2430"
-        sectionSize={8}
-        sectionThickness={0.9}
-        sectionColor="#3B4252"
-        fadeDistance={48}
-        fadeStrength={1.5}
+        position={[-24, 10.5, -52]}
+        args={[96, 46]}
+        cellSize={2.5}
+        cellThickness={0.55}
+        cellColor={gridCell}
+        sectionSize={10}
+        sectionThickness={1.0}
+        sectionColor={gridSection}
+        fadeDistance={78}
+        fadeStrength={1.25}
       />
 
-      {/* Level 3 Floor Grid — Pos 3 Spatial Web Atrium */}
+      {/* Vast Level 3 Floor Grid — Pos 3 Spatial Web Atrium (ends cleanly before Pos 4 open-air descent!) */}
       <Grid
-        position={[-18, 15.0, -88]}
-        args={[74, 44]}
-        cellSize={2}
-        cellThickness={0.5}
-        cellColor="#1E2430"
-        sectionSize={8}
-        sectionThickness={0.9}
-        sectionColor="#3B4252"
-        fadeDistance={48}
-        fadeStrength={1.5}
+        position={[-24, 24.0, -90]}
+        args={[108, 44]}
+        cellSize={2.5}
+        cellThickness={0.55}
+        cellColor={gridCell}
+        sectionSize={10}
+        sectionThickness={1.0}
+        sectionColor={gridSection}
+        fadeDistance={78}
+        fadeStrength={1.25}
       />
 
-      {/* Pos 4 Mezzanine Grid — Ruang About */}
+      {/* Pos 4 Mezzanine Grid — Ruang About (past Level 3 edge, zero collision) */}
       <Grid
-        position={[-18, 4.6, -114]}
-        args={[36, 30]}
-        cellSize={2}
-        cellThickness={0.5}
-        cellColor="#1E2430"
-        sectionSize={6}
-        sectionThickness={0.9}
-        sectionColor="#334155"
-        fadeDistance={36}
-        fadeStrength={1.6}
+        position={[-24, 7.5, -142]}
+        args={[58, 36]}
+        cellSize={2.5}
+        cellThickness={0.55}
+        cellColor={gridCell}
+        sectionSize={10}
+        sectionThickness={1.0}
+        sectionColor={gridSection}
+        fadeDistance={60}
+        fadeStrength={1.3}
       />
 
       {/* Pos 5 Wing Grid — 180° Tech Stack & Freelance Offer */}
       <Grid
-        position={[16, 2.2, -90]}
-        args={[34, 34]}
-        cellSize={2}
-        cellThickness={0.5}
-        cellColor="#1E2430"
-        sectionSize={6}
-        sectionThickness={0.9}
-        sectionColor="#475569"
-        fadeDistance={36}
-        fadeStrength={1.6}
+        position={[18, 3.0, -92]}
+        args={[58, 48]}
+        cellSize={2.5}
+        cellThickness={0.55}
+        cellColor={gridCell}
+        sectionSize={10}
+        sectionThickness={1.0}
+        sectionColor={gridSection}
+        fadeDistance={60}
+        fadeStrength={1.3}
       />
 
-      {/* Pos 0 -> Pos 1 Straight Architectural Colonnade & Floor Guide Rails */}
+      {/* Pos 0 -> Pos 1 Grand Straight Colonnade (Wider & Taller for Open Monumental Feel) */}
       <group>
         {corridorZOffsets.map((z) => (
-          <group key={z} position={[0, 1.6, z]}>
-            {/* Left & right monolithic architectural ribs */}
-            <mesh position={[-4.6, 0, 0]}>
-              <boxGeometry args={[0.08, 5.6, 0.22]} />
-              <meshStandardMaterial color="#181D27" metalness={0.8} roughness={0.3} />
+          <group key={z} position={[0, 2.6, z]}>
+            <mesh position={[-6.8, 0, 0]}>
+              <boxGeometry args={[0.14, 7.8, 0.34]} />
+              <meshStandardMaterial
+                color={ribColor}
+                metalness={isLight ? 0.25 : 0.8}
+                roughness={isLight ? 0.2 : 0.28}
+              />
             </mesh>
-            <mesh position={[4.6, 0, 0]}>
-              <boxGeometry args={[0.08, 5.6, 0.22]} />
-              <meshStandardMaterial color="#181D27" metalness={0.8} roughness={0.3} />
+            <mesh position={[6.8, 0, 0]}>
+              <boxGeometry args={[0.14, 7.8, 0.34]} />
+              <meshStandardMaterial
+                color={ribColor}
+                metalness={isLight ? 0.25 : 0.8}
+                roughness={isLight ? 0.2 : 0.28}
+              />
             </mesh>
-            {/* Overhead lintel bar */}
-            <mesh position={[0, 2.8, 0]}>
-              <boxGeometry args={[9.28, 0.06, 0.16]} />
-              <meshStandardMaterial color="#242B38" metalness={0.85} roughness={0.25} />
+            <mesh position={[0, 3.9, 0]}>
+              <boxGeometry args={[13.74, 0.09, 0.24]} />
+              <meshStandardMaterial
+                color={lintelColor}
+                metalness={isLight ? 0.3 : 0.85}
+                roughness={isLight ? 0.2 : 0.25}
+              />
             </mesh>
           </group>
         ))}
 
-        {/* Twin floor precision tracks from Pos 0 to Pos 1 */}
-        <mesh position={[-1.8, -1.18, -14]}>
-          <boxGeometry args={[0.04, 0.02, 28]} />
+        {/* Twin Precision Blue/Cyan Floor Guide Tracks */}
+        <mesh position={[-2.2, -1.18, -14]}>
+          <boxGeometry args={[0.055, 0.025, 30]} />
           <meshStandardMaterial
-            color="#D4AF37"
-            emissive="#D4AF37"
-            emissiveIntensity={0.45}
+            color={trackColor}
+            emissive={trackColor}
+            emissiveIntensity={isLight ? 0.65 : 0.9}
           />
         </mesh>
-        <mesh position={[1.8, -1.18, -14]}>
-          <boxGeometry args={[0.04, 0.02, 28]} />
+        <mesh position={[2.2, -1.18, -14]}>
+          <boxGeometry args={[0.055, 0.025, 30]} />
           <meshStandardMaterial
-            color="#D4AF37"
-            emissive="#D4AF37"
-            emissiveIntensity={0.45}
+            color={trackColor}
+            emissive={trackColor}
+            emissiveIntensity={isLight ? 0.65 : 0.9}
           />
         </mesh>
       </group>
 
-      {/* Ascending Architectural Framing Ribs from Pos 2 -> Pos 3 */}
+      {/* Grand Ascending Framing Ribs Pos 2 -> Pos 3 */}
       <group>
         {level3GuideZ.map((z, idx) => (
-          <group key={z} position={[-18, 11.2 + idx * 2.4, z]}>
-            <mesh position={[-5.4, 0, 0]}>
-              <boxGeometry args={[0.09, 5.2, 0.2]} />
-              <meshStandardMaterial color="#1A202C" metalness={0.8} roughness={0.32} />
+          <group key={z} position={[-18, 12.2 + idx * 2.4, z]}>
+            <mesh position={[-7.6, 0, 0]}>
+              <boxGeometry args={[0.14, 7.4, 0.3]} />
+              <meshStandardMaterial
+                color={ribColor}
+                metalness={isLight ? 0.25 : 0.8}
+                roughness={isLight ? 0.2 : 0.3}
+              />
             </mesh>
-            <mesh position={[5.4, 0, 0]}>
-              <boxGeometry args={[0.09, 5.2, 0.2]} />
-              <meshStandardMaterial color="#1A202C" metalness={0.8} roughness={0.32} />
+            <mesh position={[7.6, 0, 0]}>
+              <boxGeometry args={[0.14, 7.4, 0.3]} />
+              <meshStandardMaterial
+                color={ribColor}
+                metalness={isLight ? 0.25 : 0.8}
+                roughness={isLight ? 0.2 : 0.3}
+              />
             </mesh>
           </group>
         ))}
       </group>
 
-      {/* Atmospheric Spatial Dust Motes */}
-      <points ref={dustRef}>
+      {/* Luminous Dust / Light Motes */}
+      <points ref={dustRef} key={theme}>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[positions, 3]} />
           <bufferAttribute attach="attributes-color" args={[colors, 3]} />
         </bufferGeometry>
         <pointsMaterial
-          size={0.075}
+          size={isLight ? 0.095 : 0.08}
           vertexColors
           transparent
-          opacity={0.55}
+          opacity={isLight ? 0.55 : 0.6}
           sizeAttenuation
           depthWrite={false}
-          blending={THREE.AdditiveBlending}
+          blending={isLight ? THREE.NormalBlending : THREE.AdditiveBlending}
         />
       </points>
     </group>

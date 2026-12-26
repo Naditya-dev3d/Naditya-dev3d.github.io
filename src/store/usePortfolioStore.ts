@@ -1,10 +1,14 @@
 import { create } from 'zustand'
 import type { BranchId, ShowcaseProject, WaypointPos } from '../data/projects'
 
+export type ThemeMode = 'light' | 'dark'
+export type LangMode = 'en' | 'id'
+
 export interface WaypointMeta {
   pos: WaypointPos
   code: string
   label: string
+  labelId: string
   subtitle: string
   t: number
 }
@@ -14,6 +18,7 @@ export const WAYPOINTS: WaypointMeta[] = [
     pos: 0,
     code: 'POS 00',
     label: 'Entrance',
+    labelId: 'Beranda',
     subtitle: 'Hero Centerpiece',
     t: 0,
   },
@@ -21,6 +26,7 @@ export const WAYPOINTS: WaypointMeta[] = [
     pos: 1,
     code: 'POS 01',
     label: 'Landing Page',
+    labelId: 'Landing Page',
     subtitle: 'General Commercial Stage',
     t: 1 / 6,
   },
@@ -28,6 +34,7 @@ export const WAYPOINTS: WaypointMeta[] = [
     pos: 2,
     code: 'POS 02',
     label: 'Interactive 3D',
+    labelId: '3D Interaktif',
     subtitle: 'Level 02 — Dual Branch',
     t: 2 / 6,
   },
@@ -35,13 +42,15 @@ export const WAYPOINTS: WaypointMeta[] = [
     pos: 3,
     code: 'POS 03',
     label: 'Spatial Web',
+    labelId: 'Web Spasial',
     subtitle: 'Level 03 — 3 Living Portals',
     t: 3 / 6,
   },
   {
     pos: 4,
     code: 'POS 04',
-    label: 'Ruang About',
+    label: 'About Room',
+    labelId: 'Ruang About',
     subtitle: 'Philosophy & AI Workflow',
     t: 4 / 6,
   },
@@ -49,6 +58,7 @@ export const WAYPOINTS: WaypointMeta[] = [
     pos: 5,
     code: 'POS 05',
     label: 'Tech & Offer',
+    labelId: 'Tech & Paket',
     subtitle: '180° Stack & Freelance Hub',
     t: 5 / 6,
   },
@@ -70,6 +80,9 @@ interface PortfolioState {
   selectedSlideIndex: number
   isServicesModalOpen: boolean
   isLoaded: boolean
+  theme: ThemeMode
+  lang: LangMode
+  lookSensitivity: number
   jumpRequest: { pos: WaypointPos; nonce: number } | null
 
   setScrollTelemetry: (progress: number, pos: WaypointPos) => void
@@ -80,6 +93,21 @@ interface PortfolioState {
   closeProjectModal: () => void
   setServicesModalOpen: (open: boolean) => void
   setLoaded: (loaded: boolean) => void
+  toggleTheme: () => void
+  toggleLang: () => void
+  setLookSensitivity: (val: number) => void
+}
+
+function getInitialTheme(): ThemeMode {
+  if (typeof window === 'undefined') return 'light'
+  const saved = window.localStorage.getItem('naditya-spatial-theme')
+  return saved === 'dark' ? 'dark' : 'light'
+}
+
+function getInitialLang(): LangMode {
+  if (typeof window === 'undefined') return 'en'
+  const saved = window.localStorage.getItem('naditya-spatial-lang')
+  return saved === 'id' ? 'id' : 'en'
 }
 
 export const usePortfolioStore = create<PortfolioState>((set) => ({
@@ -90,6 +118,9 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
   selectedSlideIndex: 0,
   isServicesModalOpen: false,
   isLoaded: false,
+  theme: getInitialTheme(),
+  lang: getInitialLang(),
+  lookSensitivity: 1.0,
   jumpRequest: null,
 
   setScrollTelemetry: (progress, pos) =>
@@ -141,4 +172,25 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
     }),
 
   setLoaded: (loaded) => set({ isLoaded: loaded }),
+
+  toggleTheme: () =>
+    set((state) => {
+      const next: ThemeMode = state.theme === 'light' ? 'dark' : 'light'
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem('naditya-spatial-theme', next)
+      }
+      return { theme: next }
+    }),
+
+  toggleLang: () =>
+    set((state) => {
+      const next: LangMode = state.lang === 'en' ? 'id' : 'en'
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem('naditya-spatial-lang', next)
+      }
+      return { lang: next }
+    }),
+
+  setLookSensitivity: (val) =>
+    set({ lookSensitivity: Math.max(0.3, Math.min(2.5, val)) }),
 }))

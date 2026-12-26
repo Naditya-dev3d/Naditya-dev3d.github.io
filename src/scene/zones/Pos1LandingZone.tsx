@@ -3,9 +3,12 @@ import {
   buildHybrid360Placements,
   getProjectByGalleryId,
 } from '../../data/projects'
+import { usePortfolioStore } from '../../store/usePortfolioStore'
 import { FloatingCard360 } from '../components/FloatingCard360'
 
 export function Pos1LandingZone() {
+  const theme = usePortfolioStore((s) => s.theme)
+  const isLight = theme === 'light'
   const project = useMemo(() => getProjectByGalleryId('pos1'), [])
   const placements = useMemo(
     () =>
@@ -17,35 +20,35 @@ export function Pos1LandingZone() {
 
   return (
     <group position={[0, 1.7, -28]}>
-      {/* Clean, Bright Architectural Open Stage Lighting */}
-      <pointLight position={[0, 5.2, 0]} intensity={24} distance={24} color="#F8FAFC" />
-      <pointLight position={[0, -1.8, 0]} intensity={10} distance={16} color="#E2E8F0" />
+      {/* Grand Open Stage Lighting */}
+      <pointLight position={[0, 6.2, 0]} intensity={isLight ? 28 : 22} distance={32} color="#FFFFFF" />
+      <pointLight position={[0, -1.8, 0]} intensity={12} distance={20} color="#38BDF8" />
 
-      {/* Circular Architectural Stage Platform */}
+      {/* Wide Architectural Stage Platform */}
       <mesh position={[0, -2.86, 0]}>
-        <cylinderGeometry args={[8.8, 9.2, 0.12, 64]} />
+        <cylinderGeometry args={[10.5, 11.2, 0.14, 64]} />
         <meshStandardMaterial
-          color="#161C26"
-          metalness={0.75}
-          roughness={0.32}
+          color={isLight ? '#FFFFFF' : '#111C2D'}
+          metalness={isLight ? 0.2 : 0.78}
+          roughness={isLight ? 0.28 : 0.3}
         />
       </mesh>
-      <mesh position={[0, -2.79, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[8.6, 0.025, 12, 96]} />
+      <mesh position={[0, -2.78, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[10.2, 0.03, 12, 96]} />
         <meshStandardMaterial
-          color="#E2E8F0"
-          emissive="#E2E8F0"
-          emissiveIntensity={0.45}
+          color={isLight ? '#0284C7' : '#38BDF8'}
+          emissive={isLight ? '#0284C7' : '#38BDF8'}
+          emissiveIntensity={isLight ? 0.5 : 0.75}
         />
       </mesh>
 
-      {/* Overhead Halo Light Ring */}
-      <mesh position={[0, 4.4, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[6.2, 0.03, 12, 96]} />
+      {/* Grand Overhead Halo Ring */}
+      <mesh position={[0, 5.4, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[7.8, 0.04, 14, 96]} />
         <meshStandardMaterial
-          color="#F8FAFC"
-          emissive="#F8FAFC"
-          emissiveIntensity={0.95}
+          color={isLight ? '#06B6D4' : '#22D3EE'}
+          emissive={isLight ? '#06B6D4' : '#22D3EE'}
+          emissiveIntensity={isLight ? 0.55 : 0.9}
         />
       </mesh>
 

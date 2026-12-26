@@ -7,105 +7,116 @@ import { usePortfolioStore } from '../store/usePortfolioStore'
 export const ZONE_ANCHORS = {
   pos0: new THREE.Vector3(0, 1.6, 0),
   pos1: new THREE.Vector3(0, 1.6, -28),
-  pos2: new THREE.Vector3(-18, 9.5, -52),
-  pos3: new THREE.Vector3(-18, 18.0, -80),
-  pos4: new THREE.Vector3(-18, 7.5, -110),
-  pos5: new THREE.Vector3(16, 5.0, -94),
+  pos2: new THREE.Vector3(-24, 13.5, -52),
+  pos3: new THREE.Vector3(-24, 27.0, -82),
+  pos4: new THREE.Vector3(-24, 10.5, -138),
+  pos5: new THREE.Vector3(18, 6.0, -96),
 } as const
 
 export interface BranchChamberConfig {
   id: BranchId
   parentPos: 2 | 3
   portalPosition: [number, number, number]
+  portalRotationY: number
   center: [number, number, number]
   initialYaw: number
 }
 
 export const BRANCH_CHAMBERS: Record<BranchId, BranchChamberConfig> = {
+  // POS 2: Dual Branches at exact 90° LEFT and 90° RIGHT of visitor (-24, 13.5, -52) facing -Z
   'pos2-left': {
     id: 'pos2-left',
     parentPos: 2,
-    portalPosition: [-22.2, 9.5, -60.5],
-    center: [-35, 9.5, -66],
-    initialYaw: 0,
+    portalPosition: [-33.5, 13.5, -52],
+    portalRotationY: Math.PI / 2,
+    center: [-48, 13.5, -52],
+    initialYaw: Math.PI / 2,
   },
   'pos2-right': {
     id: 'pos2-right',
     parentPos: 2,
-    portalPosition: [-13.8, 9.5, -60.5],
-    center: [-1, 9.5, -66],
-    initialYaw: 0,
+    portalPosition: [-14.5, 13.5, -52],
+    portalRotationY: -Math.PI / 2,
+    center: [0, 13.5, -52],
+    initialYaw: -Math.PI / 2,
   },
+  // POS 3: Triple Spatial Themes at -90° LEFT, 0° STRAIGHT AHEAD, and +90° RIGHT of visitor (-24, 27.0, -82) facing -Z
   'pos3-sanctuary': {
     id: 'pos3-sanctuary',
     parentPos: 3,
-    portalPosition: [-23.2, 18.0, -89],
-    center: [-37, 18.0, -95],
-    initialYaw: 0,
+    portalPosition: [-34.5, 27.0, -82],
+    portalRotationY: Math.PI / 2,
+    center: [-49, 27.0, -82],
+    initialYaw: Math.PI / 2,
   },
   'pos3-neural': {
     id: 'pos3-neural',
     parentPos: 3,
-    portalPosition: [-18.0, 18.8, -90],
-    center: [-18, 27.5, -95],
+    portalPosition: [-24.0, 27.0, -93.0],
+    portalRotationY: 0,
+    center: [-24, 27.0, -108],
     initialYaw: 0,
   },
   'pos3-game': {
     id: 'pos3-game',
     parentPos: 3,
-    portalPosition: [-12.8, 18.0, -89],
-    center: [1, 18.0, -95],
-    initialYaw: 0,
+    portalPosition: [-13.5, 27.0, -82],
+    portalRotationY: -Math.PI / 2,
+    center: [1, 27.0, -82],
+    initialYaw: -Math.PI / 2,
   },
 }
 
-// Precomputed piecewise Cubic Bezier segments (Segment 0 is strictly straight -Z!)
+// Segment 1 (Pos 1 -> Pos 2): Rises HIGH vertically first, then sweeps decisively LEFT (-X)
 const CURVE_1_TO_2 = new THREE.CubicBezierCurve3(
   ZONE_ANCHORS.pos1.clone(),
-  new THREE.Vector3(0, 2.6, -38),
-  new THREE.Vector3(-14, 9.5, -44),
+  new THREE.Vector3(0, 12.0, -34),
+  new THREE.Vector3(-18, 13.5, -40),
   ZONE_ANCHORS.pos2.clone()
 )
 
+// Segment 2 (Pos 2 -> Pos 3): Sharp vertical CLIMB straight UP first, then sharp surge FORWARD (-Z)
 const CURVE_2_TO_3 = new THREE.CubicBezierCurve3(
   ZONE_ANCHORS.pos2.clone(),
-  new THREE.Vector3(-18, 13.0, -62),
-  new THREE.Vector3(-18, 18.0, -70),
+  new THREE.Vector3(-24, 26.8, -54),
+  new THREE.Vector3(-24, 27.0, -68),
   ZONE_ANCHORS.pos3.clone()
 )
 
+// Segment 3 (Pos 3 -> Pos 4): Clear Level 3 edge FIRST (stays at Y=27 through Z=-124), THEN descends smoothly in open air!
 const CURVE_3_TO_4 = new THREE.CubicBezierCurve3(
   ZONE_ANCHORS.pos3.clone(),
-  new THREE.Vector3(-18, 18.0, -94),
-  new THREE.Vector3(-18, 7.5, -101),
+  new THREE.Vector3(-24, 27.8, -118),
+  new THREE.Vector3(-24, 20.5, -134),
   ZONE_ANCHORS.pos4.clone()
 )
 
+// Segment 4 (Pos 4 -> Pos 5): Back up along +Z in open air then sweep right & rotate 180° to face +Z
 const CURVE_4_TO_5 = new THREE.CubicBezierCurve3(
   ZONE_ANCHORS.pos4.clone(),
-  new THREE.Vector3(-18, 7.2, -98), // Backs up along +Z first
-  new THREE.Vector3(8, 5.0, -102),
+  new THREE.Vector3(-24, 10.5, -120),
+  new THREE.Vector3(10, 6.2, -122),
   ZONE_ANCHORS.pos5.clone()
 )
 
+// Segment 5 (Pos 5 -> Pos 0): Seamless Infinite Loop sweep back to entrance
 const CURVE_5_TO_0 = new THREE.CubicBezierCurve3(
   ZONE_ANCHORS.pos5.clone(),
-  new THREE.Vector3(18, 4.0, -45),
-  new THREE.Vector3(0, 1.6, 14),
+  new THREE.Vector3(20, 4.5, -46),
+  new THREE.Vector3(0, 1.6, 16),
   ZONE_ANCHORS.pos0.clone()
 )
 
-// Exact target orientations (yaw=0 faces -Z; yaw=PI faces +Z for Pos 5 180° turn)
 const QUAT_NEG_Z = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, 0, 'YXZ'))
 const QUAT_POS_Z = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI, 0, 'YXZ'))
 const QUAT_TURN_LEFT = new THREE.Quaternion().setFromEuler(
-  new THREE.Euler(0.08, 0.34, 0, 'YXZ')
+  new THREE.Euler(0.16, 0.36, 0, 'YXZ')
 )
-const QUAT_ASCEND_3 = new THREE.Quaternion().setFromEuler(
-  new THREE.Euler(0.14, 0, 0, 'YXZ')
+const QUAT_CLIMB_SHARP = new THREE.Quaternion().setFromEuler(
+  new THREE.Euler(0.28, 0, 0, 'YXZ')
 )
 const QUAT_DESCEND_4 = new THREE.Quaternion().setFromEuler(
-  new THREE.Euler(-0.18, 0, 0, 'YXZ')
+  new THREE.Euler(-0.22, 0, 0, 'YXZ')
 )
 const QUAT_LOOP_RETURN = new THREE.Quaternion().setFromEuler(
   new THREE.Euler(0, Math.PI * 0.5, 0, 'YXZ')
@@ -128,11 +139,11 @@ function sampleMainPath(
   const eased = smoothstep(local)
 
   if (seg === 0) {
-    // POS 0 -> POS 1: STRICT PURE STRAIGHT -Z (X === 0, Y === 1.6, zero deviation)
+    // POS 0 -> POS 1: STRICT PURE STRAIGHT -Z (X === 0, Y === 1.6)
     outPos.set(0, 1.6, THREE.MathUtils.lerp(0, -28, eased))
     outQuat.copy(QUAT_NEG_Z)
   } else if (seg === 1) {
-    // POS 1 -> POS 2: Rise vertically + gentle curve left
+    // POS 1 -> POS 2: High vertical rise + sweeping curve left
     CURVE_1_TO_2.getPoint(eased, outPos)
     if (local < 0.5) {
       outQuat.copy(QUAT_NEG_Z).slerp(QUAT_TURN_LEFT, smoothstep(local * 2))
@@ -140,15 +151,15 @@ function sampleMainPath(
       outQuat.copy(QUAT_TURN_LEFT).slerp(QUAT_NEG_Z, smoothstep((local - 0.5) * 2))
     }
   } else if (seg === 2) {
-    // POS 2 -> POS 3: Rise higher + glide forward
+    // POS 2 -> POS 3: Sharp climb UP, then sharp forward surge
     CURVE_2_TO_3.getPoint(eased, outPos)
-    if (local < 0.5) {
-      outQuat.copy(QUAT_NEG_Z).slerp(QUAT_ASCEND_3, smoothstep(local * 2))
+    if (local < 0.48) {
+      outQuat.copy(QUAT_NEG_Z).slerp(QUAT_CLIMB_SHARP, smoothstep(local / 0.48))
     } else {
-      outQuat.copy(QUAT_ASCEND_3).slerp(QUAT_NEG_Z, smoothstep((local - 0.5) * 2))
+      outQuat.copy(QUAT_CLIMB_SHARP).slerp(QUAT_NEG_Z, smoothstep((local - 0.48) / 0.52))
     }
   } else if (seg === 3) {
-    // POS 3 -> POS 4: Glide forward + descend to Ruang About
+    // POS 3 -> POS 4: Forward then descend to Ruang About
     CURVE_3_TO_4.getPoint(eased, outPos)
     if (local < 0.5) {
       outQuat.copy(QUAT_NEG_Z).slerp(QUAT_DESCEND_4, smoothstep(local * 2))
@@ -156,11 +167,11 @@ function sampleMainPath(
       outQuat.copy(QUAT_DESCEND_4).slerp(QUAT_NEG_Z, smoothstep((local - 0.5) * 2))
     }
   } else if (seg === 4) {
-    // POS 4 -> POS 5: Back up + smooth 180° rotation to face +Z
+    // POS 4 -> POS 5: Back up + 180° rotation
     CURVE_4_TO_5.getPoint(eased, outPos)
     outQuat.copy(QUAT_NEG_Z).slerp(QUAT_POS_Z, eased)
   } else {
-    // POS 5 -> POS 0: Seamless Infinite Loop return to entrance
+    // POS 5 -> POS 0: Seamless Infinite Loop
     CURVE_5_TO_0.getPoint(eased, outPos)
     if (local < 0.45) {
       outQuat.copy(QUAT_POS_Z).slerp(QUAT_LOOP_RETURN, smoothstep(local / 0.45))
@@ -169,16 +180,13 @@ function sampleMainPath(
     }
   }
 
-  // Subtle pullback on narrow portrait viewports near Pos 4 & Pos 5 so wide panels fit cleanly
   if (isNarrowPortrait) {
     const dist4 = Math.abs(tNorm - 4 / 6)
     const dist5 = Math.abs(tNorm - 5 / 6)
     if (dist4 < 0.08) {
-      const weight = 1 - dist4 / 0.08
-      outPos.z += 2.2 * weight
+      outPos.z += 2.6 * (1 - dist4 / 0.08)
     } else if (dist5 < 0.08) {
-      const weight = 1 - dist5 / 0.08
-      outPos.z -= 2.2 * weight
+      outPos.z -= 2.6 * (1 - dist5 / 0.08)
     }
   }
 }
@@ -186,11 +194,9 @@ function sampleMainPath(
 export function CameraRig() {
   const { camera, size, gl } = useThree()
 
-  // Unbounded continuous scroll accumulators for glitch-free Infinite Loop
   const rawScrollRef = useRef(0)
   const smoothScrollRef = useRef(0)
 
-  // Pointer & 360° drag look state
   const pointerNormRef = useRef({ x: 0, y: 0 })
   const isDraggingRef = useRef(false)
   const lastDragRef = useRef({ x: 0, y: 0 })
@@ -200,7 +206,6 @@ export function CameraRig() {
   const prevBranchRef = useRef<BranchId | null>(null)
   const touchStartRef = useRef({ x: 0, y: 0 })
 
-  // Scratch math objects (zero per-frame allocations)
   const desiredPosRef = useRef(new THREE.Vector3())
   const desiredQuatRef = useRef(new THREE.Quaternion())
   const offsetQuatRef = useRef(new THREE.Quaternion())
@@ -209,7 +214,6 @@ export function CameraRig() {
   const jumpRequest = usePortfolioStore((s) => s.jumpRequest)
   const setScrollTelemetry = usePortfolioStore((s) => s.setScrollTelemetry)
 
-  // Handle HUD Waypoint jump clicks via shortest wrap-around path
   useEffect(() => {
     if (!jumpRequest) return
     const targetT = jumpRequest.pos / 6
@@ -222,7 +226,6 @@ export function CameraRig() {
     freeLookYawRef.current = 0
   }, [jumpRequest])
 
-  // Global Wheel, Touch, Pointer Drag, and Keyboard Navigation Listeners
   useEffect(() => {
     const dom = gl.domElement
 
@@ -237,12 +240,10 @@ export function CameraRig() {
 
       const st = usePortfolioStore.getState()
       if (st.activeBranch) {
-        // Inside 360° branch chamber: wheel gently orbits 360° view
-        branchYawRef.current -= e.deltaY * 0.0022
+        branchYawRef.current -= e.deltaY * 0.0022 * st.lookSensitivity
         return
       }
 
-      // Main spatial path virtual scroll (clamped delta for smooth trackpad & mouse wheel)
       const clampedDelta = THREE.MathUtils.clamp(e.deltaY, -140, 140)
       rawScrollRef.current += clampedDelta * 0.00055
     }
@@ -258,15 +259,16 @@ export function CameraRig() {
       lastDragRef.current.y = e.clientY
 
       const st = usePortfolioStore.getState()
+      const sens = st.lookSensitivity
       if (st.activeBranch) {
-        branchYawRef.current += dx * 0.0055
+        branchYawRef.current += dx * 0.0055 * sens
         branchPitchRef.current = THREE.MathUtils.clamp(
-          branchPitchRef.current + dy * 0.0032,
+          branchPitchRef.current + dy * 0.0032 * sens,
           -0.32,
           0.32
         )
       } else {
-        freeLookYawRef.current += dx * 0.0045
+        freeLookYawRef.current += dx * 0.0045 * sens
       }
     }
 
@@ -298,17 +300,17 @@ export function CameraRig() {
       touchStartRef.current.y = e.touches[0].clientY
 
       const st = usePortfolioStore.getState()
+      const sens = st.lookSensitivity
       if (st.activeBranch) {
-        branchYawRef.current += dx * 0.0065
+        branchYawRef.current += dx * 0.0065 * sens
         branchPitchRef.current = THREE.MathUtils.clamp(
-          branchPitchRef.current + dy * 0.0035,
+          branchPitchRef.current + dy * 0.0035 * sens,
           -0.32,
           0.32
         )
       } else {
-        // Vertical swipe scrolls waypoints, horizontal swipe looks around
         rawScrollRef.current -= dy * 0.0012
-        freeLookYawRef.current += dx * 0.004
+        freeLookYawRef.current += dx * 0.0045 * sens
       }
     }
 
@@ -358,15 +360,14 @@ export function CameraRig() {
     }
   }, [gl])
 
-  // Dynamic responsive FOV based on viewport aspect ratio
   useEffect(() => {
     const persp = camera as THREE.PerspectiveCamera
     if (!persp.isPerspectiveCamera) return
     const aspect = size.width / Math.max(size.height, 1)
     const targetFov =
       aspect >= 1.15
-        ? 48
-        : THREE.MathUtils.clamp(48 + (1.15 - aspect) * 28, 48, 66)
+        ? 54
+        : THREE.MathUtils.clamp(54 + (1.15 - aspect) * 24, 54, 70)
     if (Math.abs(persp.fov - targetFov) > 0.25) {
       persp.fov = targetFov
       persp.updateProjectionMatrix()
@@ -378,7 +379,6 @@ export function CameraRig() {
     const st = usePortfolioStore.getState()
     const isNarrowPortrait = size.width / Math.max(size.height, 1) < 0.85
 
-    // Reset branch look orientation cleanly upon entering a new branch
     if (st.activeBranch !== prevBranchRef.current) {
       if (st.activeBranch) {
         branchYawRef.current = BRANCH_CHAMBERS[st.activeBranch].initialYaw
@@ -390,7 +390,6 @@ export function CameraRig() {
     }
 
     if (st.activeBranch) {
-      // SUB-BRANCH FLY-IN & 360° CHAMBER LOOK MODE
       const chamber = BRANCH_CHAMBERS[st.activeBranch]
       desiredPosRef.current.set(
         chamber.center[0],
@@ -412,15 +411,13 @@ export function CameraRig() {
       return
     }
 
-    // MAIN PATH: Damped unbounded interpolation + seamless Infinite Loop normalization
     smoothScrollRef.current = THREE.MathUtils.damp(
       smoothScrollRef.current,
       rawScrollRef.current,
-      4.8,
+      4.6,
       delta
     )
 
-    // Normalize both unbounded accumulators together when they share the same integer wrap
     if (
       Math.abs(smoothScrollRef.current) >= 1 &&
       Math.floor(smoothScrollRef.current) === Math.floor(rawScrollRef.current)
@@ -433,7 +430,6 @@ export function CameraRig() {
     const tNorm = ((smoothScrollRef.current % 1) + 1) % 1
     const nearestPos = (Math.round(tNorm * 6) % 6) as WaypointPos
 
-    // Gently recenter free-look yaw while actively scrolling between waypoints
     const scrollVelocity = Math.abs(rawScrollRef.current - smoothScrollRef.current)
     if (scrollVelocity > 0.008 && !isDraggingRef.current) {
       freeLookYawRef.current = THREE.MathUtils.damp(
@@ -446,7 +442,6 @@ export function CameraRig() {
 
     sampleMainPath(tNorm, desiredPosRef.current, desiredQuatRef.current, isNarrowPortrait)
 
-    // Apply subtle mouse parallax + optional 360° free-look yaw (zero X/Y position deviation on Pos 0->1!)
     const parallaxYaw = -pointerNormRef.current.x * 0.045
     const parallaxPitch = pointerNormRef.current.y * 0.028
     scratchEulerRef.current.set(

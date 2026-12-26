@@ -5,13 +5,13 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-void: #07080B;
+  --color-void: #F2F7FC;
   --color-obsidian: #0C0F16;
-  --color-titanium: #C8D0DC;
-  --color-champagne: #D4AF37;
-  --color-champagne-soft: #E5C158;
-  --color-slate-ink: #F8FAFC;
-  --color-slate-muted: #94A3B8;
+  --color-azure: #0284C7;
+  --color-cyan-clean: #06B6D4;
+  --color-sky-soft: #E0F2FE;
+  --color-slate-ink: #0F172A;
+  --color-slate-muted: #475569;
 }
 
 @layer base {
@@ -23,9 +23,21 @@
     margin: 0;
     padding: 0;
     overflow: hidden;
-    background-color: #07080B;
-    color: #F8FAFC;
     font-family: var(--font-sans);
+  }
+
+  html.light,
+  html.light body,
+  html.light #root {
+    background-color: #F2F7FC;
+    color: #0F172A;
+  }
+
+  html.dark,
+  html.dark body,
+  html.dark #root {
+    background-color: #070B12;
+    color: #F8FAFC;
   }
 
   h1,
@@ -36,77 +48,128 @@
   }
 }
 
-/* High-Precision Architectural HUD Glassmorphism */
-.hud-glass {
+/* =========================================================
+   LIGHT MODE (Default): Luminous White, Blue & Cyan Glass
+   ========================================================= */
+html.light .hud-glass {
   background: linear-gradient(
     145deg,
-    rgba(13, 16, 23, 0.82),
-    rgba(8, 10, 15, 0.72)
+    rgba(255, 255, 255, 0.84),
+    rgba(240, 249, 255, 0.72)
   );
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(226, 232, 240, 0.14);
+  border: 1px solid rgba(2, 132, 199, 0.18);
   box-shadow:
-    0 20px 50px -24px rgba(0, 0, 0, 0.85),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    0 16px 42px -20px rgba(2, 132, 199, 0.22),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
+  color: #0F172A;
 }
 
-.hud-glass-interactive {
+html.light .hud-glass-interactive {
   transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
 }
 
-.hud-glass-interactive:hover {
-  border-color: rgba(212, 175, 55, 0.45);
+html.light .hud-glass-interactive:hover {
+  border-color: rgba(2, 132, 199, 0.55);
   box-shadow:
-    0 22px 54px -22px rgba(212, 175, 55, 0.16),
+    0 20px 46px -18px rgba(6, 182, 212, 0.3),
+    inset 0 1px 0 0 rgba(255, 255, 255, 1);
+}
+
+html.light .hud-capsule {
+  position: relative;
+  background: linear-gradient(125deg, #0284C7, #06B6D4, #38BDF8);
+  padding: 1.5px;
+  box-shadow: 0 10px 26px -10px rgba(2, 132, 199, 0.38);
+}
+
+html.light .hud-capsule-inner {
+  background: linear-gradient(145deg, #0284C7, #0891B2);
+  color: #FFFFFF;
+}
+
+html.light .hud-vignette {
+  background: radial-gradient(
+    ellipse 86% 80% at 50% 50%,
+    transparent 62%,
+    rgba(186, 230, 253, 0.28) 100%
+  );
+}
+
+/* =========================================================
+   DARK MODE: Deep Midnight Blue, Cyan & Silver Glass
+   ========================================================= */
+html.dark .hud-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(11, 18, 30, 0.84),
+    rgba(7, 11, 19, 0.76)
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow:
+    0 20px 50px -24px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  color: #F8FAFC;
+}
+
+html.dark .hud-glass-interactive {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+html.dark .hud-glass-interactive:hover {
+  border-color: rgba(34, 211, 238, 0.55);
+  box-shadow:
+    0 22px 54px -22px rgba(6, 182, 212, 0.26),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
 }
 
-/* Refined Brushed-Platinum & Champagne-Gold Capsule Border */
-.hud-capsule {
+html.dark .hud-capsule {
   position: relative;
-  background: linear-gradient(
-    125deg,
-    rgba(226, 232, 240, 0.55),
-    rgba(212, 175, 55, 0.72),
-    rgba(148, 163, 184, 0.35)
-  );
-  padding: 1px;
-  box-shadow: 0 10px 30px -12px rgba(212, 175, 55, 0.28);
+  background: linear-gradient(125deg, #38BDF8, #06B6D4, #0284C7);
+  padding: 1.5px;
+  box-shadow: 0 10px 30px -12px rgba(6, 182, 212, 0.35);
 }
 
-.hud-capsule-inner {
+html.dark .hud-capsule-inner {
   background: linear-gradient(
     145deg,
-    rgba(14, 17, 24, 0.96),
-    rgba(9, 11, 16, 0.94)
+    rgba(10, 17, 29, 0.96),
+    rgba(7, 12, 22, 0.94)
   );
+  color: #F8FAFC;
 }
 
-/* Subtle architectural viewport vignette overlay */
-.hud-vignette {
+html.dark .hud-vignette {
   background: radial-gradient(
-    ellipse 78% 72% at 50% 50%,
-    transparent 55%,
-    rgba(4, 5, 8, 0.58) 100%
+    ellipse 82% 76% at 50% 50%,
+    transparent 56%,
+    rgba(3, 6, 12, 0.58) 100%
   );
 }
 
-/* Slim dark scrollbar for modals */
+/* Slim scrollbar for modals */
 .hud-scroll::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
-.hud-scroll::-webkit-scrollbar-track {
-  background: rgba(7, 8, 11, 0.85);
+html.light .hud-scroll::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.9);
 }
 
-.hud-scroll::-webkit-scrollbar-thumb {
-  background: rgba(200, 208, 220, 0.22);
+html.light .hud-scroll::-webkit-scrollbar-thumb {
+  background: rgba(2, 132, 199, 0.35);
   border-radius: 9999px;
 }
 
-.hud-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(212, 175, 55, 0.55);
+html.dark .hud-scroll::-webkit-scrollbar-track {
+  background: rgba(7, 11, 18, 0.85);
+}
+
+html.dark .hud-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.28);
+  border-radius: 9999px;
 }
