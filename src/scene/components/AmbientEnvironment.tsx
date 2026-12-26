@@ -25,10 +25,10 @@ export function AmbientEnvironment() {
     const pos = new Float32Array(count * 3)
     const col = new Float32Array(count * 3)
 
-    const cSky = new THREE.Color(isLight ? '#38BDF8' : '#38BDF8')
-    const cCyan = new THREE.Color(isLight ? '#06B6D4' : '#22D3EE')
-    const cIndigo = new THREE.Color(isLight ? '#818CF8' : '#A78BFA')
-    const cSoft = new THREE.Color(isLight ? '#94A3B8' : '#CBD5E1')
+    const cGold = new THREE.Color(isLight ? '#C49A45' : '#E8B959')
+    const cCopper = new THREE.Color(isLight ? '#C85A2B' : '#E0723F')
+    const cJade = new THREE.Color(isLight ? '#1E5B4C' : '#34D399')
+    const cStone = new THREE.Color(isLight ? '#B5A695' : '#D6C7B2')
 
     for (let i = 0; i < count; i++) {
       const s1 = Math.sin(i * 12.9898) * 43758.5453
@@ -44,12 +44,12 @@ export function AmbientEnvironment() {
 
       const pick =
         i % 5 === 0
-          ? cIndigo
+          ? cJade
           : i % 3 === 0
-            ? cCyan
+            ? cCopper
             : i % 2 === 0
-              ? cSky
-              : cSoft
+              ? cGold
+              : cStone
       col[i * 3] = pick.r
       col[i * 3 + 1] = pick.g
       col[i * 3 + 2] = pick.b
@@ -58,11 +58,10 @@ export function AmbientEnvironment() {
     return { positions: pos, colors: col }
   }, [isLight])
 
-  // Weightless aerial 3D sculptures & translucent orbital rings scattered along the flight path
-  // so flying between Pos 0 -> Pos 5 feels alive, modern, and genuinely airborne (zero floors!)
+  // Weightless aerial 3D gallery mobiles & brushed-gold rings scattered along the flight path
   const aerialNodes = useMemo<FloatingOrbNode[]>(() => {
-    const paletteLight = ['#0EA5E9', '#6366F1', '#14B8A6', '#F43F5E', '#8B5CF6']
-    const paletteDark = ['#38BDF8', '#818CF8', '#2DD4BF', '#FB7185', '#A78BFA']
+    const paletteLight = ['#C85A2B', '#C49A45', '#1E5B4C', '#7C3AED', '#B45309']
+    const paletteDark = ['#E8B959', '#E0723F', '#34D399', '#C084FC', '#F59E0B']
     const kinds: FloatingOrbNode['kind'][] = ['octa', 'ring', 'icosa']
 
     const seeds: [number, number, number][] = [

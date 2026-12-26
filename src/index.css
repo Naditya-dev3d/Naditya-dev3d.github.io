@@ -5,13 +5,12 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-void: #F2F7FC;
-  --color-obsidian: #0C0F16;
-  --color-azure: #0284C7;
-  --color-cyan-clean: #06B6D4;
-  --color-sky-soft: #E0F2FE;
-  --color-slate-ink: #0F172A;
-  --color-slate-muted: #475569;
+  --color-void: #F4EFE6;
+  --color-obsidian: #0B0A09;
+  --color-copper: #C85A2B;
+  --color-gold: #C49A45;
+  --color-espresso: #171412;
+  --color-stone-muted: #5C534A;
 }
 
 @layer base {
@@ -29,15 +28,15 @@
   html.light,
   html.light body,
   html.light #root {
-    background-color: #EEF3F8;
-    color: #0F172A;
+    background-color: #F4EFE6;
+    color: #171412;
   }
 
   html.dark,
   html.dark body,
   html.dark #root {
-    background-color: #070B12;
-    color: #F8FAFC;
+    background-color: #0B0A09;
+    color: #F6F1E9;
   }
 
   h1,
@@ -49,18 +48,18 @@
 }
 
 /* =========================================================
-   LIGHT MODE (Default): Pure Architectural Studio Glass
+   LIGHT MODE (Default): Sunlit Alabaster & Molten Copper Atelier
    ========================================================= */
 html.light .hud-glass {
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(252, 249, 243, 0.86);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(226, 232, 240, 0.92);
+  border: 1px solid rgba(180, 152, 118, 0.34);
   box-shadow:
-    0 10px 32px -12px rgba(15, 23, 42, 0.08),
-    0 2px 6px -2px rgba(15, 23, 42, 0.04),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.98);
-  color: #0F172A;
+    0 12px 34px -14px rgba(42, 28, 16, 0.12),
+    0 2px 6px -2px rgba(42, 28, 16, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96);
+  color: #171412;
 }
 
 html.light .hud-glass-interactive {
@@ -68,88 +67,90 @@ html.light .hud-glass-interactive {
 }
 
 html.light .hud-glass-interactive:hover {
-  border-color: rgba(14, 165, 233, 0.45);
+  border-color: rgba(200, 90, 43, 0.55);
   box-shadow:
-    0 14px 36px -12px rgba(14, 165, 233, 0.16),
+    0 16px 38px -14px rgba(200, 90, 43, 0.2),
     inset 0 1px 0 0 rgba(255, 255, 255, 1);
 }
 
 html.light .hud-capsule {
   position: relative;
-  background: linear-gradient(125deg, #38BDF8, #0EA5E9, #7DD3FC);
-  padding: 1.25px;
-  box-shadow: 0 4px 16px -6px rgba(14, 165, 233, 0.28);
+  background: linear-gradient(125deg, #C85A2B, #C49A45, #1E5B4C);
+  padding: 1.5px;
+  box-shadow: 0 6px 20px -8px rgba(200, 90, 43, 0.36);
 }
 
 html.light .hud-capsule-inner {
-  background: rgba(255, 255, 255, 0.97);
-  color: #0F172A;
+  background: #171412;
+  color: #FAF6F0;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 html.light .hud-capsule:hover .hud-capsule-inner {
-  background: #F0F9FF;
-  color: #0369A1;
+  background: #C85A2B;
+  color: #FFFFFF;
 }
 
 html.light .hud-vignette {
   background: radial-gradient(
     ellipse 88% 82% at 50% 50%,
-    transparent 68%,
-    rgba(203, 213, 225, 0.22) 100%
+    transparent 64%,
+    rgba(196, 174, 146, 0.24) 100%
   );
 }
 
 /* =========================================================
-   DARK MODE: Deep Midnight Blue, Cyan & Silver Glass
+   DARK MODE: Nocturnal Obsidian & Liquid Gold Atelier
    ========================================================= */
 html.dark .hud-glass {
   background: linear-gradient(
     145deg,
-    rgba(11, 18, 30, 0.84),
-    rgba(7, 11, 19, 0.76)
+    rgba(22, 19, 17, 0.88),
+    rgba(13, 11, 10, 0.82)
   );
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(56, 189, 248, 0.22);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(232, 185, 89, 0.24);
   box-shadow:
-    0 20px 50px -24px rgba(0, 0, 0, 0.85),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-  color: #F8FAFC;
+    0 20px 50px -24px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 0 rgba(255, 240, 210, 0.06);
+  color: #F6F1E9;
 }
 
 html.dark .hud-glass-interactive {
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
 }
 
 html.dark .hud-glass-interactive:hover {
-  border-color: rgba(34, 211, 238, 0.55);
+  border-color: rgba(232, 185, 89, 0.6);
   box-shadow:
-    0 22px 54px -22px rgba(6, 182, 212, 0.26),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    0 22px 54px -22px rgba(232, 185, 89, 0.24),
+    inset 0 1px 0 0 rgba(255, 240, 210, 0.12);
 }
 
 html.dark .hud-capsule {
   position: relative;
-  background: linear-gradient(125deg, #38BDF8, #06B6D4, #0284C7);
+  background: linear-gradient(125deg, #E8B959, #D96B38, #F4D58D);
   padding: 1.5px;
-  box-shadow: 0 10px 30px -12px rgba(6, 182, 212, 0.35);
+  box-shadow: 0 10px 30px -12px rgba(232, 185, 89, 0.35);
 }
 
 html.dark .hud-capsule-inner {
-  background: linear-gradient(
-    145deg,
-    rgba(10, 17, 29, 0.96),
-    rgba(7, 12, 22, 0.94)
-  );
-  color: #F8FAFC;
+  background: linear-gradient(145deg, #191512, #100D0B);
+  color: #FAF3E3;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html.dark .hud-capsule:hover .hud-capsule-inner {
+  background: #E8B959;
+  color: #120F0D;
 }
 
 html.dark .hud-vignette {
   background: radial-gradient(
     ellipse 82% 76% at 50% 50%,
     transparent 56%,
-    rgba(3, 6, 12, 0.58) 100%
+    rgba(6, 5, 4, 0.62) 100%
   );
 }
 
@@ -160,19 +161,19 @@ html.dark .hud-vignette {
 }
 
 html.light .hud-scroll::-webkit-scrollbar-track {
-  background: rgba(241, 245, 249, 0.9);
+  background: rgba(244, 239, 230, 0.9);
 }
 
 html.light .hud-scroll::-webkit-scrollbar-thumb {
-  background: rgba(2, 132, 199, 0.35);
+  background: rgba(200, 90, 43, 0.38);
   border-radius: 9999px;
 }
 
 html.dark .hud-scroll::-webkit-scrollbar-track {
-  background: rgba(7, 11, 18, 0.85);
+  background: rgba(15, 13, 12, 0.85);
 }
 
 html.dark .hud-scroll::-webkit-scrollbar-thumb {
-  background: rgba(56, 189, 248, 0.28);
+  background: rgba(232, 185, 89, 0.32);
   border-radius: 9999px;
 }

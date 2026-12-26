@@ -82,8 +82,8 @@ export function Experience() {
     <div
       className={`fixed inset-0 z-0 h-full w-full transition-colors duration-500 ${
         isLight
-          ? 'bg-[radial-gradient(ellipse_at_25%_20%,#F8FAFC_0%,#EEF3F8_55%,#E2EBF4_100%)]'
-          : 'bg-[#070B12]'
+          ? 'bg-[radial-gradient(ellipse_at_24%_22%,#FAF7F0_0%,#F2EBE0_55%,#E6DAC8_100%)]'
+          : 'bg-[radial-gradient(ellipse_at_50%_30%,#171310_0%,#0B0A09_65%,#050404_100%)]'
       }`}
     >
       <CanvasErrorBoundary>
@@ -94,70 +94,70 @@ export function Experience() {
             antialias: true,
             alpha: false,
             powerPreference: 'high-performance',
-            toneMappingExposure: isLight ? 1.06 : 1.0,
+            toneMappingExposure: isLight ? 1.04 : 1.08,
           }}
         >
-          {/* Crisp Open-Sky Aerial Mist (Light) / Deep Cosmic Void (Dark) */}
-          <color attach="background" args={[isLight ? '#EFF5FB' : '#060A12']} />
+          {/* Warm Sunlit Alabaster Atelier (Light) / Nocturnal Obsidian Void (Dark) */}
+          <color attach="background" args={[isLight ? '#F2ECE1' : '#0B0A09']} />
           <fogExp2
             attach="fog"
-            args={[isLight ? '#EFF5FB' : '#060A12', isLight ? 0.0058 : 0.0085]}
+            args={[isLight ? '#F2ECE1' : '#0B0A09', isLight ? 0.0056 : 0.0082]}
           />
 
-          {/* High-Key Architectural Studio Lighting Rig */}
+          {/* Gallery Sculptural Lighting Rig */}
           <ambientLight
-            intensity={isLight ? 0.72 : 0.42}
-            color={isLight ? '#F8FAFC' : '#CBD5E1'}
+            intensity={isLight ? 0.72 : 0.36}
+            color={isLight ? '#FFF8EE' : '#E7D8C4'}
           />
           <hemisphereLight
             args={[
-              isLight ? '#FFFFFF' : '#38BDF8',
-              isLight ? '#CBD5E1' : '#0B1220',
-              isLight ? 0.92 : 0.35,
+              isLight ? '#FFFDF8' : '#E8B959',
+              isLight ? '#D7C4AC' : '#14100D',
+              isLight ? 0.92 : 0.38,
             ]}
           />
-          {/* Key softbox from top-left for sculpted white bevel highlights & crisp depth */}
+          {/* Warm Sunlight Key from Top-Left */}
           <directionalLight
-            position={[-14, 24, 18]}
-            intensity={isLight ? 1.85 : 1.35}
-            color="#FFFFFF"
+            position={[-16, 26, 18]}
+            intensity={isLight ? 1.95 : 1.45}
+            color="#FFF4E0"
           />
-          {/* Cool architectural fill from right-rear */}
+          {/* Molten Copper / Champagne Rim from Right-Rear */}
           <directionalLight
-            position={[18, 12, -16]}
-            intensity={isLight ? 0.85 : 0.75}
-            color={isLight ? '#BAE6FD' : '#06B6D4'}
+            position={[20, 12, -16]}
+            intensity={isLight ? 1.05 : 1.15}
+            color={isLight ? '#F2B880' : '#E8B959'}
           />
 
           <Environment resolution={256}>
             <Lightformer
               form="rect"
-              intensity={isLight ? 3.2 : 2.2}
-              color="#FFFFFF"
-              position={[-6, 12, 6]}
-              rotation={[Math.PI / 2.6, 0.2, 0]}
-              scale={[20, 10, 1]}
+              intensity={isLight ? 3.2 : 2.4}
+              color="#FFF8EC"
+              position={[-8, 12, 6]}
+              rotation={[Math.PI / 2.6, 0.25, 0]}
+              scale={[22, 10, 1]}
             />
             <Lightformer
               form="rect"
-              intensity={isLight ? 1.8 : 1.9}
-              color="#E0F2FE"
+              intensity={isLight ? 2.2 : 2.3}
+              color="#F5C77E"
               position={[14, 5, 4]}
               rotation={[0, -Math.PI / 2.5, 0]}
               scale={[10, 14, 1]}
             />
             <Lightformer
               form="rect"
-              intensity={isLight ? 1.6 : 1.7}
-              color="#7DD3FC"
+              intensity={isLight ? 1.6 : 1.9}
+              color="#D97343"
               position={[-14, 2, -8]}
               rotation={[0, Math.PI / 2.8, 0]}
               scale={[10, 14, 1]}
             />
             <Lightformer
               form="ring"
-              intensity={isLight ? 1.4 : 1.1}
-              color="#FFFFFF"
+              intensity={isLight ? 1.4 : 1.2}
+              color="#FFEBD2"
               position={[0, -6, 0]}
               rotation={[-Math.PI / 2, 0, 0]}
               scale={[18, 18, 1]}
@@ -194,9 +194,9 @@ export function Experience() {
               <PostProcessingBoundary>
                 <EffectComposer multisampling={0}>
                   <Bloom
-                    luminanceThreshold={0.86}
+                    luminanceThreshold={0.82}
                     mipmapBlur
-                    intensity={0.28}
+                    intensity={0.34}
                   />
                   <Vignette eskil={false} offset={0.22} darkness={0.55} />
                 </EffectComposer>

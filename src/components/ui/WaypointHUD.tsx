@@ -53,15 +53,15 @@ export function WaypointHUD() {
     <div className="pointer-events-none fixed inset-0 z-30">
       <div className="hud-vignette pointer-events-none absolute inset-0" />
 
-      {/* Luminous Portal Return Veil (Pos 5 -> Pos 0 Infinite Loop) */}
+      {/* Luminous Warm Gold-Alabaster Portal Return Veil (Pos 5 -> Pos 0 Infinite Loop) */}
       {portalVeilOpacity > 0.01 && (
         <div
           aria-hidden="true"
           style={{ opacity: portalVeilOpacity }}
           className={`pointer-events-none fixed inset-0 transition-opacity duration-75 ${
             isLight
-              ? 'bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.95)_0%,rgba(186,230,253,0.72)_55%,rgba(56,189,248,0.4)_100%)]'
-              : 'bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.55)_0%,rgba(14,165,233,0.28)_50%,rgba(7,11,18,0.85)_100%)]'
+              ? 'bg-[radial-gradient(circle_at_center,rgba(255,251,244,0.96)_0%,rgba(242,216,178,0.72)_55%,rgba(200,90,43,0.34)_100%)]'
+              : 'bg-[radial-gradient(circle_at_center,rgba(232,185,89,0.52)_0%,rgba(200,90,43,0.28)_50%,rgba(11,10,9,0.88)_100%)]'
           }`}
         />
       )}
@@ -81,17 +81,17 @@ export function WaypointHUD() {
               className="will-change-transform"
             >
               <span
-                className={`font-sans text-[10px] font-semibold tracking-[0.16em] uppercase sm:text-[11px] ${
-                  isLight ? 'text-sky-600' : 'text-cyan-400'
+                className={`font-sans text-[10px] font-semibold tracking-[0.18em] uppercase sm:text-[11px] ${
+                  isLight ? 'text-[#C85A2B]' : 'text-[#E8B959]'
                 }`}
               >
                 {lang === 'id'
-                  ? 'NADITYA MAHARDIKA · ARSITEKTUR SPASIAL'
-                  : 'NADITYA MAHARDIKA · SPATIAL ARCHITECTURE'}
+                  ? 'NADITYA MAHARDIKA · ATELIER SPASIAL 3D'
+                  : 'NADITYA MAHARDIKA · KINETIC 3D ATELIER'}
               </span>
               <h1
                 className={`mt-3 max-w-lg font-display text-3xl leading-[1.08] font-medium tracking-[-0.025em] sm:text-4xl lg:text-[3.15rem] ${
-                  isLight ? 'text-slate-900' : 'text-slate-50'
+                  isLight ? 'text-[#171412]' : 'text-[#F6F1E9]'
                 }`}
               >
                 {lang === 'id' ? (
@@ -119,7 +119,7 @@ export function WaypointHUD() {
             >
               <p
                 className={`max-w-md text-xs leading-relaxed sm:text-[14px] ${
-                  isLight ? 'text-slate-500' : 'text-slate-300'
+                  isLight ? 'text-[#5C534A]' : 'text-[#CFC3B4]'
                 }`}
               >
                 {lang === 'id'
@@ -132,12 +132,12 @@ export function WaypointHUD() {
                   animate={{ y: [0, 4, 0] }}
                   transition={{ duration: 2.0, repeat: Infinity, ease: 'easeInOut' }}
                   className={`flex flex-col items-center ${
-                    isLight ? 'text-slate-400' : 'text-cyan-400'
+                    isLight ? 'text-[#C85A2B]' : 'text-[#E8B959]'
                   }`}
                 >
                   <span
                     className={`h-4 w-px ${
-                      isLight ? 'bg-slate-300' : 'bg-cyan-400/50'
+                      isLight ? 'bg-[#C85A2B]/50' : 'bg-[#E8B959]/50'
                     }`}
                   />
                   <ArrowDown className="-mt-1 h-3.5 w-3.5 stroke-[1.75]" />
@@ -145,14 +145,14 @@ export function WaypointHUD() {
                 <div className="flex flex-col">
                   <span
                     className={`font-sans text-[10px] font-semibold tracking-[0.14em] uppercase ${
-                      isLight ? 'text-slate-800' : 'text-slate-200'
+                      isLight ? 'text-[#171412]' : 'text-[#F6F1E9]'
                     }`}
                   >
                     {lang === 'id' ? 'SCROLL UNTUK MENJELAJAH' : 'SCROLL TO EXPLORE'}
                   </span>
                   <span
                     className={`mt-0.5 font-mono text-[10px] ${
-                      isLight ? 'text-slate-400' : 'text-slate-400'
+                      isLight ? 'text-[#7A6F63]' : 'text-[#A89B8C]'
                     }`}
                   >
                     00 / 05
@@ -254,7 +254,7 @@ export function WaypointHUD() {
         )}
       </AnimatePresence>
 
-      {/* RIGHT VERTICAL WAYPOINT RAIL (DESKTOP — BOXLESS ARCHITECTURAL TIMELINE) */}
+      {/* RIGHT VERTICAL WAYPOINT RAIL (DESKTOP — BOXLESS ATELIER TIMELINE) */}
       <aside
         aria-label="Spatial Waypoints"
         className="pointer-events-auto fixed top-1/2 right-7 hidden -translate-y-1/2 flex-col items-end lg:flex xl:right-10"
@@ -264,7 +264,7 @@ export function WaypointHUD() {
           <span
             aria-hidden="true"
             className={`pointer-events-none absolute top-2 right-[3.5px] bottom-2 w-px ${
-              isLight ? 'bg-slate-300/80' : 'bg-slate-700/70'
+              isLight ? 'bg-[#C8B9A6]/80' : 'bg-[#E8B959]/25'
             }`}
           />
 
@@ -283,11 +283,11 @@ export function WaypointHUD() {
                     className={`font-sans text-[10px] font-bold tracking-[0.06em] uppercase transition-colors ${
                       isActive
                         ? isLight
-                          ? 'text-slate-900'
-                          : 'text-slate-50'
+                          ? 'text-[#171412]'
+                          : 'text-[#F6F1E9]'
                         : isLight
-                          ? 'text-slate-700 group-hover:text-slate-900'
-                          : 'text-slate-400 group-hover:text-slate-200'
+                          ? 'text-[#6A5F54] group-hover:text-[#171412]'
+                          : 'text-stone-400 group-hover:text-stone-200'
                     }`}
                   >
                     {wp.code}
@@ -296,11 +296,11 @@ export function WaypointHUD() {
                     className={`mt-0.5 font-mono text-[9px] tracking-[0.08em] uppercase transition-colors ${
                       isActive
                         ? isLight
-                          ? 'text-sky-600'
-                          : 'text-cyan-400'
+                          ? 'text-[#C85A2B]'
+                          : 'text-[#E8B959]'
                         : isLight
-                          ? 'text-slate-400 group-hover:text-sky-600'
-                          : 'text-slate-500 group-hover:text-cyan-300'
+                          ? 'text-[#968A7C] group-hover:text-[#C85A2B]'
+                          : 'text-stone-500 group-hover:text-[#E8B959]'
                     }`}
                   >
                     · {lang === 'id' ? wp.labelId : wp.label}
@@ -312,11 +312,11 @@ export function WaypointHUD() {
                   className={`absolute -right-4 h-2 w-2 rounded-full transition-all ${
                     isActive
                       ? isLight
-                        ? 'scale-125 bg-sky-500 ring-4 ring-sky-400/25'
-                        : 'scale-125 bg-cyan-400 ring-4 ring-cyan-400/25'
+                        ? 'scale-125 bg-[#C85A2B] ring-4 ring-[#C85A2B]/25'
+                        : 'scale-125 bg-[#E8B959] ring-4 ring-[#E8B959]/25'
                       : isLight
-                        ? 'scale-75 bg-slate-400/80 group-hover:scale-100 group-hover:bg-sky-500'
-                        : 'scale-75 bg-slate-600 group-hover:scale-100 group-hover:bg-cyan-400'
+                        ? 'scale-75 bg-[#B5A695] group-hover:scale-100 group-hover:bg-[#C85A2B]'
+                        : 'scale-75 bg-stone-600 group-hover:scale-100 group-hover:bg-[#E8B959]'
                   }`}
                 />
               </button>
@@ -326,13 +326,13 @@ export function WaypointHUD() {
           {/* Telemetry Footer Aligned with Hairline */}
           <div
             className={`relative mt-1 flex items-center justify-end gap-2 font-mono text-[10px] ${
-              isLight ? 'text-slate-400' : 'text-slate-500'
+              isLight ? 'text-[#8C7F70]' : 'text-stone-500'
             }`}
           >
             <span>t = {scrollProgress.toFixed(2)}</span>
             <span
               className={`absolute -right-4 h-px w-2 ${
-                isLight ? 'bg-slate-400' : 'bg-slate-600'
+                isLight ? 'bg-[#B5A695]' : 'bg-stone-600'
               }`}
             />
           </div>
@@ -354,11 +354,11 @@ export function WaypointHUD() {
                 className={`cursor-pointer rounded-xl px-2.5 py-1.5 font-mono text-[10px] font-semibold transition ${
                   isActive
                     ? isLight
-                      ? 'bg-sky-600 text-white'
-                      : 'bg-cyan-400 text-slate-950'
+                      ? 'bg-[#C85A2B] text-white'
+                      : 'bg-[#E8B959] text-[#120F0D]'
                     : isLight
-                      ? 'text-slate-600 hover:bg-sky-50'
-                      : 'text-slate-300 hover:bg-white/5'
+                      ? 'text-[#5C534A] hover:bg-[#EFE9DF]'
+                      : 'text-stone-300 hover:bg-white/5'
                 }`}
               >
                 0{wp.pos}

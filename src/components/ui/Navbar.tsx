@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Moon, Sparkles, Sun } from 'lucide-react'
 import {
   BRANCH_LABELS,
@@ -6,6 +7,8 @@ import {
 } from '../../store/usePortfolioStore'
 
 export function Navbar() {
+  const [isHovered, setIsHovered] = useState(false)
+
   const currentPos = usePortfolioStore((s) => s.currentPos)
   const activeBranch = usePortfolioStore((s) => s.activeBranch)
   const theme = usePortfolioStore((s) => s.theme)
@@ -25,12 +28,30 @@ export function Navbar() {
     : `${activeWaypoint.code} — ${wpLabel.toUpperCase()}`
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-5">
+    /* Auto-hiding magnetic hover zone at top of viewport */
+    <header
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onTouchStart={() => setIsHovered(true)}
+      className="fixed inset-x-0 top-0 z-40 px-3 pt-2.5 pb-6 sm:px-6 sm:pt-4"
+    >
+      {/* Subtle magnetic reveal handle visible when navbar is tucked away */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none mx-auto mb-1.5 h-1 w-14 rounded-full transition-opacity duration-300 ${
+          isHovered ? 'opacity-0' : 'opacity-70'
+        } ${isLight ? 'bg-[#C85A2B]/55' : 'bg-[#E8B959]/55'}`}
+      />
+
       <nav
         aria-label="Spatial Navigation Bar"
-        className="hud-glass pointer-events-auto mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl px-3.5 py-2 sm:gap-4 sm:px-6 sm:py-2.5"
+        className={`hud-glass pointer-events-auto mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl px-3.5 py-2 transition-all duration-300 ease-out sm:gap-4 sm:px-6 sm:py-2.5 ${
+          isHovered
+            ? 'translate-y-0 opacity-100'
+            : '-translate-y-[128%] opacity-0 sm:-translate-y-[125%]'
+        }`}
       >
-        {/* Left: Crisp Inline Brand Wordmark + Available Indicator */}
+        {/* Left: Brand Wordmark + Available Indicator */}
         <button
           type="button"
           onClick={() => jumpToPos(0)}
@@ -38,23 +59,23 @@ export function Navbar() {
         >
           <span
             className={`font-display text-[11px] font-bold tracking-[0.08em] whitespace-nowrap sm:text-[13px] sm:tracking-[0.12em] ${
-              isLight ? 'text-slate-900' : 'text-slate-50'
+              isLight ? 'text-[#171412]' : 'text-[#F6F1E9]'
             }`}
           >
             NADITYA{' '}
-            <span className={isLight ? 'text-slate-400' : 'text-cyan-400'}>
+            <span className={isLight ? 'text-[#C85A2B]' : 'text-[#E8B959]'}>
               //
             </span>{' '}
-            <span className="hidden sm:inline">SPATIAL </span>3D
+            <span className="hidden sm:inline">ATELIER </span>3D
           </span>
           <span
             className={`hidden items-center gap-1.5 font-mono text-[10px] font-medium tracking-[0.1em] whitespace-nowrap uppercase sm:inline-flex ${
-              isLight ? 'text-emerald-600' : 'text-emerald-400'
+              isLight ? 'text-[#1E5B4C]' : 'text-emerald-400'
             }`}
           >
             <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-65" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-65" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-600" />
             </span>
             <span>{lang === 'id' ? 'TERSEDIA' : 'AVAILABLE'}</span>
           </span>
@@ -64,13 +85,13 @@ export function Navbar() {
         <div
           className={`hidden items-center gap-2 rounded-full border px-4 py-1 md:flex ${
             isLight
-              ? 'border-slate-200/90 bg-slate-50/90 text-slate-600'
-              : 'border-cyan-500/20 bg-white/[0.04] text-slate-300'
+              ? 'border-[#D9CBB8] bg-[#F7F2E9] text-[#4A4139]'
+              : 'border-[#E8B959]/25 bg-white/[0.04] text-[#DFD4C4]'
           }`}
         >
           <span
             className={`h-1.5 w-1.5 rounded-full ${
-              isLight ? 'bg-slate-400' : 'bg-cyan-400'
+              isLight ? 'bg-[#C85A2B]' : 'bg-[#E8B959]'
             }`}
           />
           <span className="font-mono text-[10px] font-medium tracking-[0.14em]">
@@ -98,11 +119,11 @@ export function Navbar() {
             className={`inline-flex h-7 cursor-pointer items-center justify-center rounded-full border px-2 font-mono text-[10px] font-semibold tracking-wider transition sm:h-7.5 sm:px-2.5 ${
               enable360
                 ? isLight
-                  ? 'border-sky-300 bg-sky-50 text-sky-700 hover:bg-sky-100'
-                  : 'border-cyan-400/50 bg-cyan-400/15 text-cyan-300 hover:bg-cyan-400/25'
+                  ? 'border-[#C85A2B]/45 bg-[#C85A2B]/10 text-[#A8431B] hover:bg-[#C85A2B]/20'
+                  : 'border-[#E8B959]/50 bg-[#E8B959]/15 text-[#F4D58D] hover:bg-[#E8B959]/25'
                 : isLight
-                  ? 'border-slate-200 bg-slate-100 text-slate-400 line-through hover:text-slate-600'
-                  : 'border-white/10 bg-white/[0.03] text-slate-500 line-through hover:text-slate-300'
+                  ? 'border-[#D8CCB9] bg-[#EFE9DF] text-[#8A7F73] line-through hover:text-[#4A4139]'
+                  : 'border-white/10 bg-white/[0.03] text-stone-500 line-through hover:text-stone-300'
             }`}
           >
             360°
@@ -121,8 +142,8 @@ export function Navbar() {
             aria-label="Toggle language between English and Indonesian"
             className={`inline-flex h-7 cursor-pointer items-center justify-center rounded-full border px-2 font-mono text-[10px] font-semibold tracking-wider transition sm:h-7.5 sm:px-2.5 ${
               isLight
-                ? 'border-slate-200 bg-white text-slate-600 hover:border-sky-300 hover:text-sky-700'
-                : 'border-cyan-500/25 bg-white/[0.04] text-cyan-300 hover:border-cyan-400/60 hover:bg-white/[0.08]'
+                ? 'border-[#D8CCB9] bg-white text-[#4A4139] hover:border-[#C85A2B] hover:text-[#C85A2B]'
+                : 'border-[#E8B959]/25 bg-white/[0.04] text-[#F4D58D] hover:border-[#E8B959]/60 hover:bg-white/[0.08]'
             }`}
           >
             {lang === 'en' ? 'EN' : 'ID'}
@@ -137,8 +158,8 @@ export function Navbar() {
             aria-label={isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
             className={`inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border transition sm:h-7.5 sm:w-7.5 ${
               isLight
-                ? 'border-slate-200 bg-white text-slate-600 hover:border-sky-300 hover:text-sky-700'
-                : 'border-cyan-500/25 bg-white/[0.04] text-cyan-300 hover:border-cyan-400/60 hover:bg-white/[0.08]'
+                ? 'border-[#D8CCB9] bg-white text-[#4A4139] hover:border-[#C85A2B] hover:text-[#C85A2B]'
+                : 'border-[#E8B959]/25 bg-white/[0.04] text-[#F4D58D] hover:border-[#E8B959]/60 hover:bg-white/[0.08]'
             }`}
           >
             {isLight ? (
@@ -148,7 +169,7 @@ export function Navbar() {
             )}
           </button>
 
-          {/* Reference-Style Crisp Outline Pill: Freelance Services */}
+          {/* Atelier Capsule Pill: Freelance Services */}
           <button
             id="nav-freelance-services-btn"
             type="button"
@@ -158,7 +179,7 @@ export function Navbar() {
             <span className="hud-capsule-inner flex items-center gap-1.5 rounded-full px-3 py-1 font-sans text-[11px] font-medium whitespace-nowrap sm:px-4 sm:py-1.5 sm:text-xs">
               <Sparkles
                 className={`h-3 w-3 transition-transform duration-300 group-hover:rotate-12 sm:h-3.5 sm:w-3.5 ${
-                  isLight ? 'text-sky-500' : 'text-cyan-400'
+                  isLight ? 'text-[#E8B959]' : 'text-[#E8B959]'
                 }`}
               />
               <span className="hidden sm:inline">
