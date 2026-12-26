@@ -354,7 +354,8 @@ export function CameraRig() {
       const lower = e.key.toLowerCase()
 
       if (st.activeBranch) {
-        if (e.key === 'Escape') {
+        if (e.code === 'Space' || e.key === ' ') {
+          e.preventDefault()
           st.exitBranch()
         } else if (e.key === 'ArrowLeft' || lower === 'a') {
           branchYawRef.current += 0.35

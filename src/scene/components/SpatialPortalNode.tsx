@@ -103,7 +103,7 @@ export function SpatialPortalNode({
         />
       </mesh>
 
-      {/* Translucent Sky-Glass Threshold Disc */}
+      {/* Sealed Luminous Portal Threshold Disc (Hides Chamber Until Entered) */}
       <mesh
         onPointerOver={(e) => {
           e.stopPropagation()
@@ -112,15 +112,13 @@ export function SpatialPortalNode({
         onPointerOut={() => setHovered(false)}
         onClick={handleEnter}
       >
-        <circleGeometry args={[1.4, 48]} />
-        <meshPhysicalMaterial
+        <circleGeometry args={[1.44, 48]} />
+        <meshStandardMaterial
           color={isLight ? '#E0F2FE' : '#0B1A2E'}
-          transmission={0.78}
-          roughness={0.1}
-          ior={1.45}
-          thickness={0.4}
-          transparent
-          opacity={hovered ? 0.58 : 0.35}
+          emissive={hovered ? cyanAccent : blueAccent}
+          emissiveIntensity={hovered ? 0.52 : isLight ? 0.16 : 0.3}
+          roughness={0.18}
+          metalness={0.25}
         />
       </mesh>
 

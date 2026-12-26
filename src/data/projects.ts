@@ -342,17 +342,17 @@ export function buildHybrid360Placements(
   const rand = createSeededRandom(seed)
   const keepCorridorClear = Boolean(options?.keepCorridorClear)
 
-  // Grand architectural 360° spacing calibrated for large, easy-to-read showcase cards
+  // Grand architectural 360° spacing calibrated for extra-large 5.8-unit showcase cards
   const orderedAnglesDeg = keepCorridorClear ? [-48, 0, 48] : [-46, 0, 46]
-  const orderedRadii = keepCorridorClear ? [11.6, 10.8, 11.6] : [10.4, 9.8, 10.4]
+  const orderedRadii = keepCorridorClear ? [12.4, 11.4, 12.4] : [11.6, 10.8, 11.6]
   const orderedHeights = [0.25, 0.55, -0.15]
-  const orderedScales = keepCorridorClear ? [1.22, 1.32, 1.22] : [1.08, 1.18, 1.08]
+  const orderedScales = keepCorridorClear ? [1.14, 1.24, 1.14] : [1.06, 1.15, 1.06]
 
   const surroundAnglesDeg = keepCorridorClear
     ? [92, 136, 178, -138, -94]
     : [90, 134, 176, -136, -92]
 
-  const minSpacing = keepCorridorClear ? 7.2 : 6.4
+  const minSpacing = keepCorridorClear ? 8.2 : 7.4
   const placedCenters: THREE.Vector3[] = []
   const placements: CardPlacement360[] = []
   const dummy = new THREE.Object3D()
@@ -371,17 +371,17 @@ export function buildHybrid360Placements(
       radius = orderedRadii[idx]
       y = orderedHeights[idx]
       scale = orderedScales[idx]
-      rollTilt = idx === 0 ? 0.012 : idx === 2 ? -0.012 : 0
+      rollTilt = idx === 0 ? 0.01 : idx === 2 ? -0.01 : 0
     } else {
       const sIdx = idx - 3
       const baseDeg = surroundAnglesDeg[sIdx % surroundAnglesDeg.length]
-      const jitterDeg = (rand() - 0.5) * 7
+      const jitterDeg = (rand() - 0.5) * 6
       angleRad = THREE.MathUtils.degToRad(baseDeg + jitterDeg)
-      radius = keepCorridorClear ? 11.4 + rand() * 2.4 : 10.2 + rand() * 2.0
-      y = -0.75 + rand() * 2.6
-      scale = keepCorridorClear ? 1.14 + rand() * 0.18 : 1.02 + rand() * 0.16
-      rollTilt = (rand() - 0.5) * 0.04
-      pitchTilt = (rand() - 0.5) * 0.03
+      radius = keepCorridorClear ? 12.2 + rand() * 2.2 : 11.4 + rand() * 1.8
+      y = -0.65 + rand() * 2.5
+      scale = keepCorridorClear ? 1.08 + rand() * 0.14 : 1.0 + rand() * 0.14
+      rollTilt = (rand() - 0.5) * 0.03
+      pitchTilt = (rand() - 0.5) * 0.025
     }
 
     const pos = new THREE.Vector3(
@@ -390,12 +390,12 @@ export function buildHybrid360Placements(
       -Math.cos(angleRad) * radius
     )
 
-    // Enforce generous minimum 3D spacing so enlarged cards never crowd or overlap
+    // Enforce generous minimum 3D spacing so extra-large cards never overlap
     for (let attempt = 0; attempt < 6; attempt++) {
       const collides = placedCenters.some((other) => other.distanceTo(pos) < minSpacing)
       if (!collides) break
-      radius += 1.0
-      y += attempt % 2 === 0 ? 0.55 : -0.55
+      radius += 1.15
+      y += attempt % 2 === 0 ? 0.6 : -0.6
       pos.set(Math.sin(angleRad) * radius, y, -Math.cos(angleRad) * radius)
     }
 

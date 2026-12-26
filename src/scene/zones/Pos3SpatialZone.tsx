@@ -199,7 +199,7 @@ function Pos3FloatingWelcome({
 
   return (
     <Float speed={1.0} rotationIntensity={0.015} floatIntensity={0.12}>
-      <mesh position={[0, 3.45, -9.2]}>
+      <mesh position={[0, 3.45, -9.2]} raycast={() => null}>
         <planeGeometry args={[10.2, 2.93]} />
         <meshBasicMaterial
           map={texture}
@@ -260,96 +260,106 @@ export function Pos3SpatialZone() {
         </mesh>
       </group>
 
-      <SpatialPortalNode
-        branchId="pos3-sanctuary"
-        parentPos={3}
-        position={sanctuaryBranch.portalPosition}
-        rotationY={sanctuaryBranch.portalRotationY}
-        badge="TEMA 01 • 90° KIRI"
-        title="Sanctuary Architecture"
-        subtitle="Tur Vila 3D & Transisi Siang-Malam Real-Time"
-      />
-      <SpatialPortalNode
-        branchId="pos3-neural"
-        parentPos={3}
-        position={neuralBranch.portalPosition}
-        rotationY={neuralBranch.portalRotationY}
-        badge="TEMA 02 • DEPAN (0°)"
-        title="Neural Core / Brutalist"
-        subtitle="Lorong Pameran Teknologi, Game & Industrial"
-      />
-      <SpatialPortalNode
-        branchId="pos3-game"
-        parentPos={3}
-        position={gameBranch.portalPosition}
-        rotationY={gameBranch.portalRotationY}
-        badge="TEMA 03 • 90° KANAN"
-        title="Game Apps"
-        subtitle="Simulasi Interaktif & Catur 3D Langsung di Browser"
-      />
+      {activeBranch === null && (
+        <>
+          <SpatialPortalNode
+            branchId="pos3-sanctuary"
+            parentPos={3}
+            position={sanctuaryBranch.portalPosition}
+            rotationY={sanctuaryBranch.portalRotationY}
+            badge="TEMA 01 • 90° KIRI"
+            title="Sanctuary Architecture"
+            subtitle="Tur Vila 3D & Transisi Siang-Malam Real-Time"
+          />
+          <SpatialPortalNode
+            branchId="pos3-neural"
+            parentPos={3}
+            position={neuralBranch.portalPosition}
+            rotationY={neuralBranch.portalRotationY}
+            badge="TEMA 02 • DEPAN (0°)"
+            title="Neural Core / Brutalist"
+            subtitle="Lorong Pameran Teknologi, Game & Industrial"
+          />
+          <SpatialPortalNode
+            branchId="pos3-game"
+            parentPos={3}
+            position={gameBranch.portalPosition}
+            rotationY={gameBranch.portalRotationY}
+            badge="TEMA 03 • 90° KANAN"
+            title="Game Apps"
+            subtitle="Simulasi Interaktif & Catur 3D Langsung di Browser"
+          />
+        </>
+      )}
 
-      {/* THEME 1 CHAMBER */}
-      <group position={sanctuaryBranch.center}>
-        <mesh position={[0, -2.85, 0]}>
-          <cylinderGeometry args={[10.8, 11.4, 0.14, 64]} />
-          <meshStandardMaterial
-            color={isLight ? '#F8FAFC' : '#0F1A2B'}
-            metalness={isLight ? 0.2 : 0.78}
-            roughness={isLight ? 0.3 : 0.32}
-          />
-        </mesh>
-        <SanctuaryVillaSculpture isLight={isLight} />
-        {sanctuaryPlacements.map((placement) => (
-          <FloatingCard360
-            key={placement.slide.id}
-            project={sanctuaryProject}
-            placement={placement}
-          />
-        ))}
-      </group>
+      {/* THEME 1 CHAMBER (SEALED UNTIL ENTERED) */}
+      {activeBranch === 'pos3-sanctuary' && (
+        <group position={sanctuaryBranch.center}>
+          <mesh position={[0, -2.85, 0]}>
+            <cylinderGeometry args={[10.8, 11.4, 0.14, 64]} />
+            <meshStandardMaterial
+              color={isLight ? '#F8FAFC' : '#0F1A2B'}
+              metalness={isLight ? 0.2 : 0.78}
+              roughness={isLight ? 0.3 : 0.32}
+            />
+          </mesh>
+          <SanctuaryVillaSculpture isLight={isLight} />
+          {sanctuaryPlacements.map((placement) => (
+            <FloatingCard360
+              key={placement.slide.id}
+              project={sanctuaryProject}
+              placement={placement}
+            />
+          ))}
+        </group>
+      )}
 
-      {/* THEME 2 CHAMBER */}
-      <group position={neuralBranch.center}>
-        <pointLight position={[0, 5.0, 0]} intensity={22} distance={28} color="#F0F9FF" />
-        <mesh position={[0, -2.85, 0]}>
-          <cylinderGeometry args={[10.8, 11.4, 0.14, 64]} />
-          <meshStandardMaterial
-            color={isLight ? '#F0F9FF' : '#0C1626'}
-            metalness={isLight ? 0.2 : 0.85}
-            roughness={isLight ? 0.28 : 0.3}
-          />
-        </mesh>
-        <BrutalistMonolithSculpture isLight={isLight} />
-        {neuralPlacements.map((placement) => (
-          <FloatingCard360
-            key={placement.slide.id}
-            project={neuralProject}
-            placement={placement}
-          />
-        ))}
-      </group>
+      {/* THEME 2 CHAMBER (SEALED UNTIL ENTERED) */}
+      {activeBranch === 'pos3-neural' && (
+        <group position={neuralBranch.center}>
+          <pointLight position={[0, 5.0, 0]} intensity={22} distance={28} color="#F0F9FF" />
+          <mesh position={[0, -2.85, 0]}>
+            <cylinderGeometry args={[10.8, 11.4, 0.14, 64]} />
+            <meshStandardMaterial
+              color={isLight ? '#F0F9FF' : '#0C1626'}
+              metalness={isLight ? 0.2 : 0.85}
+              roughness={isLight ? 0.28 : 0.3}
+            />
+          </mesh>
+          <BrutalistMonolithSculpture isLight={isLight} />
+          {neuralPlacements.map((placement) => (
+            <FloatingCard360
+              key={placement.slide.id}
+              project={neuralProject}
+              placement={placement}
+            />
+          ))}
+        </group>
+      )}
 
-      {/* THEME 3 CHAMBER */}
-      <group position={gameBranch.center}>
-        <pointLight position={[0, 5.0, 0]} intensity={22} distance={28} color="#FFFFFF" />
-        <pointLight position={[0, -1.5, 0]} intensity={10} distance={20} color="#06B6D4" />
-        <mesh position={[0, -2.85, 0]}>
-          <cylinderGeometry args={[10.8, 11.4, 0.14, 64]} />
-          <meshStandardMaterial
-            color={isLight ? '#F8FAFC' : '#0F1A2C'}
-            metalness={isLight ? 0.2 : 0.86}
-            roughness={isLight ? 0.28 : 0.26}
-          />
-        </mesh>
-        <GameArenaSculpture isLight={isLight} />
-        {gamePlacements.map((placement) => (
-          <FloatingCard360
-            key={placement.slide.id}
-            project={gameProject}
-            placement={placement}
-          />
-        ))}
-      </group>
+      {/* THEME 3 CHAMBER (SEALED UNTIL ENTERED) */}
+      {activeBranch === 'pos3-game' && (
+        <group position={gameBranch.center}>
+          <pointLight position={[0, 5.0, 0]} intensity={22} distance={28} color="#FFFFFF" />
+          <pointLight position={[0, -1.5, 0]} intensity={10} distance={20} color="#06B6D4" />
+          <mesh position={[0, -2.85, 0]}>
+            <cylinderGeometry args={[10.8, 11.4, 0.14, 64]} />
+            <meshStandardMaterial
+              color={isLight ? '#F8FAFC' : '#0F1A2C'}
+              metalness={isLight ? 0.2 : 0.86}
+              roughness={isLight ? 0.28 : 0.26}
+            />
+          </mesh>
+          <GameArenaSculpture isLight={isLight} />
+          {gamePlacements.map((placement) => (
+            <FloatingCard360
+              key={placement.slide.id}
+              project={gameProject}
+              placement={placement}
+            />
+          ))}
+        </group>
+      )}
     </group>
   )
 }

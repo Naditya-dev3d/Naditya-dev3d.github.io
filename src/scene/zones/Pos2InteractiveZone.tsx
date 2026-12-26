@@ -253,8 +253,8 @@ function Pos2FloatingWelcome({
       ctx.fillStyle = muted
       ctx.fillText(
         lang === 'id'
-          ? 'SHORTCUT DESKTOP:  [ A ] MASUK KIRI   ·   [ D ] MASUK KANAN   ·   [ ESC ] KEMBALI'
-          : 'DESKTOP SHORTCUT:  [ A ] ENTER LEFT   ·   [ D ] ENTER RIGHT   ·   [ ESC ] EXIT',
+          ? 'SHORTCUT DESKTOP:  [ A ] MASUK KIRI   ·   [ D ] MASUK KANAN   ·   [ SPACE ] KEMBALI'
+          : 'DESKTOP SHORTCUT:  [ A ] ENTER LEFT   ·   [ D ] ENTER RIGHT   ·   [ SPACE ] EXIT',
         cx,
         762
       )
@@ -268,7 +268,7 @@ function Pos2FloatingWelcome({
 
   return (
     <Float speed={1.1} rotationIntensity={0.02} floatIntensity={0.14}>
-      <mesh position={[0, 0.45, -8.8]}>
+      <mesh position={[0, 0.45, -8.8]} raycast={() => null}>
         <planeGeometry args={[9.4, 5.17]} />
         <meshBasicMaterial
           map={texture}
@@ -324,68 +324,76 @@ export function Pos2InteractiveZone() {
         </mesh>
       </group>
 
-      <SpatialPortalNode
-        branchId="pos2-left"
-        parentPos={2}
-        position={leftBranch.portalPosition}
-        rotationY={leftBranch.portalRotationY}
-        badge="CABANG KIRI (90°) • TEMA 01"
-        title="Fintech & Corporate Luxury"
-        subtitle="3D Metallic Card & Executive Product Configurator"
-      />
-      <SpatialPortalNode
-        branchId="pos2-right"
-        parentPos={2}
-        position={rightBranch.portalPosition}
-        rotationY={rightBranch.portalRotationY}
-        badge="CABANG KANAN (90°) • TEMA 02"
-        title="3D Product Scrollytelling"
-        subtitle="Refractive Perfume, Skincare & Commercial F&B"
-      />
+      {activeBranch === null && (
+        <>
+          <SpatialPortalNode
+            branchId="pos2-left"
+            parentPos={2}
+            position={leftBranch.portalPosition}
+            rotationY={leftBranch.portalRotationY}
+            badge="CABANG KIRI (90°) • TEMA 01"
+            title="Fintech & Corporate Luxury"
+            subtitle="3D Metallic Card & Executive Product Configurator"
+          />
+          <SpatialPortalNode
+            branchId="pos2-right"
+            parentPos={2}
+            position={rightBranch.portalPosition}
+            rotationY={rightBranch.portalRotationY}
+            badge="CABANG KANAN (90°) • TEMA 02"
+            title="3D Product Scrollytelling"
+            subtitle="Refractive Perfume, Skincare & Commercial F&B"
+          />
+        </>
+      )}
 
-      {/* LEFT BRANCH 360° CHAMBER */}
-      <group position={leftBranch.center}>
-        <pointLight position={[0, 5.0, 0]} intensity={22} distance={28} color="#FFFFFF" />
-        <pointLight position={[0, -1.5, 0]} intensity={10} distance={20} color="#0284C7" />
-        <mesh position={[0, -2.85, 0]}>
-          <cylinderGeometry args={[10.8, 11.4, 0.14, 64]} />
-          <meshStandardMaterial
-            color={isLight ? '#F8FAFC' : '#0F1A2C'}
-            metalness={isLight ? 0.2 : 0.84}
-            roughness={isLight ? 0.28 : 0.28}
-          />
-        </mesh>
-        <LuxuryMetallicCardSculpture isLight={isLight} />
-        {leftPlacements.map((placement) => (
-          <FloatingCard360
-            key={placement.slide.id}
-            project={leftProject}
-            placement={placement}
-          />
-        ))}
-      </group>
+      {/* LEFT BRANCH 360° CHAMBER (SEALED UNTIL ENTERED) */}
+      {activeBranch === 'pos2-left' && (
+        <group position={leftBranch.center}>
+          <pointLight position={[0, 5.0, 0]} intensity={22} distance={28} color="#FFFFFF" />
+          <pointLight position={[0, -1.5, 0]} intensity={10} distance={20} color="#0284C7" />
+          <mesh position={[0, -2.85, 0]}>
+            <cylinderGeometry args={[10.8, 11.4, 0.14, 64]} />
+            <meshStandardMaterial
+              color={isLight ? '#F8FAFC' : '#0F1A2C'}
+              metalness={isLight ? 0.2 : 0.84}
+              roughness={isLight ? 0.28 : 0.28}
+            />
+          </mesh>
+          <LuxuryMetallicCardSculpture isLight={isLight} />
+          {leftPlacements.map((placement) => (
+            <FloatingCard360
+              key={placement.slide.id}
+              project={leftProject}
+              placement={placement}
+            />
+          ))}
+        </group>
+      )}
 
-      {/* RIGHT BRANCH 360° CHAMBER */}
-      <group position={rightBranch.center}>
-        <pointLight position={[0, 5.0, 0]} intensity={22} distance={28} color="#F0F9FF" />
-        <pointLight position={[0, -1.5, 0]} intensity={10} distance={20} color="#06B6D4" />
-        <mesh position={[0, -2.85, 0]}>
-          <cylinderGeometry args={[10.8, 11.4, 0.14, 64]} />
-          <meshStandardMaterial
-            color={isLight ? '#F0F9FF' : '#0D1C2B'}
-            metalness={isLight ? 0.2 : 0.82}
-            roughness={isLight ? 0.28 : 0.28}
-          />
-        </mesh>
-        <PerfumeVesselSculpture isLight={isLight} />
-        {rightPlacements.map((placement) => (
-          <FloatingCard360
-            key={placement.slide.id}
-            project={rightProject}
-            placement={placement}
-          />
-        ))}
-      </group>
+      {/* RIGHT BRANCH 360° CHAMBER (SEALED UNTIL ENTERED) */}
+      {activeBranch === 'pos2-right' && (
+        <group position={rightBranch.center}>
+          <pointLight position={[0, 5.0, 0]} intensity={22} distance={28} color="#F0F9FF" />
+          <pointLight position={[0, -1.5, 0]} intensity={10} distance={20} color="#06B6D4" />
+          <mesh position={[0, -2.85, 0]}>
+            <cylinderGeometry args={[10.8, 11.4, 0.14, 64]} />
+            <meshStandardMaterial
+              color={isLight ? '#F0F9FF' : '#0D1C2B'}
+              metalness={isLight ? 0.2 : 0.82}
+              roughness={isLight ? 0.28 : 0.28}
+            />
+          </mesh>
+          <PerfumeVesselSculpture isLight={isLight} />
+          {rightPlacements.map((placement) => (
+            <FloatingCard360
+              key={placement.slide.id}
+              project={rightProject}
+              placement={placement}
+            />
+          ))}
+        </group>
+      )}
     </group>
   )
 }

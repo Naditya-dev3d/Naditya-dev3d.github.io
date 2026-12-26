@@ -567,8 +567,8 @@ export function Pos5TechOfferZone() {
       ctx.fillStyle = ink
       ctx.fillText(
         lang === 'id'
-          ? '[ A ] MASUK TECH STACK   ·   [ D ] MASUK SERVICE PACKAGES   ·   [ ESC ] KEMBALI KE PERSIMPANGAN'
-          : '[ A ] ENTER TECH STACK   ·   [ D ] ENTER SERVICE PACKAGES   ·   [ ESC ] RETURN TO JUNCTION',
+          ? '[ A ] MASUK TECH STACK   ·   [ D ] MASUK SERVICE PACKAGES   ·   [ SPACE ] KEMBALI KE PERSIMPANGAN'
+          : '[ A ] ENTER TECH STACK   ·   [ D ] ENTER SERVICE PACKAGES   ·   [ SPACE ] RETURN TO JUNCTION',
         cx,
         860
       )
@@ -611,7 +611,7 @@ export function Pos5TechOfferZone() {
         />
 
         {activeBranch === null && (
-          <mesh position={[0, 0.45, -8.2]}>
+          <mesh position={[0, 0.45, -8.2]} raycast={() => null}>
             <planeGeometry args={[9.8, 5.72]} />
             <meshBasicMaterial
               map={welcomeTexture}
@@ -642,83 +642,91 @@ export function Pos5TechOfferZone() {
         </mesh>
       </group>
 
-      {/* LEFT PORTAL: CORE TECH STACK */}
-      <SpatialPortalNode
-        branchId="pos5-tech"
-        parentPos={5}
-        position={techBranch.portalPosition}
-        rotationY={techBranch.portalRotationY}
-        badge="PILIHAN KIRI • 05A"
-        title="Core Tech Stack"
-        subtitle="Frontend, 3D/WebGL, Backend & AI Engineering"
-      />
+      {activeBranch === null && (
+        <>
+          {/* LEFT PORTAL: CORE TECH STACK */}
+          <SpatialPortalNode
+            branchId="pos5-tech"
+            parentPos={5}
+            position={techBranch.portalPosition}
+            rotationY={techBranch.portalRotationY}
+            badge="PILIHAN KIRI • 05A"
+            title="Core Tech Stack"
+            subtitle="Frontend, 3D/WebGL, Backend & AI Engineering"
+          />
 
-      {/* RIGHT PORTAL: SERVICE PACKAGES */}
-      <SpatialPortalNode
-        branchId="pos5-services"
-        parentPos={5}
-        position={servicesBranch.portalPosition}
-        rotationY={servicesBranch.portalRotationY}
-        badge="PILIHAN KANAN • 05B"
-        title="Service Packages"
-        subtitle="4 Tier Layanan, Alur Kerja & Garansi Lengkap"
-      />
+          {/* RIGHT PORTAL: SERVICE PACKAGES */}
+          <SpatialPortalNode
+            branchId="pos5-services"
+            parentPos={5}
+            position={servicesBranch.portalPosition}
+            rotationY={servicesBranch.portalRotationY}
+            badge="PILIHAN KANAN • 05B"
+            title="Service Packages"
+            subtitle="4 Tier Layanan, Alur Kerja & Garansi Lengkap"
+          />
+        </>
+      )}
 
-      {/* CHAMBER 05A: FRAMELESS 360° CORE TECH STACK */}
-      <group position={techBranch.center}>
-        <pointLight
-          position={[0, 5.5, 0]}
-          intensity={isLight ? 22 : 16}
-          distance={30}
-          color="#FFFFFF"
-        />
-        <mesh position={[0, -2.95, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[8.8, 0.025, 12, 96]} />
-          <meshStandardMaterial
-            color={isLight ? '#0284C7' : '#22D3EE'}
-            emissive={isLight ? '#06B6D4' : '#22D3EE'}
-            emissiveIntensity={0.6}
+      {/* CHAMBER 05A: FRAMELESS 360° CORE TECH STACK (SEALED UNTIL ENTERED) */}
+      {activeBranch === 'pos5-tech' && (
+        <group position={techBranch.center}>
+          <pointLight
+            position={[0, 5.5, 0]}
+            intensity={isLight ? 22 : 16}
+            distance={30}
+            color="#FFFFFF"
           />
-        </mesh>
-        {techBlocks.map((block) => (
-          <FloatingTextBlock
-            key={block.key}
-            texture={block.texture}
-            position={block.position}
-            rotationY={block.rotationY}
-            phase={block.phase}
-            size={[4.6, 3.6]}
-          />
-        ))}
-      </group>
+          <mesh position={[0, -2.95, 0]} rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[8.8, 0.025, 12, 96]} />
+            <meshStandardMaterial
+              color={isLight ? '#0284C7' : '#22D3EE'}
+              emissive={isLight ? '#06B6D4' : '#22D3EE'}
+              emissiveIntensity={0.6}
+            />
+          </mesh>
+          {techBlocks.map((block) => (
+            <FloatingTextBlock
+              key={block.key}
+              texture={block.texture}
+              position={block.position}
+              rotationY={block.rotationY}
+              phase={block.phase}
+              size={[4.6, 3.6]}
+            />
+          ))}
+        </group>
+      )}
 
-      {/* CHAMBER 05B: FRAMELESS 360° SERVICE PACKAGES */}
-      <group position={servicesBranch.center}>
-        <pointLight
-          position={[0, 5.5, 0]}
-          intensity={isLight ? 22 : 16}
-          distance={32}
-          color="#FFFFFF"
-        />
-        <mesh position={[0, -2.95, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[9.8, 0.025, 12, 96]} />
-          <meshStandardMaterial
-            color={isLight ? '#06B6D4' : '#38BDF8'}
-            emissive={isLight ? '#06B6D4' : '#38BDF8'}
-            emissiveIntensity={0.6}
+      {/* CHAMBER 05B: FRAMELESS 360° SERVICE PACKAGES (SEALED UNTIL ENTERED) */}
+      {activeBranch === 'pos5-services' && (
+        <group position={servicesBranch.center}>
+          <pointLight
+            position={[0, 5.5, 0]}
+            intensity={isLight ? 22 : 16}
+            distance={32}
+            color="#FFFFFF"
           />
-        </mesh>
-        {serviceBlocks.map((block) => (
-          <FloatingTextBlock
-            key={block.key}
-            texture={block.texture}
-            position={block.position}
-            rotationY={block.rotationY}
-            phase={block.phase}
-            size={[4.6, 4.1]}
-          />
-        ))}
-      </group>
+          <mesh position={[0, -2.95, 0]} rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[9.8, 0.025, 12, 96]} />
+            <meshStandardMaterial
+              color={isLight ? '#06B6D4' : '#38BDF8'}
+              emissive={isLight ? '#06B6D4' : '#38BDF8'}
+              emissiveIntensity={0.6}
+            />
+          </mesh>
+          {serviceBlocks.map((block) => (
+            <FloatingTextBlock
+              key={block.key}
+              texture={block.texture}
+              position={block.position}
+              rotationY={block.rotationY}
+              phase={block.phase}
+              size={[4.6, 4.1]}
+            />
+          ))}
+        </group>
+      )}
     </group>
   )
 }

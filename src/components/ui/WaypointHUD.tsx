@@ -2,12 +2,10 @@ import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowDown,
   ArrowLeft,
-  Compass,
   MoveHorizontal,
   SlidersHorizontal,
 } from 'lucide-react'
 import {
-  BRANCH_LABELS,
   WAYPOINTS,
   usePortfolioStore,
 } from '../../store/usePortfolioStore'
@@ -164,51 +162,40 @@ export function WaypointHUD() {
         )}
       </AnimatePresence>
 
-      {/* ACTIVE SUB-BRANCH HUD BANNER & RETURN TO JUNCTION BUTTON */}
+      {/* ACTIVE SUB-BRANCH COMPACT RETURN PILL (SPACE TO EXIT) */}
       <AnimatePresence>
         {activeBranch !== null && !modalActive && (
           <motion.div
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25 }}
-            className="pointer-events-auto absolute top-18 left-1/2 flex -translate-x-1/2 flex-wrap items-center justify-center gap-2 px-3 sm:top-22"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="pointer-events-auto absolute top-16 left-1/2 flex -translate-x-1/2 items-center gap-1.5 px-2 sm:top-20"
           >
             <button
               id="exit-branch-btn"
               type="button"
               onClick={exitBranch}
-              className="hud-glass hud-glass-interactive inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 font-mono text-xs font-semibold"
+              className="hud-glass hud-glass-interactive inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold"
             >
               <ArrowLeft
-                className={`h-3.5 w-3.5 ${
+                className={`h-3 w-3 ${
                   isLight ? 'text-sky-600' : 'text-cyan-400'
                 }`}
               />
               <span>
-                {lang === 'id'
-                  ? 'Kembali ke Persimpangan'
-                  : 'Back to Junction'}
+                {lang === 'id' ? 'Kembali' : 'Back to Junction'}
               </span>
               <span
-                className={`hidden rounded border px-1.5 py-0.5 text-[10px] sm:inline ${
+                className={`hidden rounded border px-1 py-0.5 text-[9px] sm:inline ${
                   isLight
                     ? 'border-slate-300 text-slate-500'
                     : 'border-white/15 text-slate-400'
                 }`}
               >
-                ESC
+                SPACE
               </span>
             </button>
-
-            <div className="hud-glass hidden items-center gap-2 rounded-full px-3.5 py-2 font-mono text-[10px] tracking-[0.14em] uppercase md:inline-flex">
-              <Compass
-                className={`h-3.5 w-3.5 ${
-                  isLight ? 'text-sky-600' : 'text-cyan-400'
-                }`}
-              />
-              <span>{BRANCH_LABELS[activeBranch]}</span>
-            </div>
           </motion.div>
         )}
       </AnimatePresence>
