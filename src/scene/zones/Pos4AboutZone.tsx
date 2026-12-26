@@ -117,7 +117,7 @@ function FloatingFragmentPlane({
           map={texture}
           transparent
           alphaTest={0.01}
-          side={THREE.DoubleSide}
+          side={THREE.FrontSide}
           depthWrite={false}
           toneMapped={false}
         />
@@ -131,10 +131,9 @@ export function Pos4AboutZone() {
   const isLight = theme === 'light'
 
   // Break every About chapter into TWO separate floating 3D planes at different depths,
-  // heights, and angles so information floats organically in space — NEVER one stiff slab!
+  // heights, and angles — using exact Math.atan2(-x, -z) so text is NEVER mirrored!
   const fragments = useMemo(() => {
     const baseAngles = [-14, -104, 76, 166]
-    const dummy = new THREE.Object3D()
     const items: {
       key: string
       eyebrow: string
@@ -158,8 +157,6 @@ export function Pos4AboutZone() {
       const hY = 1.45 + (idx % 2 === 0 ? 0.35 : -0.25)
       const hx = Math.sin(hRad) * hR
       const hz = -Math.cos(hRad) * hR
-      dummy.position.set(hx, hY, hz)
-      dummy.lookAt(0, hY * 0.25, 0)
       items.push({
         key: `${panel.id}-head`,
         eyebrow: `${panel.index} · ${panel.category}`,
@@ -167,7 +164,7 @@ export function Pos4AboutZone() {
         body: panel.summary,
         accent,
         position: [hx, hY, hz],
-        rotationY: dummy.rotation.y,
+        rotationY: Math.atan2(-hx, -hz),
         size: [5.6, 2.7],
         phase: idx * 1.4,
       })
@@ -178,8 +175,6 @@ export function Pos4AboutZone() {
       const dY = -1.35 + (idx % 2 === 0 ? -0.25 : 0.35)
       const dx = Math.sin(dRad) * dR
       const dz = -Math.cos(dRad) * dR
-      dummy.position.set(dx, dY, dz)
-      dummy.lookAt(0, dY * 0.25, 0)
       items.push({
         key: `${panel.id}-detail`,
         eyebrow: `${panel.index} · KEY HIGHLIGHTS`,
@@ -187,7 +182,7 @@ export function Pos4AboutZone() {
         body: panel.bullets.slice(1, 3).join('  •  '),
         accent,
         position: [dx, dY, dz],
-        rotationY: dummy.rotation.y,
+        rotationY: Math.atan2(-dx, -dz),
         size: [5.4, 2.6],
         phase: idx * 1.4 + 2.1,
       })
