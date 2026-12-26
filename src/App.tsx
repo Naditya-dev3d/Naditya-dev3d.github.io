@@ -72,6 +72,7 @@ function LoadingPreloader() {
 export function App() {
   const theme = usePortfolioStore((s) => s.theme)
   const lang = usePortfolioStore((s) => s.lang)
+  const isAutoPlaying = usePortfolioStore((s) => s.isAutoPlaying)
 
   // Sync theme class & HTML lang attribute
   useEffect(() => {
@@ -80,6 +81,41 @@ export function App() {
     root.classList.add(theme)
     root.lang = lang
   }, [theme, lang])
+
+  // Auto-Play 5-second Pos-to-Pos infinite loop + click empty space to stop
+  useEffect(() => {
+    if (!isAutoPlaying) return
+
+    const timer = window.setInterval(() => {
+      const st = usePortfolioStore.getState()
+      if (!st.isAutoPlaying || st.activeBranch !== null || st.selectedProject !== null || st.isServicesModalOpen) {
+        return
+      }
+      const nextPos = ((st.currentPos + 1) % 6) as 0 | 1 | 2 | 3 | 4 | 5
+      st.jumpToPos(nextPos)
+    }, 5000)
+
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as HTMLElement | null
+      if (!target) return
+      // Clicking any empty canvas area (outside navbar/buttons/modals) immediately stops Auto-Play
+      if (target.closest('header, button, a, input, [role="dialog"]')) return
+      usePortfolioStore.getState().stopAutoPlay()
+    }
+
+    const onWheel = () => {
+      usePortfolioStore.getState().stopAutoPlay()
+    }
+
+    window.addEventListener('pointerdown', onPointerDown)
+    window.addEventListener('wheel', onWheel, { passive: true })
+
+    return () => {
+      window.clearInterval(timer)
+      window.removeEventListener('pointerdown', onPointerDown)
+      window.removeEventListener('wheel', onWheel)
+    }
+  }, [isAutoPlaying])
 
   // Global Escape handler: close active modal first, otherwise exit active sub-branch
   useEffect(() => {
@@ -92,6 +128,8 @@ export function App() {
         st.setServicesModalOpen(false)
       } else if (st.activeBranch !== null) {
         st.exitBranch()
+      } else if (st.isAutoPlaying) {
+        st.stopAutoPlay()
       }
     }
     window.addEventListener('keydown', onKeyDown)

@@ -11,6 +11,7 @@ export interface AboutPanelData {
 export interface TechStackGroup {
   category: string
   code: string
+  description: string
   items: string[]
 }
 
@@ -54,11 +55,11 @@ export const ABOUT_PANELS: AboutPanelData[] = [
     category: 'PROFIL & FILOSOFI',
     title: 'Naditya Mahardika',
     summary:
-      'Full-Stack & 3D Web Developer berbasis di Bali, Indonesia. Merancang antarmuka web presisi yang memadukan estetika arsitektural, performa 60 FPS, dan kejelasan bisnis.',
+      'Full-Stack & 3D Web Developer berbasis di Bali, Indonesia. Merancang antarmuka web presisi yang memadukan estetika arsitektural modern, performa mulus 60 FPS, serta struktur bisnis yang terukur untuk mengubah pengunjung menjadi klien nyata.',
     bullets: [
-      '100% custom-built dari nol — tanpa ketergantungan template generik',
-      'Fokus pada keterbacaan tipografi, kecepatan muat, dan konversi klien',
-      'Terbuka untuk klien lokal Indonesia maupun remote internasional (GMT+8)',
+      '100% custom-built dari nol — tanpa ketergantungan template generik atau page-builder lambat',
+      'Fokus tinggi pada keterbacaan tipografi, kecepatan muat, responsivitas mobile & konversi klien',
+      'Melayani klien lokal Indonesia maupun kolaborasi remote internasional (zona WITA / GMT+8)',
     ],
     footerTag: 'NADITYA-DEV3D // BALI',
   },
@@ -68,11 +69,11 @@ export const ABOUT_PANELS: AboutPanelData[] = [
     category: 'KEAHLIAN UTAMA',
     title: 'Full-Stack, 3D & Spatial',
     summary:
-      'Menjembatani rekayasa perangkat lunak modern dengan grafis WebGL interaktif untuk menghasilkan produk digital yang fungsional sekaligus tak terlupakan.',
+      'Menjembatani rekayasa perangkat lunak full-stack modern dengan grafis WebGL real-time untuk membangun produk digital yang cepat, interaktif, skalabel, dan meninggalkan kesan visual yang kuat di desktop maupun perangkat mobile.',
     bullets: [
-      'General Landing Page ultra-cepat & SEO-ready untuk UMKM hingga korporat',
-      'Interactive 3D Website (PBR Materials, Product Configurator, Scrollytelling)',
-      'Living Spatial Web (Tur kamera 3D, pameran digital, & playable web apps)',
+      'General Landing Page ultra-cepat, SEO-ready & konversi tinggi untuk klinik, UMKM & korporat',
+      'Interactive 3D Website (Material PBR, Konfigurator Produk 3D, Scrollytelling & Shader Kustom)',
+      'Living Spatial Web (Tur ruang 3D, pameran digital 360°, aplikasi full-stack & playable web games)',
     ],
     footerTag: '60 FPS // PBR WEBGL',
   },
@@ -82,11 +83,11 @@ export const ABOUT_PANELS: AboutPanelData[] = [
     category: 'AI-ACCELERATED ENGINEERING',
     title: 'AI-Integrated Workflow',
     summary:
-      'Alat pemrograman AI modern ditanamkan langsung sebagai akselerator di seluruh alur kerja — mempercepat prototipe dan pengujian tanpa mengorbankan kualitas kode.',
+      'Perangkat pemrograman AI mutakhir diintegrasikan langsung ke dalam siklus rekayasa — mempercepat riset arsitektur, prototipe 3D, hingga pengujian otomatis sehingga klien memperoleh hasil jauh lebih cepat dengan standar kode produksi yang tetap ketat.',
     bullets: [
-      'Iterasi desain-ke-staging jauh lebih cepat dengan pratinjau live berkala',
-      'Verifikasi edge-case & arsitektur TypeScript ketat untuk kode mudah dirawat',
-      'Seluruh layanan tetap 100% kustom & penuh kepemilikan kode sumber',
+      'Iterasi desain-ke-staging jauh lebih singkat dengan tautan live preview yang dapat diuji langsung',
+      'Audit otomatis edge-case, performa GPU & arsitektur TypeScript ketat agar kode bersih dan mudah dirawat',
+      '100% layanan tetap kustom sesuai kebutuhan bisnis + penyerahan penuh hak milik source code',
     ],
     footerTag: 'RAPID // CLEAN CODE',
   },
@@ -96,22 +97,50 @@ export const TECH_STACK_GROUPS: TechStackGroup[] = [
   {
     category: 'Frontend Architecture',
     code: 'SYS-FE',
-    items: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Zustand'],
+    description:
+      'Membangun antarmuka web modern yang sangat responsif, modular, dan mudah dikembangkan dengan arsitektur komponen bertipe kuat (strict TypeScript) serta manajemen state presisi.',
+    items: [
+      'React 19 & TypeScript — fondasi UI deklaratif bebas bug runtime',
+      'Vite & Tailwind CSS — build kilat dengan sistem desain presisi',
+      'Framer Motion — transisi HUD & mikro-interaksi sinematik 60 FPS',
+      'Zustand — manajemen state spasial ringan tanpa re-render berlebih',
+    ],
   },
   {
     category: '3D, WebGL & Shaders',
     code: 'SYS-3D',
-    items: ['Three.js', 'React Three Fiber', 'Drei', 'Postprocessing', 'PBR Lighting', 'Custom GLSL'],
+    description:
+      'Merekayasa pengalaman 3D real-time langsung di browser menggunakan pencahayaan PBR fisik, koreografi kamera spline halus, dan optimasi GPU agar tetap ringan di desktop maupun ponsel.',
+    items: [
+      'Three.js & React Three Fiber — mesin render WebGL real-time 60 FPS',
+      'Drei & Postprocessing — lingkungan studio HDR, Bloom & Vignette',
+      'Custom GLSL Shaders — efek permukaan organik, Fresnel & kinetik',
+      'PBR Lighting & DPR Scaling — tampilan tajam namun hemat baterai',
+    ],
   },
   {
     category: 'Backend & Deployment',
     code: 'SYS-BE',
-    items: ['Node.js', 'REST APIs', 'Modern SQL/NoSQL', 'GitHub Actions', 'Vercel', 'GitHub Pages'],
+    description:
+      'Menghubungkan frontend interaktif dengan API yang aman, database modern, serta alur CI/CD otomatis sehingga website selalu stabil, cepat diakses global, dan siap melayani trafik tinggi.',
+    items: [
+      'Node.js & REST APIs — layanan backend terstruktur & respons cepat',
+      'Modern SQL / NoSQL — pengelolaan data, autentikasi & dasbor klien',
+      'GitHub Actions CI/CD — pengujian & publikasi otomatis tanpa downtime',
+      'Vercel & GitHub Pages — distribusi CDN global dengan HTTPS penuh',
+    ],
   },
   {
     category: 'AI Engineering Workflow',
     code: 'SYS-AI',
-    items: ['AI-Accelerated Prototyping', 'Automated QA', 'Code Refactoring', 'Performance Profiling'],
+    description:
+      'Memanfaatkan ekosistem rekayasa berbantuan AI untuk mempercepat eksplorasi visual, penyempurnaan struktur kode, serta verifikasi kualitas sebelum serah terima kepada klien.',
+    items: [
+      'AI-Accelerated Prototyping — validasi konsep & staging lebih cepat',
+      'Automated QA & Debugging — deteksi dini anomali tata letak & logika',
+      'Clean Code Refactoring — struktur file modular & terdokumentasi',
+      'Performance Profiling — optimasi bundle, frame-rate & Core Web Vitals',
+    ],
   },
 ]
 

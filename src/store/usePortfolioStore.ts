@@ -86,6 +86,7 @@ interface PortfolioState {
   lang: LangMode
   lookSensitivity: number
   enable360: boolean
+  isAutoPlaying: boolean
   jumpRequest: { pos: WaypointPos; nonce: number } | null
 
   setScrollTelemetry: (progress: number, pos: WaypointPos) => void
@@ -99,6 +100,8 @@ interface PortfolioState {
   toggleTheme: () => void
   toggleLang: () => void
   toggle360: () => void
+  toggleAutoPlay: () => void
+  stopAutoPlay: () => void
   setLookSensitivity: (val: number) => void
 }
 
@@ -126,6 +129,7 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
   lang: getInitialLang(),
   lookSensitivity: 1.0,
   enable360: true,
+  isAutoPlaying: false,
   jumpRequest: null,
 
   setScrollTelemetry: (progress, pos) =>
@@ -150,6 +154,7 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
     set({
       activeBranch: branch,
       selectedProject: null,
+      isAutoPlaying: false,
     }),
 
   exitBranch: () =>
@@ -163,6 +168,7 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
       selectedProject: project,
       selectedSlideIndex: slideIndex,
       isServicesModalOpen: false,
+      isAutoPlaying: false,
     }),
 
   closeProjectModal: () =>
@@ -173,7 +179,7 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
   setServicesModalOpen: (open) =>
     set({
       isServicesModalOpen: open,
-      ...(open ? { selectedProject: null } : {}),
+      ...(open ? { selectedProject: null, isAutoPlaying: false } : {}),
     }),
 
   setLoaded: (loaded) => set({ isLoaded: loaded }),
@@ -200,6 +206,25 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
     set((state) => ({
       enable360: !state.enable360,
     })),
+
+  toggleAutoPlay: () =>
+    set((state) => {
+      const next = !state.isAutoPlaying
+      if (!next) {
+        return { isAutoPlaying: false }
+      }
+      // Immediately move from current Pos to the next Pos in a loop (0->1->2->3->4->5->0)
+      const nextPos = ((state.currentPos + 1) % 6) as WaypointPos
+      return {
+        isAutoPlaying: true,
+        activeBranch: null,
+        selectedProject: null,
+        isServicesModalOpen: false,
+        jumpRequest: { pos: nextPos, nonce: (state.jumpRequest?.nonce ?? 0) + 1 },
+      }
+    }),
+
+  stopAutoPlay: () => set({ isAutoPlaying: false }),
 
   setLookSensitivity: (val) =>
     set({ lookSensitivity: Math.max(0.3, Math.min(2.5, val)) }),

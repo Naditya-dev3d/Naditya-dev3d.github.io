@@ -35,6 +35,7 @@ function FloatingFragmentPlane({
   eyebrow,
   headline,
   body,
+  bullets,
   accent,
   position,
   rotationY,
@@ -45,6 +46,7 @@ function FloatingFragmentPlane({
   eyebrow: string
   headline: string
   body?: string
+  bullets?: string[]
   accent: string
   position: [number, number, number]
   rotationY: number
@@ -56,40 +58,69 @@ function FloatingFragmentPlane({
 
   const texture = useMemo(() => {
     const canvas = document.createElement('canvas')
-    canvas.width = 880
-    canvas.height = body ? 420 : 280
+    canvas.width = 1360
+    canvas.height = bullets ? 540 : 560
     const ctx = canvas.getContext('2d')
 
     if (ctx) {
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       const ink = isLight ? '#0F172A' : '#F0F9FF'
-      const muted = isLight ? '#475569' : '#CBD5E1'
+      const muted = isLight ? '#334155' : '#CBD5E1'
 
-      // Minimal horizontal azure/cyan accent dash
+      // Crisp horizontal azure/cyan accent bar
       ctx.fillStyle = accent
-      ctx.fillRect(24, 34, 42, 5)
+      ctx.fillRect(32, 38, 56, 6)
 
-      ctx.font = '700 20px "JetBrains Mono", monospace'
+      ctx.font = '700 24px "JetBrains Mono", monospace'
       ctx.fillStyle = accent
-      ctx.fillText(eyebrow.toUpperCase(), 80, 44)
+      ctx.fillText(eyebrow.toUpperCase(), 106, 50)
 
-      ctx.font = '700 48px "Space Grotesk", sans-serif'
+      ctx.font = '700 58px "Space Grotesk", sans-serif'
       ctx.fillStyle = ink
-      const hLines = wrapLines(ctx, headline, 820)
-      let y = 114
+      const hLines = wrapLines(ctx, headline, 1280)
+      let y = 132
       hLines.forEach((line) => {
-        ctx.fillText(line, 24, y)
-        y += 56
+        ctx.fillText(line, 32, y)
+        y += 66
       })
 
+      // Subtle divider hairline
+      ctx.strokeStyle = isLight
+        ? 'rgba(2, 132, 199, 0.25)'
+        : 'rgba(34, 211, 238, 0.28)'
+      ctx.lineWidth = 2
+      ctx.beginPath()
+      ctx.moveTo(32, y - 22)
+      ctx.lineTo(1320, y - 22)
+      ctx.stroke()
+
+      y += 26
       if (body) {
-        y += 12
-        ctx.font = '500 25px "Inter", sans-serif'
+        ctx.font = '500 31px "Inter", sans-serif'
         ctx.fillStyle = muted
-        const bLines = wrapLines(ctx, body, 820)
-        bLines.slice(0, 4).forEach((line) => {
-          ctx.fillText(line, 24, y)
-          y += 38
+        const bLines = wrapLines(ctx, body, 1280)
+        bLines.slice(0, 5).forEach((line) => {
+          ctx.fillText(line, 32, y)
+          y += 48
+        })
+      }
+
+      if (bullets && bullets.length > 0) {
+        bullets.forEach((bullet) => {
+          ctx.fillStyle = accent
+          ctx.save()
+          ctx.translate(46, y - 10)
+          ctx.rotate(Math.PI / 4)
+          ctx.fillRect(-6, -6, 12, 12)
+          ctx.restore()
+
+          ctx.font = '500 29px "Inter", sans-serif'
+          ctx.fillStyle = muted
+          const lines = wrapLines(ctx, bullet, 1230)
+          lines.slice(0, 2).forEach((line, idx) => {
+            ctx.fillText(line, 76, y + idx * 42)
+          })
+          y += lines.slice(0, 2).length * 42 + 26
         })
       }
     }
@@ -98,7 +129,7 @@ function FloatingFragmentPlane({
     tex.colorSpace = THREE.SRGBColorSpace
     tex.anisotropy = 8
     return tex
-  }, [eyebrow, headline, body, accent, isLight])
+  }, [eyebrow, headline, body, bullets, accent, isLight])
 
   useEffect(() => {
     return () => texture.dispose()
@@ -107,7 +138,7 @@ function FloatingFragmentPlane({
   useFrame((state) => {
     if (!ref.current) return
     ref.current.position.y =
-      position[1] + Math.sin(state.clock.getElapsedTime() * 0.65 + phase) * 0.24
+      position[1] + Math.sin(state.clock.getElapsedTime() * 0.65 + phase) * 0.1
   })
 
   return (
@@ -131,8 +162,10 @@ export function Pos4AboutZone() {
   const theme = usePortfolioStore((s) => s.theme)
   const isLight = theme === 'light'
 
-  // Break every About chapter into TWO separate floating 3D planes at different depths,
-  // heights, and angles — using exact Math.atan2(-x, -z) so text is NEVER mirrored!
+  // Wide, grand, collision-free floating 3D planes for each About chapter:
+  // Upper Fragment A (y = +2.35, h = 3.46 -> bottom +0.62)
+  // Lower Fragment B (y = -1.95, h = 3.22 -> top -0.34)
+  // Guaranteed 0.96-unit open vertical air gap (zero collision even during float!)
   const fragments = useMemo(() => {
     const baseAngles = [0, -90, 90, 180]
     const items: {
@@ -140,6 +173,7 @@ export function Pos4AboutZone() {
       eyebrow: string
       headline: string
       body?: string
+      bullets?: string[]
       accent: string
       position: [number, number, number]
       rotationY: number
@@ -152,9 +186,9 @@ export function Pos4AboutZone() {
       const deg = baseAngles[idx % baseAngles.length]
       const rad = THREE.MathUtils.degToRad(deg)
 
-      // Fragment A: Bold Floating Headline + Core Summary (upper, straight ahead of viewer)
-      const hR = 9.8
-      const hY = 1.55
+      // Fragment A: Grand Upper Headline + Expanded Narrative
+      const hR = 11.4
+      const hY = 2.35
       const hx = Math.sin(rad) * hR
       const hz = -Math.cos(rad) * hR
       items.push({
@@ -165,24 +199,24 @@ export function Pos4AboutZone() {
         accent,
         position: [hx, hY, hz],
         rotationY: Math.atan2(-hx, -hz),
-        size: [5.8, 2.78],
+        size: [8.4, 3.46],
         phase: idx * 1.4,
       })
 
-      // Fragment B: Detached Floating Key Highlights (lower, slightly deeper for 3D parallax, still straight & easy to read)
-      const dR = 11.2
-      const dY = -1.35
+      // Fragment B: Detached Lower Key Highlights (all 3 bullets cleanly listed, zero overlap)
+      const dR = 11.8
+      const dY = -1.95
       const dx = Math.sin(rad) * dR
       const dz = -Math.cos(rad) * dR
       items.push({
         key: `${panel.id}-detail`,
         eyebrow: `${panel.index} · KEY HIGHLIGHTS`,
-        headline: panel.bullets[0] ?? panel.title,
-        body: panel.bullets.slice(1, 3).join('  •  '),
+        headline: panel.footerTag,
+        bullets: panel.bullets,
         accent,
         position: [dx, dY, dz],
         rotationY: Math.atan2(-dx, -dz),
-        size: [5.6, 2.68],
+        size: [8.4, 3.22],
         phase: idx * 1.4 + 2.1,
       })
     })
@@ -231,13 +265,14 @@ export function Pos4AboutZone() {
         </mesh>
       </Float>
 
-      {/* 8 Multi-Depth Scattered Floating Typography Fragments */}
+      {/* 6 Grand Multi-Depth Non-Colliding Floating Typography Fragments */}
       {fragments.map((frag) => (
         <FloatingFragmentPlane
           key={frag.key}
           eyebrow={frag.eyebrow}
           headline={frag.headline}
           body={frag.body}
+          bullets={frag.bullets}
           accent={frag.accent}
           position={frag.position}
           rotationY={frag.rotationY}

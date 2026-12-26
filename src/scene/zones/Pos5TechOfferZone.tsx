@@ -78,12 +78,13 @@ function FloatingTextBlock({
 function createTechGroupTexture(
   code: string,
   category: string,
+  description: string,
   items: string[],
   isLight: boolean
 ): THREE.CanvasTexture {
   const canvas = document.createElement('canvas')
-  canvas.width = 840
-  canvas.height = 640
+  canvas.width = 1240
+  canvas.height = 900
   const ctx = canvas.getContext('2d')
 
   if (ctx) {
@@ -92,40 +93,54 @@ function createTechGroupTexture(
     const secondary = isLight ? '#06B6D4' : '#38BDF8'
     const ink = isLight ? '#0F172A' : '#F0F9FF'
     const sub = isLight ? '#334155' : '#CBD5E1'
+    const muted = isLight ? '#475569' : '#94A3B8'
 
     ctx.fillStyle = accent
-    ctx.fillRect(32, 42, 5, 92)
+    ctx.fillRect(36, 42, 7, 108)
 
-    ctx.font = '700 20px "JetBrains Mono", monospace'
+    ctx.font = '700 24px "JetBrains Mono", monospace'
     ctx.fillStyle = accent
-    ctx.fillText(`${code} // CORE TECH STACK`, 58, 68)
+    ctx.fillText(`${code} // CORE TECH STACK`, 68, 72)
 
-    ctx.font = '700 48px "Space Grotesk", sans-serif'
+    ctx.font = '700 58px "Space Grotesk", sans-serif'
     ctx.fillStyle = ink
-    ctx.fillText(category, 58, 126)
+    ctx.fillText(category, 68, 140)
 
     ctx.strokeStyle = isLight
       ? 'rgba(2, 132, 199, 0.32)'
       : 'rgba(34, 211, 238, 0.35)'
-    ctx.lineWidth = 2
+    ctx.lineWidth = 2.5
     ctx.beginPath()
-    ctx.moveTo(58, 154)
-    ctx.lineTo(780, 154)
+    ctx.moveTo(68, 174)
+    ctx.lineTo(1188, 174)
     ctx.stroke()
 
-    let y = 216
+    // Expanded Architectural Description
+    ctx.font = '500 27px "Inter", sans-serif'
+    ctx.fillStyle = muted
+    const descLines = wrapLines(ctx, description, 1120)
+    let y = 228
+    descLines.slice(0, 3).forEach((line) => {
+      ctx.fillText(line, 68, y)
+      y += 40
+    })
+
+    y += 32
     items.forEach((item) => {
       ctx.fillStyle = secondary
       ctx.save()
-      ctx.translate(68, y - 10)
+      ctx.translate(80, y - 10)
       ctx.rotate(Math.PI / 4)
-      ctx.fillRect(-5, -5, 10, 10)
+      ctx.fillRect(-6, -6, 12, 12)
       ctx.restore()
 
-      ctx.font = '600 32px "Space Grotesk", sans-serif'
+      ctx.font = '600 30px "Space Grotesk", sans-serif'
       ctx.fillStyle = sub
-      ctx.fillText(item, 98, y)
-      y += 62
+      const itemLines = wrapLines(ctx, item, 1070)
+      itemLines.slice(0, 2).forEach((line, idx) => {
+        ctx.fillText(line, 114, y + idx * 40)
+      })
+      y += itemLines.slice(0, 2).length * 40 + 34
     })
   }
 
@@ -146,8 +161,8 @@ function createServiceTierTexture(
   isLight: boolean
 ): THREE.CanvasTexture {
   const canvas = document.createElement('canvas')
-  canvas.width = 860
-  canvas.height = 820
+  canvas.width = 1180
+  canvas.height = 1060
   const ctx = canvas.getContext('2d')
 
   if (ctx) {
@@ -159,54 +174,58 @@ function createServiceTierTexture(
     const muted = isLight ? '#475569' : '#94A3B8'
 
     ctx.fillStyle = accent
-    ctx.fillRect(32, 38, 5, 132)
+    ctx.fillRect(36, 42, 7, 162)
 
-    ctx.font = '700 18px "JetBrains Mono", monospace'
+    ctx.font = '700 22px "JetBrains Mono", monospace'
     ctx.fillStyle = secondary
-    ctx.fillText(`${tierLabel}  •  ${timeline.toUpperCase()}  •  ${complexity.toUpperCase()}`, 56, 62)
+    ctx.fillText(
+      `${tierLabel}  •  ${timeline.toUpperCase()}  •  ${complexity.toUpperCase()}`,
+      68,
+      72
+    )
 
-    ctx.font = '700 46px "Space Grotesk", sans-serif'
+    ctx.font = '700 56px "Space Grotesk", sans-serif'
     ctx.fillStyle = ink
-    ctx.fillText(name, 56, 118)
+    ctx.fillText(name, 68, 138)
 
-    ctx.font = '700 34px "JetBrains Mono", monospace'
+    ctx.font = '700 42px "JetBrains Mono", monospace'
     ctx.fillStyle = accent
-    ctx.fillText(price, 56, 166)
+    ctx.fillText(price, 68, 198)
 
     ctx.strokeStyle = isLight
       ? 'rgba(2, 132, 199, 0.32)'
       : 'rgba(34, 211, 238, 0.35)'
-    ctx.lineWidth = 2
+    ctx.lineWidth = 2.5
     ctx.beginPath()
-    ctx.moveTo(56, 194)
-    ctx.lineTo(804, 194)
+    ctx.moveTo(68, 234)
+    ctx.lineTo(1124, 234)
     ctx.stroke()
 
-    ctx.font = '500 22px "Inter", sans-serif'
+    ctx.font = '500 28px "Inter", sans-serif'
     ctx.fillStyle = muted
-    const subLines = wrapLines(ctx, subtitle, 740)
-    let y = 236
+    const subLines = wrapLines(ctx, subtitle, 1040)
+    let y = 286
     subLines.forEach((line) => {
-      ctx.fillText(line, 56, y)
-      y += 32
+      ctx.fillText(line, 68, y)
+      y += 40
     })
 
-    y += 22
+    y += 30
     features.forEach((feat) => {
       ctx.fillStyle = accent
       ctx.save()
-      ctx.translate(66, y - 9)
+      ctx.translate(80, y - 10)
       ctx.rotate(Math.PI / 4)
-      ctx.fillRect(-5, -5, 10, 10)
+      ctx.fillRect(-6, -6, 12, 12)
       ctx.restore()
 
-      ctx.font = '500 23px "Inter", sans-serif'
+      ctx.font = '500 30px "Inter", sans-serif'
       ctx.fillStyle = sub
-      const fLines = wrapLines(ctx, feat, 704)
+      const fLines = wrapLines(ctx, feat, 1000)
       fLines.forEach((line, idx) => {
-        ctx.fillText(line, 92, y + idx * 32)
+        ctx.fillText(line, 114, y + idx * 42)
       })
-      y += fLines.length * 32 + 22
+      y += fLines.length * 42 + 32
     })
   }
 
@@ -223,8 +242,8 @@ function createInfoClusterTexture(
   isLight: boolean
 ): THREE.CanvasTexture {
   const canvas = document.createElement('canvas')
-  canvas.width = 880
-  canvas.height = 880
+  canvas.width = 1180
+  canvas.height = 1080
   const ctx = canvas.getContext('2d')
 
   if (ctx) {
@@ -235,39 +254,39 @@ function createInfoClusterTexture(
     const sub = isLight ? '#334155' : '#CBD5E1'
 
     ctx.fillStyle = accent
-    ctx.fillRect(32, 38, 5, 92)
+    ctx.fillRect(36, 42, 7, 108)
 
-    ctx.font = '700 19px "JetBrains Mono", monospace'
+    ctx.font = '700 23px "JetBrains Mono", monospace'
     ctx.fillStyle = secondary
-    ctx.fillText(tag, 56, 64)
+    ctx.fillText(tag, 68, 72)
 
-    ctx.font = '700 46px "Space Grotesk", sans-serif'
+    ctx.font = '700 54px "Space Grotesk", sans-serif'
     ctx.fillStyle = ink
-    ctx.fillText(title, 56, 120)
+    ctx.fillText(title, 68, 138)
 
     ctx.strokeStyle = isLight
       ? 'rgba(2, 132, 199, 0.32)'
       : 'rgba(34, 211, 238, 0.35)'
-    ctx.lineWidth = 2
+    ctx.lineWidth = 2.5
     ctx.beginPath()
-    ctx.moveTo(56, 148)
-    ctx.lineTo(824, 148)
+    ctx.moveTo(68, 174)
+    ctx.lineTo(1124, 174)
     ctx.stroke()
 
-    let y = 202
+    let y = 232
     items.forEach((it) => {
-      ctx.font = '700 24px "Space Grotesk", sans-serif'
+      ctx.font = '700 30px "Space Grotesk", sans-serif'
       ctx.fillStyle = accent
-      ctx.fillText(it.heading, 56, y)
-      y += 32
-      ctx.font = '500 21px "Inter", sans-serif'
+      ctx.fillText(it.heading, 68, y)
+      y += 40
+      ctx.font = '500 26px "Inter", sans-serif'
       ctx.fillStyle = sub
-      const lines = wrapLines(ctx, it.desc, 760)
+      const lines = wrapLines(ctx, it.desc, 1040)
       lines.forEach((line) => {
-        ctx.fillText(line, 56, y)
-        y += 30
+        ctx.fillText(line, 68, y)
+        y += 36
       })
-      y += 28
+      y += 32
     })
   }
 
@@ -292,11 +311,11 @@ export function Pos5TechOfferZone() {
   })
 
   // Exact inward-facing yaw = Math.atan2(-x, -z) guarantees 100% front-facing, unmirrored text at all 360°!
-  // Cardinal angles [90, 0, -90, 180] align SYS-01 squarely ahead of pos5-tech arrival (+X)!
+  // Cardinal angles [90, 0, -90, 180] on R = 13.0 align SYS-FE squarely ahead of pos5-tech arrival (+X) with zero overlap!
   const techBlocks = useMemo(() => {
     const anglesDeg = [90, 0, -90, 180]
     const heights = [0.25, 0.25, 0.25, 0.25]
-    const radii = [10.8, 10.8, 10.8, 10.8]
+    const radii = [13.0, 13.0, 13.0, 13.0]
     return TECH_STACK_GROUPS.map((group, idx) => {
       const rad = THREE.MathUtils.degToRad(anglesDeg[idx])
       const r = radii[idx % radii.length]
@@ -308,6 +327,7 @@ export function Pos5TechOfferZone() {
         texture: createTechGroupTexture(
           group.code,
           group.category,
+          group.description,
           group.items,
           isLight
         ),
@@ -329,8 +349,8 @@ export function Pos5TechOfferZone() {
       ...FREELANCE_TIERS.map((tier, idx) => ({
         key: tier.id,
         angleDeg: [-90, -30, 30, 90][idx],
-        radius: [11.8, 12.8, 12.0, 12.6][idx],
-        y: [0.45, 1.45, -1.05, 1.25][idx],
+        radius: 14.8,
+        y: [0.3, 0.55, 0.15, 0.45][idx],
         texture: createServiceTierTexture(
           tier.tier,
           tier.name,
@@ -345,8 +365,8 @@ export function Pos5TechOfferZone() {
       {
         key: 'workflow',
         angleDeg: 150,
-        radius: 12.4,
-        y: -0.9,
+        radius: 14.8,
+        y: 0.2,
         texture: createInfoClusterTexture(
           'WORKFLOW // 4 LANGKAH',
           'Alur Kerja Transparan',
@@ -360,8 +380,8 @@ export function Pos5TechOfferZone() {
       {
         key: 'guarantees',
         angleDeg: -150,
-        radius: 12.2,
-        y: 1.25,
+        radius: 14.8,
+        y: 0.35,
         texture: createInfoClusterTexture(
           'ASSURANCE // GARANSI KLIEN',
           'Jaminan & Dukungan',
@@ -666,7 +686,7 @@ export function Pos5TechOfferZone() {
               position={block.position}
               rotationY={block.rotationY}
               phase={block.phase}
-              size={[5.4, 4.2]}
+              size={[7.8, 5.66]}
             />
           ))}
         </group>
@@ -699,7 +719,7 @@ export function Pos5TechOfferZone() {
               position={block.position}
               rotationY={block.rotationY}
               phase={block.phase}
-              size={[5.4, 4.8]}
+              size={[7.6, 6.82]}
             />
           ))}
         </group>
