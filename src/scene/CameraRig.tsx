@@ -222,6 +222,8 @@ export function CameraRig() {
   const branchYawRef = useRef(0)
   const branchPitchRef = useRef(0)
   const prevBranchRef = useRef<BranchId | null>(null)
+  const prevPosRef = useRef<WaypointPos>(0)
+  const recenterPendingRef = useRef(false)
   const touchStartRef = useRef({ x: 0, y: 0 })
 
   const desiredPosRef = useRef(new THREE.Vector3())
@@ -242,6 +244,7 @@ export function CameraRig() {
     if (delta < -0.5) delta += 1
     rawScrollRef.current += delta
     freeLookYawRef.current = 0
+    recenterPendingRef.current = true
   }, [jumpRequest])
 
   useEffect(() => {
@@ -271,6 +274,7 @@ export function CameraRig() {
       pointerNormRef.current.y = -(e.clientY / window.innerHeight) * 2 + 1
 
       if (!isDraggingRef.current || isInteractionBlocked()) return
+      recenterPendingRef.current = false
       const dx = e.clientX - lastDragRef.current.x
       const dy = e.clientY - lastDragRef.current.y
       lastDragRef.current.x = e.clientX
@@ -312,6 +316,7 @@ export function CameraRig() {
     const onTouchMove = (e: TouchEvent) => {
       if (isInteractionBlocked() || e.touches.length === 0) return
       if (e.target !== dom) return
+      recenterPendingRef.current = false
       const dx = e.touches[0].clientX - touchStartRef.current.x
       const dy = e.touches[0].clientY - touchStartRef.current.y
       touchStartRef.current.x = e.touches[0].clientX
@@ -333,26 +338,94 @@ export function CameraRig() {
     }
 
     const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.isContentEditable)
+      ) {
+        return
+      }
+
       const st = usePortfolioStore.getState()
       if (st.selectedProject !== null || st.isServicesModalOpen || !st.isLoaded) return
 
+      const lower = e.key.toLowerCase()
+
       if (st.activeBranch) {
-        if (e.key === 'ArrowLeft') branchYawRef.current += 0.35
-        if (e.key === 'ArrowRight') branchYawRef.current -= 0.35
+        if (e.key === 'Escape') {
+          st.exitBranch()
+        } else if (e.key === 'ArrowLeft' || lower === 'a') {
+          branchYawRef.current += 0.35
+        } else if (e.key === 'ArrowRight' || lower === 'd') {
+          branchYawRef.current -= 0.35
+        }
+        return
+      }
+
+      // Desktop A / D / W shortcuts for entering junction branches directly
+      if (lower === 'a') {
+        if (st.currentPos === 2) {
+          e.preventDefault()
+          st.enterBranch('pos2-left')
+          return
+        }
+        if (st.currentPos === 3) {
+          e.preventDefault()
+          st.enterBranch('pos3-sanctuary')
+          return
+        }
+        if (st.currentPos === 5) {
+          e.preventDefault()
+          st.enterBranch('pos5-tech')
+          return
+        }
+        recenterPendingRef.current = false
+        freeLookYawRef.current += 0.35
+        return
+      }
+
+      if (lower === 'd') {
+        if (st.currentPos === 2) {
+          e.preventDefault()
+          st.enterBranch('pos2-right')
+          return
+        }
+        if (st.currentPos === 3) {
+          e.preventDefault()
+          st.enterBranch('pos3-game')
+          return
+        }
+        if (st.currentPos === 5) {
+          e.preventDefault()
+          st.enterBranch('pos5-services')
+          return
+        }
+        recenterPendingRef.current = false
+        freeLookYawRef.current -= 0.35
+        return
+      }
+
+      if (lower === 'w' && st.currentPos === 3) {
+        e.preventDefault()
+        st.enterBranch('pos3-neural')
         return
       }
 
       if (e.key === 'ArrowDown' || e.key === 'PageDown') {
         e.preventDefault()
         rawScrollRef.current += 1 / 6
-        freeLookYawRef.current = 0
+        recenterPendingRef.current = true
       } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
         e.preventDefault()
         rawScrollRef.current -= 1 / 6
-        freeLookYawRef.current = 0
+        recenterPendingRef.current = true
       } else if (e.key === 'ArrowLeft') {
+        recenterPendingRef.current = false
         freeLookYawRef.current += 0.35
       } else if (e.key === 'ArrowRight') {
+        recenterPendingRef.current = false
         freeLookYawRef.current -= 0.35
       }
     }
@@ -384,8 +457,8 @@ export function CameraRig() {
     const aspect = size.width / Math.max(size.height, 1)
     const targetFov =
       aspect >= 1.15
-        ? 54
-        : THREE.MathUtils.clamp(54 + (1.15 - aspect) * 24, 54, 70)
+        ? 50
+        : THREE.MathUtils.clamp(50 + (1.15 - aspect) * 24, 50, 68)
     if (Math.abs(persp.fov - targetFov) > 0.25) {
       persp.fov = targetFov
       persp.updateProjectionMatrix()
@@ -403,6 +476,7 @@ export function CameraRig() {
         branchPitchRef.current = 0
       } else {
         freeLookYawRef.current = 0
+        recenterPendingRef.current = true
       }
       prevBranchRef.current = st.activeBranch
     }
@@ -448,14 +522,27 @@ export function CameraRig() {
     const tNorm = ((smoothScrollRef.current % 1) + 1) % 1
     const nearestPos = (Math.round(tNorm * 6) % 6) as WaypointPos
 
+    // Whenever transitioning into a new Pos (0..5), ALWAYS recenter camera cleanly
+    // to that Pos's default forward view before the visitor drags to look around.
+    if (nearestPos !== prevPosRef.current) {
+      prevPosRef.current = nearestPos
+      recenterPendingRef.current = true
+    }
+
     const scrollVelocity = Math.abs(rawScrollRef.current - smoothScrollRef.current)
-    if (scrollVelocity > 0.008 && !isDraggingRef.current) {
+    if ((recenterPendingRef.current || scrollVelocity > 0.006) && !isDraggingRef.current) {
       freeLookYawRef.current = THREE.MathUtils.damp(
         freeLookYawRef.current,
         0,
-        5.0,
+        7.5,
         delta
       )
+      if (Math.abs(freeLookYawRef.current) < 0.002) {
+        freeLookYawRef.current = 0
+        if (scrollVelocity <= 0.006) {
+          recenterPendingRef.current = false
+        }
+      }
     }
 
     sampleMainPath(tNorm, desiredPosRef.current, desiredQuatRef.current, isNarrowPortrait)

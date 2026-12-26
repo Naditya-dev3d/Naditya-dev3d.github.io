@@ -130,8 +130,92 @@ function GameArenaSculpture({ isLight }: { isLight: boolean }) {
   )
 }
 
+function Pos3FloatingWelcome({
+  isLight,
+  lang,
+}: {
+  isLight: boolean
+  lang: 'en' | 'id'
+}) {
+  const texture = useMemo(() => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 1600
+    canvas.height = 460
+    const ctx = canvas.getContext('2d')
+    if (ctx) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      const ink = isLight ? '#0F172A' : '#F8FAFC'
+      const muted = isLight ? '#475569' : '#CBD5E1'
+      const accent = isLight ? '#0284C7' : '#22D3EE'
+      const cx = canvas.width / 2
+
+      ctx.textAlign = 'center'
+      ctx.font = '600 22px "JetBrains Mono", monospace'
+      ctx.fillStyle = accent
+      ctx.fillText(
+        lang === 'id'
+          ? 'POS 03  ·  ATRIUM SPATIAL WEB (3 TEMA)'
+          : 'POS 03  ·  SPATIAL WEB ATRIUM (3 THEMES)',
+        cx,
+        66
+      )
+
+      ctx.font = '600 58px "Space Grotesk", sans-serif'
+      ctx.fillStyle = ink
+      ctx.fillText(
+        lang === 'id'
+          ? 'Eksplorasi 3 Dunia Spatial Web'
+          : 'Explore 3 Spatial Web Worlds',
+        cx,
+        146
+      )
+
+      ctx.font = '400 25px "Inter", sans-serif'
+      ctx.fillStyle = muted
+      ctx.fillText(
+        lang === 'id'
+          ? '[ A ] Kiri 90°: Sanctuary Villa   ·   [ W ] Depan: Neural Core   ·   [ D ] Kanan 90°: Game Apps'
+          : '[ A ] 90° Left: Sanctuary Villa   ·   [ W ] Ahead: Neural Core   ·   [ D ] 90° Right: Game Apps',
+        cx,
+        226
+      )
+
+      ctx.font = '600 20px "JetBrains Mono", monospace'
+      ctx.fillStyle = accent
+      ctx.fillText(
+        lang === 'id'
+          ? 'TEKAN [ A ] / [ W ] / [ D ]  ATAU  KLIK PORTAL UNTUK MASUK'
+          : 'PRESS [ A ] / [ W ] / [ D ]  OR  CLICK ANY PORTAL TO ENTER',
+        cx,
+        304
+      )
+    }
+
+    const tex = new THREE.CanvasTexture(canvas)
+    tex.colorSpace = THREE.SRGBColorSpace
+    tex.anisotropy = 8
+    return tex
+  }, [isLight, lang])
+
+  return (
+    <Float speed={1.0} rotationIntensity={0.015} floatIntensity={0.12}>
+      <mesh position={[0, 3.45, -9.2]}>
+        <planeGeometry args={[10.2, 2.93]} />
+        <meshBasicMaterial
+          map={texture}
+          transparent
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </mesh>
+    </Float>
+  )
+}
+
 export function Pos3SpatialZone() {
   const theme = usePortfolioStore((s) => s.theme)
+  const lang = usePortfolioStore((s) => s.lang)
+  const activeBranch = usePortfolioStore((s) => s.activeBranch)
   const isLight = theme === 'light'
 
   const sanctuaryProject = useMemo(
@@ -163,6 +247,9 @@ export function Pos3SpatialZone() {
       {/* GRAND LEVEL 3 SPATIAL WEB ATRIUM (-24, 27.0, -82) */}
       <group position={[-24, 27.0, -82]}>
         <pointLight position={[0, 6.5, -2]} intensity={22} distance={36} color="#FFFFFF" />
+        {activeBranch === null && (
+          <Pos3FloatingWelcome isLight={isLight} lang={lang} />
+        )}
         <mesh position={[0, -2.9, 0]}>
           <cylinderGeometry args={[11.2, 11.8, 0.16, 64]} />
           <meshStandardMaterial

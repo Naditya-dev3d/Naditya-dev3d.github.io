@@ -156,25 +156,24 @@ export function FloatingCard360({ project, placement }: FloatingCard360Props) {
 
   const texture = useMemo(() => {
     const canvas = document.createElement('canvas')
-    canvas.width = 640
-    canvas.height = 416
+    canvas.width = 960
+    canvas.height = 624
     const ctx = canvas.getContext('2d')
     if (ctx) {
-      drawThematicWireframe(
-        ctx,
-        canvas.width,
-        canvas.height,
-        project.wireframeVariant,
-        isLight
-      )
+      ctx.save()
+      ctx.scale(1.5, 1.5)
+      const w = 640
+      const h = 416
+
+      drawThematicWireframe(ctx, w, h, project.wireframeVariant, isLight)
 
       // Top HUD bar
-      ctx.fillStyle = isLight ? 'rgba(240, 249, 255, 0.94)' : 'rgba(7, 11, 18, 0.88)'
-      ctx.fillRect(0, 0, canvas.width, 58)
-      ctx.strokeStyle = isLight ? 'rgba(2, 132, 199, 0.22)' : 'rgba(56, 189, 248, 0.2)'
+      ctx.fillStyle = isLight ? 'rgba(248, 250, 252, 0.96)' : 'rgba(7, 11, 18, 0.88)'
+      ctx.fillRect(0, 0, w, 58)
+      ctx.strokeStyle = isLight ? 'rgba(148, 163, 184, 0.35)' : 'rgba(56, 189, 248, 0.2)'
       ctx.beginPath()
       ctx.moveTo(0, 58)
-      ctx.lineTo(canvas.width, 58)
+      ctx.lineTo(w, 58)
       ctx.stroke()
 
       ctx.font = '600 16px "JetBrains Mono", monospace'
@@ -182,41 +181,42 @@ export function FloatingCard360({ project, placement }: FloatingCard360Props) {
       ctx.fillText(placement.slide.code, 26, 36)
 
       ctx.font = '500 14px "JetBrains Mono", monospace'
-      ctx.fillStyle = isLight ? '#475569' : '#94A3B8'
+      ctx.fillStyle = isLight ? '#64748B' : '#94A3B8'
       ctx.fillText(project.complexity.toUpperCase(), 116, 36)
 
       ctx.textAlign = 'right'
       ctx.fillStyle = isLight ? '#0F172A' : '#E2E8F0'
-      ctx.fillText(placement.slide.metricLabel, canvas.width - 26, 36)
+      ctx.fillText(placement.slide.metricLabel, w - 26, 36)
       ctx.textAlign = 'left'
 
       // Bottom caption bar
-      ctx.fillStyle = isLight ? 'rgba(255, 255, 255, 0.96)' : 'rgba(7, 11, 18, 0.92)'
-      ctx.fillRect(0, canvas.height - 68, canvas.width, 68)
-      ctx.strokeStyle = isLight ? 'rgba(2, 132, 199, 0.2)' : 'rgba(56, 189, 248, 0.18)'
+      ctx.fillStyle = isLight ? 'rgba(255, 255, 255, 0.98)' : 'rgba(7, 11, 18, 0.92)'
+      ctx.fillRect(0, h - 72, w, 72)
+      ctx.strokeStyle = isLight ? 'rgba(148, 163, 184, 0.32)' : 'rgba(56, 189, 248, 0.18)'
       ctx.beginPath()
-      ctx.moveTo(0, canvas.height - 68)
-      ctx.lineTo(canvas.width, canvas.height - 68)
+      ctx.moveTo(0, h - 72)
+      ctx.lineTo(w, h - 72)
       ctx.stroke()
 
-      ctx.font = '700 20px "Space Grotesk", sans-serif'
+      ctx.font = '700 22px "Space Grotesk", sans-serif'
       ctx.fillStyle = isLight ? '#0F172A' : '#F8FAFC'
-      ctx.fillText(placement.slide.title, 26, canvas.height - 36)
+      ctx.fillText(placement.slide.title, 26, h - 38)
 
-      ctx.font = '400 13px "Inter", sans-serif'
+      ctx.font = '400 14px "Inter", sans-serif'
       ctx.fillStyle = isLight ? '#475569' : '#94A3B8'
-      ctx.fillText(placement.slide.subtitle, 26, canvas.height - 15)
+      ctx.fillText(placement.slide.subtitle, 26, h - 16)
 
       ctx.textAlign = 'right'
-      ctx.font = '600 12px "JetBrains Mono", monospace'
+      ctx.font = '600 13px "JetBrains Mono", monospace'
       ctx.fillStyle = isLight ? '#0284C7' : '#22D3EE'
-      ctx.fillText('INSPECT ↗', canvas.width - 26, canvas.height - 26)
+      ctx.fillText('INSPECT ↗', w - 26, h - 28)
       ctx.textAlign = 'left'
+      ctx.restore()
     }
 
     const tex = new THREE.CanvasTexture(canvas)
     tex.colorSpace = THREE.SRGBColorSpace
-    tex.anisotropy = 4
+    tex.anisotropy = 8
     return tex
   }, [project, placement.slide, isLight])
 
@@ -253,7 +253,7 @@ export function FloatingCard360({ project, placement }: FloatingCard360Props) {
 
     hoverOffsetRef.current = THREE.MathUtils.damp(
       hoverOffsetRef.current,
-      hovered ? 0.36 : 0,
+      hovered ? 0.55 : 0,
       7.5,
       delta
     )
@@ -264,7 +264,7 @@ export function FloatingCard360({ project, placement }: FloatingCard360Props) {
       placement.position[2] + forwardDir.z * hoverOffsetRef.current
     )
 
-    const targetScale = placement.scale * (hovered ? 1.055 : 1.0)
+    const targetScale = placement.scale * (hovered ? 1.05 : 1.0)
     const nextScale = THREE.MathUtils.damp(
       groupRef.current.scale.x,
       targetScale,
@@ -290,10 +290,10 @@ export function FloatingCard360({ project, placement }: FloatingCard360Props) {
 
   const rimColor = hovered
     ? isLight
-      ? '#06B6D4'
+      ? '#0EA5E9'
       : '#22D3EE'
     : isLight
-      ? '#38BDF8'
+      ? '#CBD5E1'
       : '#0284C7'
 
   return (
@@ -303,7 +303,7 @@ export function FloatingCard360({ project, placement }: FloatingCard360Props) {
       rotation={placement.rotation}
       scale={placement.scale}
     >
-      {/* Frame Chassis */}
+      {/* Large Architectural Porcelain Frame Chassis */}
       <mesh
         onPointerOver={(e) => {
           e.stopPropagation()
@@ -313,28 +313,28 @@ export function FloatingCard360({ project, placement }: FloatingCard360Props) {
         onPointerDown={handlePointerDown}
         onClick={handleClick}
       >
-        <boxGeometry args={[2.42, 1.58, 0.06]} />
+        <boxGeometry args={[4.55, 2.96, 0.09]} />
         <meshStandardMaterial
-          color={isLight ? '#E0F2FE' : '#111C2D'}
-          metalness={isLight ? 0.3 : 0.85}
-          roughness={isLight ? 0.25 : 0.28}
+          color={isLight ? '#FFFFFF' : '#111C2D'}
+          metalness={isLight ? 0.14 : 0.85}
+          roughness={isLight ? 0.22 : 0.28}
         />
       </mesh>
 
-      {/* Luminous Blue/Cyan Perimeter Rim */}
-      <mesh position={[0, 0, -0.005]}>
-        <boxGeometry args={[2.47, 1.63, 0.03]} />
+      {/* Crisp Perimeter Accent Rim */}
+      <mesh position={[0, 0, -0.01]}>
+        <boxGeometry args={[4.63, 3.04, 0.04]} />
         <meshStandardMaterial
           color={rimColor}
           emissive={rimColor}
-          emissiveIntensity={hovered ? 1.15 : isLight ? 0.3 : 0.45}
-          roughness={0.2}
+          emissiveIntensity={hovered ? 0.85 : isLight ? 0.12 : 0.45}
+          roughness={0.22}
         />
       </mesh>
 
-      {/* Crisp UI Preview Face */}
-      <mesh position={[0, 0, 0.034]}>
-        <planeGeometry args={[2.32, 1.49]} />
+      {/* Large High-DPI UI Screenshot Preview Face */}
+      <mesh position={[0, 0, 0.05]}>
+        <planeGeometry args={[4.38, 2.81]} />
         <meshBasicMaterial map={texture} toneMapped={false} />
       </mesh>
     </group>

@@ -408,6 +408,191 @@ export function Pos5TechOfferZone() {
     })
   }, [isLight])
 
+  const lang = usePortfolioStore((s) => s.lang)
+  const activeBranch = usePortfolioStore((s) => s.activeBranch)
+
+  const welcomeTexture = useMemo(() => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 1680
+    canvas.height = 980
+    const ctx = canvas.getContext('2d')
+    if (ctx) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      const ink = isLight ? '#0F172A' : '#F8FAFC'
+      const muted = isLight ? '#475569' : '#CBD5E1'
+      const accent = isLight ? '#0284C7' : '#22D3EE'
+      const rule = isLight ? 'rgba(15, 23, 42, 0.14)' : 'rgba(148, 163, 184, 0.25)'
+      const cx = canvas.width / 2
+
+      ctx.textAlign = 'center'
+      ctx.font = '600 22px "JetBrains Mono", monospace'
+      ctx.fillStyle = accent
+      ctx.fillText(
+        lang === 'id'
+          ? 'POS 05  ·  PUSAT TEKNOLOGI & PENAWARAN FREELANCE'
+          : 'POS 05  ·  TECHNOLOGY & FREELANCE SERVICES HUB',
+        cx,
+        74
+      )
+
+      ctx.font = '600 62px "Space Grotesk", sans-serif'
+      ctx.fillStyle = ink
+      ctx.fillText(
+        lang === 'id'
+          ? 'Dua Ruang Lengkap: Tech Stack & Service Packages'
+          : 'Two Complete Chambers: Tech Stack & Service Packages',
+        cx,
+        156
+      )
+
+      ctx.font = '400 24px "Inter", sans-serif'
+      ctx.fillStyle = muted
+      ctx.fillText(
+        lang === 'id'
+          ? 'Di Pos 5, keahlian teknis dan daftar paket jasa dipisah agar setiap detailnya lega & mudah dibaca 360°.'
+          : 'In Pos 5, technical capabilities and freelance service packages live in two spacious 360° chambers.',
+        cx,
+        214
+      )
+
+      ctx.strokeStyle = rule
+      ctx.lineWidth = 1.5
+      ctx.beginPath()
+      ctx.moveTo(140, 266)
+      ctx.lineTo(canvas.width - 140, 266)
+      ctx.stroke()
+
+      ctx.beginPath()
+      ctx.moveTo(cx, 304)
+      ctx.lineTo(cx, 760)
+      ctx.stroke()
+
+      // LEFT CHAMBER: CORE TECH STACK [A]
+      ctx.textAlign = 'right'
+      const lx = cx - 72
+      ctx.font = '700 22px "JetBrains Mono", monospace'
+      ctx.fillStyle = accent
+      ctx.fillText(
+        lang === 'id' ? 'TEKAN [ A ]  ←  RUANG KIRI (90°)' : 'PRESS [ A ]  ←  LEFT WING (90°)',
+        lx,
+        352
+      )
+      ctx.font = '700 42px "Space Grotesk", sans-serif'
+      ctx.fillStyle = ink
+      ctx.fillText('Core Tech Stack', lx, 418)
+
+      ctx.font = '400 23px "Inter", sans-serif'
+      ctx.fillStyle = muted
+      const leftBullets =
+        lang === 'id'
+          ? [
+              '• Frontend: React 19, TypeScript, Vite & Tailwind CSS',
+              '• 3D & WebGL: Three.js, R3F, Drei & Shader PBR 60 FPS',
+              '• Backend & Cloud: REST API, Auth, Database & CI/CD',
+              '• AI-Accelerated Workflow untuk iterasi lebih cepat',
+            ]
+          : [
+              '• Frontend: React 19, TypeScript, Vite & Tailwind CSS',
+              '• 3D & WebGL: Three.js, R3F, Drei & 60 FPS PBR Shaders',
+              '• Backend & Cloud: REST APIs, Auth, Databases & CI/CD',
+              '• AI-Accelerated Workflow for rapid, clean delivery',
+            ]
+      leftBullets.forEach((line, i) => {
+        ctx.fillText(line, lx, 480 + i * 44)
+      })
+
+      ctx.font = '600 20px "JetBrains Mono", monospace'
+      ctx.fillStyle = accent
+      ctx.fillText(
+        lang === 'id'
+          ? 'Cara masuk: Tekan [A] atau putar ke kiri & klik portal'
+          : 'How to enter: Press [A] or look left & click portal',
+        lx,
+        704
+      )
+
+      // RIGHT CHAMBER: SERVICE PACKAGES [D]
+      ctx.textAlign = 'left'
+      const rx = cx + 72
+      ctx.font = '700 22px "JetBrains Mono", monospace'
+      ctx.fillStyle = accent
+      ctx.fillText(
+        lang === 'id' ? 'RUANG KANAN (90°)  →  TEKAN [ D ]' : 'RIGHT WING (90°)  →  PRESS [ D ]',
+        rx,
+        352
+      )
+      ctx.font = '700 42px "Space Grotesk", sans-serif'
+      ctx.fillStyle = ink
+      ctx.fillText('Service Packages', rx, 418)
+
+      ctx.font = '400 23px "Inter", sans-serif'
+      ctx.fillStyle = muted
+      const rightBullets =
+        lang === 'id'
+          ? [
+              '• 4 Tier Paket: Landing Page, Full-Stack, 3D Web & Custom',
+              '• Estimasi harga transparan (IDR & USD) + jadwal kerja',
+              '• Alur Kerja 4 Langkah (Diskusi, Dev, Revisi, Serah Terima)',
+              '• Garansi penuh: 100% Source Code & 3x Revisi Minor',
+            ]
+          : [
+              '• 4 Service Tiers: Landing Page, Full-Stack, 3D & Custom',
+              '• Transparent IDR & USD pricing + clear timelines',
+              '• 4-Step Workflow (Brief, Build, Live Preview, Handover)',
+              '• Full Guarantees: 100% Source Code & 3 Minor Revisions',
+            ]
+      rightBullets.forEach((line, i) => {
+        ctx.fillText(line, rx, 480 + i * 44)
+      })
+
+      ctx.font = '600 20px "JetBrains Mono", monospace'
+      ctx.fillStyle = accent
+      ctx.fillText(
+        lang === 'id'
+          ? 'Cara masuk: Tekan [D] atau putar ke kanan & klik portal'
+          : 'How to enter: Press [D] or look right & click portal',
+        rx,
+        704
+      )
+
+      // Bottom Complete Navigation Summary
+      ctx.strokeStyle = rule
+      ctx.beginPath()
+      ctx.moveTo(140, 804)
+      ctx.lineTo(canvas.width - 140, 804)
+      ctx.stroke()
+
+      ctx.textAlign = 'center'
+      ctx.font = '600 20px "JetBrains Mono", monospace'
+      ctx.fillStyle = ink
+      ctx.fillText(
+        lang === 'id'
+          ? '[ A ] MASUK TECH STACK   ·   [ D ] MASUK SERVICE PACKAGES   ·   [ ESC ] KEMBALI KE PERSIMPANGAN'
+          : '[ A ] ENTER TECH STACK   ·   [ D ] ENTER SERVICE PACKAGES   ·   [ ESC ] RETURN TO JUNCTION',
+        cx,
+        860
+      )
+      ctx.font = '400 20px "Inter", sans-serif'
+      ctx.fillStyle = muted
+      ctx.fillText(
+        lang === 'id'
+          ? 'Di dalam ruang kanan/kiri: geser mouse untuk memutar 360° melihat seluruh informasi. Scroll lanjut untuk kembali ke Pos 00.'
+          : 'Inside either wing: drag mouse to rotate 360° and read every detail. Scroll down to loop smoothly back to Pos 00.',
+        cx,
+        914
+      )
+    }
+
+    const tex = new THREE.CanvasTexture(canvas)
+    tex.colorSpace = THREE.SRGBColorSpace
+    tex.anisotropy = 8
+    return tex
+  }, [isLight, lang])
+
+  useEffect(() => {
+    return () => welcomeTexture.dispose()
+  }, [welcomeTexture])
+
   return (
     <group>
       {/* POS 5 JUNCTION: CLEAN TWO-PORTAL FORK (NO CRAMPED SIDE-BY-SIDE PANELS!) */}
@@ -425,6 +610,18 @@ export function Pos5TechOfferZone() {
           color="#38BDF8"
         />
 
+        {activeBranch === null && (
+          <mesh position={[0, 0.45, -8.2]}>
+            <planeGeometry args={[9.8, 5.72]} />
+            <meshBasicMaterial
+              map={welcomeTexture}
+              transparent
+              depthWrite={false}
+              toneMapped={false}
+            />
+          </mesh>
+        )}
+
         <mesh position={[0, -2.9, 0]}>
           <cylinderGeometry args={[9.4, 10.0, 0.14, 64]} />
           <meshStandardMaterial
@@ -435,7 +632,7 @@ export function Pos5TechOfferZone() {
         </mesh>
 
         {/* Return Transit Halo Ring leading Infinite Loop back to Pos 0 */}
-        <mesh ref={archRingRef} position={[0, 0.3, -8.5]}>
+        <mesh ref={archRingRef} position={[0, 0.3, -11.2]}>
           <torusGeometry args={[3.8, 0.036, 16, 96]} />
           <meshStandardMaterial
             color={isLight ? '#06B6D4' : '#22D3EE'}

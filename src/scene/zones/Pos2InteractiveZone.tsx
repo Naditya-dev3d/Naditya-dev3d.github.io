@@ -96,8 +96,195 @@ function PerfumeVesselSculpture({ isLight }: { isLight: boolean }) {
   )
 }
 
+function Pos2FloatingWelcome({
+  isLight,
+  lang,
+}: {
+  isLight: boolean
+  lang: 'en' | 'id'
+}) {
+  const texture = useMemo(() => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 1600
+    canvas.height = 880
+    const ctx = canvas.getContext('2d')
+    if (ctx) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+
+      const ink = isLight ? '#0F172A' : '#F8FAFC'
+      const muted = isLight ? '#475569' : '#CBD5E1'
+      const accent = isLight ? '#0284C7' : '#22D3EE'
+      const rule = isLight ? 'rgba(15, 23, 42, 0.14)' : 'rgba(148, 163, 184, 0.25)'
+      const cx = canvas.width / 2
+
+      // Top Eyebrow
+      ctx.textAlign = 'center'
+      ctx.font = '600 22px "JetBrains Mono", monospace'
+      ctx.fillStyle = accent
+      ctx.fillText(
+        lang === 'id'
+          ? 'POS 02  ·  WEBSITE 3D INTERAKTIF PBR'
+          : 'POS 02  ·  INTERACTIVE PBR 3D WEBSITES',
+        cx,
+        84
+      )
+
+      // Editorial Headline (Frameless Floating)
+      ctx.font = '600 66px "Space Grotesk", sans-serif'
+      ctx.fillStyle = ink
+      ctx.fillText(
+        lang === 'id'
+          ? 'Pilih Arah Ruang Pamer 3D'
+          : 'Choose Your Interactive 3D Wing',
+        cx,
+        172
+      )
+
+      // Concise Explanation of What Pos 2 Offers
+      ctx.font = '400 26px "Inter", sans-serif'
+      ctx.fillStyle = muted
+      ctx.fillText(
+        lang === 'id'
+          ? 'Zona ini menampilkan dua cabang website 3D interaktif 60 FPS yang berada tepat 90° di kiri dan kanan Anda.'
+          : 'This junction opens into two 60 FPS interactive 3D web showcases positioned 90° to your left and right.',
+        cx,
+        238
+      )
+
+      // Subtle Horizontal Hairline Divider
+      ctx.strokeStyle = rule
+      ctx.lineWidth = 1.5
+      ctx.beginPath()
+      ctx.moveTo(160, 296)
+      ctx.lineTo(canvas.width - 160, 296)
+      ctx.stroke()
+
+      // Center Vertical Hairline Divider Between Left & Right Destinations
+      ctx.beginPath()
+      ctx.moveTo(cx, 336)
+      ctx.lineTo(cx, 668)
+      ctx.stroke()
+
+      // LEFT BRANCH SPREAD (90° LEFT — KEY [A])
+      ctx.textAlign = 'right'
+      const leftX = cx - 76
+
+      ctx.font = '700 22px "JetBrains Mono", monospace'
+      ctx.fillStyle = accent
+      ctx.fillText(
+        lang === 'id' ? '[ A ]  ←  90° KIRI' : '[ A ]  ←  90° LEFT',
+        leftX,
+        384
+      )
+
+      ctx.font = '700 40px "Space Grotesk", sans-serif'
+      ctx.fillStyle = ink
+      ctx.fillText('Fintech & Corporate Luxury', leftX, 452)
+
+      ctx.font = '400 24px "Inter", sans-serif'
+      ctx.fillStyle = muted
+      ctx.fillText(
+        lang === 'id'
+          ? 'Kartu titanium 3D PBR & konfigurator'
+          : 'Brushed titanium 3D cards & executive',
+        leftX,
+        514
+      )
+      ctx.fillText(
+        lang === 'id'
+          ? 'produk korporat yang merespons kursor.'
+          : 'luxury configurators reacting to cursor.',
+        leftX,
+        552
+      )
+
+      ctx.font = '600 20px "JetBrains Mono", monospace'
+      ctx.fillStyle = accent
+      ctx.fillText(
+        lang === 'id' ? 'Tekan A atau putar ke kiri' : 'Press A or look left',
+        leftX,
+        626
+      )
+
+      // RIGHT BRANCH SPREAD (90° RIGHT — KEY [D])
+      ctx.textAlign = 'left'
+      const rightX = cx + 76
+
+      ctx.font = '700 22px "JetBrains Mono", monospace'
+      ctx.fillStyle = accent
+      ctx.fillText(
+        lang === 'id' ? '90° KANAN  →  [ D ]' : '90° RIGHT  →  [ D ]',
+        rightX,
+        384
+      )
+
+      ctx.font = '700 40px "Space Grotesk", sans-serif'
+      ctx.fillStyle = ink
+      ctx.fillText('3D Product Scrollytelling', rightX, 452)
+
+      ctx.font = '400 24px "Inter", sans-serif'
+      ctx.fillStyle = muted
+      ctx.fillText(
+        lang === 'id'
+          ? 'Presentasi botol parfum kaca refraktif,'
+          : 'Refractive glass vessels, skincare &',
+        rightX,
+        514
+      )
+      ctx.fillText(
+        lang === 'id'
+          ? 'skincare, dan produk komersial F&B.'
+          : 'commercial F&B scroll choreography.',
+        rightX,
+        552
+      )
+
+      ctx.font = '600 20px "JetBrains Mono", monospace'
+      ctx.fillStyle = accent
+      ctx.fillText(
+        lang === 'id' ? 'Tekan D atau putar ke kanan' : 'Press D or look right',
+        rightX,
+        626
+      )
+
+      // Bottom Floating Desktop Shortcut Cue
+      ctx.textAlign = 'center'
+      ctx.font = '600 20px "JetBrains Mono", monospace'
+      ctx.fillStyle = muted
+      ctx.fillText(
+        lang === 'id'
+          ? 'SHORTCUT DESKTOP:  [ A ] MASUK KIRI   ·   [ D ] MASUK KANAN   ·   [ ESC ] KEMBALI'
+          : 'DESKTOP SHORTCUT:  [ A ] ENTER LEFT   ·   [ D ] ENTER RIGHT   ·   [ ESC ] EXIT',
+        cx,
+        762
+      )
+    }
+
+    const tex = new THREE.CanvasTexture(canvas)
+    tex.colorSpace = THREE.SRGBColorSpace
+    tex.anisotropy = 8
+    return tex
+  }, [isLight, lang])
+
+  return (
+    <Float speed={1.1} rotationIntensity={0.02} floatIntensity={0.14}>
+      <mesh position={[0, 0.45, -8.8]}>
+        <planeGeometry args={[9.4, 5.17]} />
+        <meshBasicMaterial
+          map={texture}
+          transparent
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </mesh>
+    </Float>
+  )
+}
+
 export function Pos2InteractiveZone() {
   const theme = usePortfolioStore((s) => s.theme)
+  const lang = usePortfolioStore((s) => s.lang)
+  const activeBranch = usePortfolioStore((s) => s.activeBranch)
   const isLight = theme === 'light'
   const leftProject = useMemo(() => getProjectByGalleryId('pos2-left'), [])
   const rightProject = useMemo(() => getProjectByGalleryId('pos2-right'), [])
@@ -121,6 +308,11 @@ export function Pos2InteractiveZone() {
         <pointLight position={[0, 5.5, -2]} intensity={20} distance={30} color="#FFFFFF" />
         <pointLight position={[-8, 1.2, 0]} intensity={12} distance={22} color="#38BDF8" />
         <pointLight position={[8, 1.2, 0]} intensity={12} distance={22} color="#06B6D4" />
+
+        {/* Frameless Floating Welcome Typography Directly Ahead on Default Arrival View */}
+        {activeBranch === null && (
+          <Pos2FloatingWelcome isLight={isLight} lang={lang} />
+        )}
 
         <mesh position={[0, -2.85, 0]}>
           <cylinderGeometry args={[9.8, 10.4, 0.16, 64]} />

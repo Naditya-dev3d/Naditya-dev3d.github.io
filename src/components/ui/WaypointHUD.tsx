@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   Compass,
   MoveHorizontal,
-  RotateCcw,
   SlidersHorizontal,
 } from 'lucide-react'
 import {
@@ -43,9 +42,6 @@ export function WaypointHUD() {
     isLoaded &&
     !modalActive &&
     (activeBranch !== null || currentPos === 1 || currentPos === 4)
-
-  const showPos5LoopCue =
-    isLoaded && !modalActive && activeBranch === null && currentPos === 5
 
   // Continuous smooth luminous portal transition veil when returning from Pos 5 -> Pos 0
   const portalVeilOpacity =
@@ -217,136 +213,6 @@ export function WaypointHUD() {
         )}
       </AnimatePresence>
 
-      {/* POS 02, POS 03 & POS 05 JUNCTION DIRECTION SELECTOR HUD */}
-      <AnimatePresence>
-        {isLoaded &&
-          !modalActive &&
-          activeBranch === null &&
-          (currentPos === 2 || currentPos === 3 || currentPos === 5) && (
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              transition={{ duration: 0.25 }}
-              className="pointer-events-auto absolute inset-x-0 bottom-16 flex flex-col items-center px-3 sm:bottom-14"
-            >
-              <div className="hud-glass flex flex-col items-center gap-2 rounded-2xl px-4 py-3 text-center">
-                <span
-                  className={`font-mono text-[10px] font-semibold tracking-[0.18em] uppercase ${
-                    isLight ? 'text-sky-700' : 'text-cyan-400'
-                  }`}
-                >
-                  {currentPos === 2
-                    ? lang === 'id'
-                      ? 'POS 02 • Pilih Cabang (90° Kiri / Kanan)'
-                      : 'POS 02 • Choose Branch (90° Left / Right)'
-                    : currentPos === 3
-                      ? lang === 'id'
-                        ? 'POS 03 • Pilih Tema Spatial (Kiri / Depan / Kanan)'
-                        : 'POS 03 • Choose Spatial Theme (Left / Ahead / Right)'
-                      : lang === 'id'
-                        ? 'POS 05 • Pilih Tujuan (Tech Stack atau Paket Layanan)'
-                        : 'POS 05 • Choose View (Core Tech Stack or Service Packages)'}
-                </span>
-
-                <div className="flex flex-wrap items-center justify-center gap-2">
-                  {currentPos === 2 && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => usePortfolioStore.getState().enterBranch('pos2-left')}
-                        className={`cursor-pointer rounded-xl border px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
-                          isLight
-                            ? 'border-sky-300 bg-white text-sky-800 hover:bg-sky-600 hover:text-white'
-                            : 'border-cyan-500/35 bg-white/[0.04] text-cyan-300 hover:bg-cyan-400 hover:text-slate-950'
-                        }`}
-                      >
-                        ← {lang === 'id' ? 'Kiri 90°: Fintech' : 'Left 90°: Fintech'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => usePortfolioStore.getState().enterBranch('pos2-right')}
-                        className={`cursor-pointer rounded-xl border px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
-                          isLight
-                            ? 'border-sky-300 bg-white text-sky-800 hover:bg-sky-600 hover:text-white'
-                            : 'border-cyan-500/35 bg-white/[0.04] text-cyan-300 hover:bg-cyan-400 hover:text-slate-950'
-                        }`}
-                      >
-                        {lang === 'id' ? 'Kanan 90°: Scrollytelling' : 'Right 90°: Scrollytelling'} →
-                      </button>
-                    </>
-                  )}
-                  {currentPos === 3 && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => usePortfolioStore.getState().enterBranch('pos3-sanctuary')}
-                        className={`cursor-pointer rounded-xl border px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
-                          isLight
-                            ? 'border-sky-300 bg-white text-sky-800 hover:bg-sky-600 hover:text-white'
-                            : 'border-cyan-500/35 bg-white/[0.04] text-cyan-300 hover:bg-cyan-400 hover:text-slate-950'
-                        }`}
-                      >
-                        ← {lang === 'id' ? 'Kiri 90°: Villa' : 'Left 90°: Sanctuary'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => usePortfolioStore.getState().enterBranch('pos3-neural')}
-                        className={`cursor-pointer rounded-xl border px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
-                          isLight
-                            ? 'border-sky-300 bg-sky-600 text-white hover:bg-sky-700'
-                            : 'border-cyan-400 bg-cyan-400/20 text-cyan-200 hover:bg-cyan-400 hover:text-slate-950'
-                        }`}
-                      >
-                        ↑ {lang === 'id' ? 'Depan: Neural Core' : 'Ahead: Neural Core'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => usePortfolioStore.getState().enterBranch('pos3-game')}
-                        className={`cursor-pointer rounded-xl border px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
-                          isLight
-                            ? 'border-sky-300 bg-white text-sky-800 hover:bg-sky-600 hover:text-white'
-                            : 'border-cyan-500/35 bg-white/[0.04] text-cyan-300 hover:bg-cyan-400 hover:text-slate-950'
-                        }`}
-                      >
-                        {lang === 'id' ? 'Kanan 90°: Game Apps' : 'Right 90°: Game Apps'} →
-                      </button>
-                    </>
-                  )}
-                  {currentPos === 5 && (
-                    <>
-                      <button
-                        id="pos5-choice-tech"
-                        type="button"
-                        onClick={() => usePortfolioStore.getState().enterBranch('pos5-tech')}
-                        className={`cursor-pointer rounded-xl border px-3.5 py-1.5 font-mono text-[11px] font-semibold transition ${
-                          isLight
-                            ? 'border-sky-300 bg-white text-sky-800 hover:bg-sky-600 hover:text-white'
-                            : 'border-cyan-500/35 bg-white/[0.04] text-cyan-300 hover:bg-cyan-400 hover:text-slate-950'
-                        }`}
-                      >
-                        ← {lang === 'id' ? 'Core Tech Stack' : 'Core Tech Stack'}
-                      </button>
-                      <button
-                        id="pos5-choice-services"
-                        type="button"
-                        onClick={() => usePortfolioStore.getState().enterBranch('pos5-services')}
-                        className={`cursor-pointer rounded-xl border px-3.5 py-1.5 font-mono text-[11px] font-semibold transition ${
-                          isLight
-                            ? 'border-sky-300 bg-sky-600 text-white hover:bg-sky-700'
-                            : 'border-cyan-400 bg-cyan-400/20 text-cyan-200 hover:bg-cyan-400 hover:text-slate-950'
-                        }`}
-                      >
-                        {lang === 'id' ? 'Service Packages' : 'Service Packages'} →
-                      </button>
-                    </>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          )}
-      </AnimatePresence>
-
       {/* 360° GALLERY DRAG HINT + MOUSE SENSITIVITY SLIDER */}
       <AnimatePresence>
         {showGalleryControls && (
@@ -354,31 +220,28 @@ export function WaypointHUD() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
-            className="pointer-events-auto absolute bottom-16 left-1/2 flex -translate-x-1/2 flex-wrap items-center justify-center gap-2 px-3 sm:bottom-6 sm:left-6 sm:translate-x-0"
+            className="pointer-events-auto absolute bottom-16 left-1/2 flex -translate-x-1/2 flex-wrap items-center justify-center gap-2 px-3 sm:bottom-5 sm:left-6 sm:translate-x-0"
           >
-            <div className="hud-glass inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[10px] tracking-[0.1em] whitespace-nowrap uppercase">
+            <div className="hud-glass inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-[10px] tracking-[0.08em] whitespace-nowrap uppercase">
               <MoveHorizontal
-                className={`h-3.5 w-3.5 ${
+                className={`h-3 w-3 ${
                   isLight ? 'text-sky-600' : 'text-cyan-400'
                 }`}
               />
               <span>
                 {lang === 'id'
-                  ? 'Geser untuk Putar 360°'
-                  : 'Drag to Rotate 360°'}
+                  ? 'Geser 360°'
+                  : 'Drag 360°'}
               </span>
             </div>
 
             {/* Compact Mouse Sensitivity Slider */}
-            <div className="hud-glass inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[10px]">
+            <div className="hud-glass inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-[10px]">
               <SlidersHorizontal
                 className={`h-3 w-3 ${
                   isLight ? 'text-sky-600' : 'text-cyan-400'
                 }`}
               />
-              <span className={isLight ? 'text-slate-600' : 'text-slate-400'}>
-                {lang === 'id' ? 'Sens:' : 'Sens:'}
-              </span>
               <input
                 id="look-sensitivity-slider"
                 type="range"
@@ -388,39 +251,14 @@ export function WaypointHUD() {
                 value={lookSensitivity}
                 onChange={(e) => setLookSensitivity(parseFloat(e.target.value))}
                 aria-label="360 degree mouse drag sensitivity"
-                className="h-1 w-20 cursor-pointer accent-sky-600"
+                className="h-1 w-18 cursor-pointer accent-sky-600"
               />
               <span
-                className={`w-7 text-right font-semibold ${
+                className={`w-6 text-right font-semibold ${
                   isLight ? 'text-sky-700' : 'text-cyan-300'
                 }`}
               >
                 {lookSensitivity.toFixed(1)}×
-              </span>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* POS 05 INFINITE LOOP CUE */}
-      <AnimatePresence>
-        {showPos5LoopCue && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
-            className="pointer-events-none absolute bottom-16 left-1/2 -translate-x-1/2 sm:bottom-6 sm:left-6 sm:translate-x-0"
-          >
-            <div
-              className={`hud-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[10px] tracking-[0.12em] whitespace-nowrap uppercase ${
-                isLight ? 'text-sky-700' : 'text-cyan-300'
-              }`}
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span>
-                {lang === 'id'
-                  ? 'Scroll Lanjut → Infinite Loop ke Pos 00'
-                  : 'Scroll Down to Infinite Loop → Pos 00'}
               </span>
             </div>
           </motion.div>
