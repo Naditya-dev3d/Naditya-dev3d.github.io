@@ -595,18 +595,18 @@ export function Pos5TechOfferZone() {
 
   return (
     <group>
-      {/* POS 5 JUNCTION: CLEAN TWO-PORTAL FORK (NO CRAMPED SIDE-BY-SIDE PANELS!) */}
-      <group position={[18, 6.0, -96]} rotation={[0, Math.PI, 0]}>
+      {/* POS 5 JUNCTION (34, 10.0, -152) — WEIGHTLESS FLOATING */}
+      <group position={[34, 10.0, -152]} rotation={[0, Math.PI, 0]}>
         <pointLight
           position={[0, 5.2, 0]}
           intensity={isLight ? 22 : 16}
-          distance={30}
+          distance={34}
           color="#FFFFFF"
         />
         <pointLight
           position={[0, -1.8, 0]}
           intensity={10}
-          distance={20}
+          distance={22}
           color="#38BDF8"
         />
 
@@ -622,17 +622,8 @@ export function Pos5TechOfferZone() {
           </mesh>
         )}
 
-        <mesh position={[0, -2.9, 0]}>
-          <cylinderGeometry args={[9.4, 10.0, 0.14, 64]} />
-          <meshStandardMaterial
-            color={isLight ? '#FFFFFF' : '#101A2B'}
-            metalness={isLight ? 0.2 : 0.84}
-            roughness={isLight ? 0.25 : 0.28}
-          />
-        </mesh>
-
         {/* Return Transit Halo Ring leading Infinite Loop back to Pos 0 */}
-        <mesh ref={archRingRef} position={[0, 0.3, -11.2]}>
+        <mesh ref={archRingRef} position={[0, 0.3, -12.5]}>
           <torusGeometry args={[3.8, 0.036, 16, 96]} />
           <meshStandardMaterial
             color={isLight ? '#06B6D4' : '#22D3EE'}
@@ -668,23 +659,15 @@ export function Pos5TechOfferZone() {
         </>
       )}
 
-      {/* CHAMBER 05A: FRAMELESS 360° CORE TECH STACK (SEALED UNTIL ENTERED) */}
+      {/* CHAMBER 05A: FRAMELESS 360° CORE TECH STACK (WEIGHTLESS) */}
       {activeBranch === 'pos5-tech' && (
         <group position={techBranch.center}>
           <pointLight
             position={[0, 5.5, 0]}
             intensity={isLight ? 22 : 16}
-            distance={30}
+            distance={34}
             color="#FFFFFF"
           />
-          <mesh position={[0, -2.95, 0]} rotation={[Math.PI / 2, 0, 0]}>
-            <torusGeometry args={[8.8, 0.025, 12, 96]} />
-            <meshStandardMaterial
-              color={isLight ? '#0284C7' : '#22D3EE'}
-              emissive={isLight ? '#06B6D4' : '#22D3EE'}
-              emissiveIntensity={0.6}
-            />
-          </mesh>
           {techBlocks.map((block) => (
             <FloatingTextBlock
               key={block.key}
@@ -692,29 +675,21 @@ export function Pos5TechOfferZone() {
               position={block.position}
               rotationY={block.rotationY}
               phase={block.phase}
-              size={[4.6, 3.6]}
+              size={[4.8, 3.8]}
             />
           ))}
         </group>
       )}
 
-      {/* CHAMBER 05B: FRAMELESS 360° SERVICE PACKAGES (SEALED UNTIL ENTERED) */}
+      {/* CHAMBER 05B: FRAMELESS 360° SERVICE PACKAGES (WEIGHTLESS) */}
       {activeBranch === 'pos5-services' && (
         <group position={servicesBranch.center}>
           <pointLight
             position={[0, 5.5, 0]}
             intensity={isLight ? 22 : 16}
-            distance={32}
+            distance={36}
             color="#FFFFFF"
           />
-          <mesh position={[0, -2.95, 0]} rotation={[Math.PI / 2, 0, 0]}>
-            <torusGeometry args={[9.8, 0.025, 12, 96]} />
-            <meshStandardMaterial
-              color={isLight ? '#06B6D4' : '#38BDF8'}
-              emissive={isLight ? '#06B6D4' : '#38BDF8'}
-              emissiveIntensity={0.6}
-            />
-          </mesh>
           {serviceBlocks.map((block) => (
             <FloatingTextBlock
               key={block.key}
@@ -722,7 +697,7 @@ export function Pos5TechOfferZone() {
               position={block.position}
               rotationY={block.rotationY}
               phase={block.phase}
-              size={[4.6, 4.1]}
+              size={[4.8, 4.3]}
             />
           ))}
         </group>

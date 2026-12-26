@@ -198,9 +198,9 @@ function Pos3FloatingWelcome({
   }, [isLight, lang])
 
   return (
-    <Float speed={1.0} rotationIntensity={0.015} floatIntensity={0.12}>
-      <mesh position={[0, 3.45, -9.2]} raycast={() => null}>
-        <planeGeometry args={[10.2, 2.93]} />
+    <Float speed={1.0} rotationIntensity={0.015} floatIntensity={0.1}>
+      <mesh position={[0, 4.45, -10.5]} raycast={() => null}>
+        <planeGeometry args={[10.8, 3.1]} />
         <meshBasicMaterial
           map={texture}
           transparent
@@ -244,20 +244,12 @@ export function Pos3SpatialZone() {
 
   return (
     <group>
-      {/* GRAND LEVEL 3 SPATIAL WEB ATRIUM (-24, 27.0, -82) */}
-      <group position={[-24, 27.0, -82]}>
-        <pointLight position={[0, 6.5, -2]} intensity={22} distance={36} color="#FFFFFF" />
+      {/* GRAND LEVEL 3 SPATIAL WEB ATRIUM (-42, 46.0, -148) — WEIGHTLESS FLOATING */}
+      <group position={[-42, 46.0, -148]}>
+        <pointLight position={[0, 6.5, -2]} intensity={22} distance={40} color="#FFFFFF" />
         {activeBranch === null && (
           <Pos3FloatingWelcome isLight={isLight} lang={lang} />
         )}
-        <mesh position={[0, -2.9, 0]}>
-          <cylinderGeometry args={[11.2, 11.8, 0.16, 64]} />
-          <meshStandardMaterial
-            color={isLight ? '#FFFFFF' : '#101C2E'}
-            metalness={isLight ? 0.2 : 0.84}
-            roughness={isLight ? 0.28 : 0.28}
-          />
-        </mesh>
       </group>
 
       {activeBranch === null && (
@@ -267,6 +259,7 @@ export function Pos3SpatialZone() {
             parentPos={3}
             position={sanctuaryBranch.portalPosition}
             rotationY={sanctuaryBranch.portalRotationY}
+            scale={1.12}
             badge="TEMA 01 • 90° KIRI"
             title="Sanctuary Architecture"
             subtitle="Tur Vila 3D & Transisi Siang-Malam Real-Time"
@@ -276,6 +269,7 @@ export function Pos3SpatialZone() {
             parentPos={3}
             position={neuralBranch.portalPosition}
             rotationY={neuralBranch.portalRotationY}
+            scale={1.12}
             badge="TEMA 02 • DEPAN (0°)"
             title="Neural Core / Brutalist"
             subtitle="Lorong Pameran Teknologi, Game & Industrial"
@@ -285,6 +279,7 @@ export function Pos3SpatialZone() {
             parentPos={3}
             position={gameBranch.portalPosition}
             rotationY={gameBranch.portalRotationY}
+            scale={1.12}
             badge="TEMA 03 • 90° KANAN"
             title="Game Apps"
             subtitle="Simulasi Interaktif & Catur 3D Langsung di Browser"
@@ -292,17 +287,9 @@ export function Pos3SpatialZone() {
         </>
       )}
 
-      {/* THEME 1 CHAMBER (SEALED UNTIL ENTERED) */}
+      {/* THEME 1 CHAMBER (SEALED UNTIL ENTERED — WEIGHTLESS) */}
       {activeBranch === 'pos3-sanctuary' && (
         <group position={sanctuaryBranch.center}>
-          <mesh position={[0, -2.85, 0]}>
-            <cylinderGeometry args={[10.8, 11.4, 0.14, 64]} />
-            <meshStandardMaterial
-              color={isLight ? '#F8FAFC' : '#0F1A2B'}
-              metalness={isLight ? 0.2 : 0.78}
-              roughness={isLight ? 0.3 : 0.32}
-            />
-          </mesh>
           <SanctuaryVillaSculpture isLight={isLight} />
           {sanctuaryPlacements.map((placement) => (
             <FloatingCard360
@@ -314,18 +301,10 @@ export function Pos3SpatialZone() {
         </group>
       )}
 
-      {/* THEME 2 CHAMBER (SEALED UNTIL ENTERED) */}
+      {/* THEME 2 CHAMBER (SEALED UNTIL ENTERED — WEIGHTLESS) */}
       {activeBranch === 'pos3-neural' && (
         <group position={neuralBranch.center}>
-          <pointLight position={[0, 5.0, 0]} intensity={22} distance={28} color="#F0F9FF" />
-          <mesh position={[0, -2.85, 0]}>
-            <cylinderGeometry args={[10.8, 11.4, 0.14, 64]} />
-            <meshStandardMaterial
-              color={isLight ? '#F0F9FF' : '#0C1626'}
-              metalness={isLight ? 0.2 : 0.85}
-              roughness={isLight ? 0.28 : 0.3}
-            />
-          </mesh>
+          <pointLight position={[0, 5.0, 0]} intensity={22} distance={32} color="#F0F9FF" />
           <BrutalistMonolithSculpture isLight={isLight} />
           {neuralPlacements.map((placement) => (
             <FloatingCard360
@@ -337,19 +316,11 @@ export function Pos3SpatialZone() {
         </group>
       )}
 
-      {/* THEME 3 CHAMBER (SEALED UNTIL ENTERED) */}
+      {/* THEME 3 CHAMBER (SEALED UNTIL ENTERED — WEIGHTLESS) */}
       {activeBranch === 'pos3-game' && (
         <group position={gameBranch.center}>
-          <pointLight position={[0, 5.0, 0]} intensity={22} distance={28} color="#FFFFFF" />
-          <pointLight position={[0, -1.5, 0]} intensity={10} distance={20} color="#06B6D4" />
-          <mesh position={[0, -2.85, 0]}>
-            <cylinderGeometry args={[10.8, 11.4, 0.14, 64]} />
-            <meshStandardMaterial
-              color={isLight ? '#F8FAFC' : '#0F1A2C'}
-              metalness={isLight ? 0.2 : 0.86}
-              roughness={isLight ? 0.28 : 0.26}
-            />
-          </mesh>
+          <pointLight position={[0, 5.0, 0]} intensity={22} distance={32} color="#FFFFFF" />
+          <pointLight position={[0, -1.5, 0]} intensity={10} distance={22} color="#06B6D4" />
           <GameArenaSculpture isLight={isLight} />
           {gamePlacements.map((placement) => (
             <FloatingCard360

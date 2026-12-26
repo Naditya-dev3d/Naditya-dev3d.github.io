@@ -10,10 +10,12 @@ export function Navbar() {
   const activeBranch = usePortfolioStore((s) => s.activeBranch)
   const theme = usePortfolioStore((s) => s.theme)
   const lang = usePortfolioStore((s) => s.lang)
+  const enable360 = usePortfolioStore((s) => s.enable360)
   const jumpToPos = usePortfolioStore((s) => s.jumpToPos)
   const setServicesModalOpen = usePortfolioStore((s) => s.setServicesModalOpen)
   const toggleTheme = usePortfolioStore((s) => s.toggleTheme)
   const toggleLang = usePortfolioStore((s) => s.toggleLang)
+  const toggle360 = usePortfolioStore((s) => s.toggle360)
 
   const isLight = theme === 'light'
   const activeWaypoint = WAYPOINTS[currentPos]
@@ -76,8 +78,36 @@ export function Navbar() {
           </span>
         </div>
 
-        {/* Right: Ultra-Compact [EN/ID] + [Light/Dark] + [Freelance Services] */}
+        {/* Right: Ultra-Compact [360°] + [EN/ID] + [Light/Dark] + [Freelance Services] */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          {/* Compact 360° Free-Look Toggle */}
+          <button
+            id="nav-360-toggle-btn"
+            type="button"
+            onClick={toggle360}
+            title={
+              enable360
+                ? lang === 'id'
+                  ? 'Nonaktifkan Rotasi 360°'
+                  : 'Disable 360° Look'
+                : lang === 'id'
+                  ? 'Aktifkan Rotasi 360°'
+                  : 'Enable 360° Look'
+            }
+            aria-label="Toggle 360 degree camera rotation"
+            className={`inline-flex h-7 cursor-pointer items-center justify-center rounded-full border px-2 font-mono text-[10px] font-semibold tracking-wider transition sm:h-7.5 sm:px-2.5 ${
+              enable360
+                ? isLight
+                  ? 'border-sky-300 bg-sky-50 text-sky-700 hover:bg-sky-100'
+                  : 'border-cyan-400/50 bg-cyan-400/15 text-cyan-300 hover:bg-cyan-400/25'
+                : isLight
+                  ? 'border-slate-200 bg-slate-100 text-slate-400 line-through hover:text-slate-600'
+                  : 'border-white/10 bg-white/[0.03] text-slate-500 line-through hover:text-slate-300'
+            }`}
+          >
+            360°
+          </button>
+
           {/* Compact Single-Pill Language Toggle (EN <-> ID) */}
           <button
             id="nav-lang-toggle-btn"

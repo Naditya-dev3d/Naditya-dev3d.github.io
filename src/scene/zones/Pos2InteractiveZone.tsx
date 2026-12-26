@@ -303,25 +303,16 @@ export function Pos2InteractiveZone() {
 
   return (
     <group>
-      {/* GRAND LEVEL 2 JUNCTION (-24, 13.5, -52) */}
-      <group position={[-24, 13.5, -52]}>
-        <pointLight position={[0, 5.5, -2]} intensity={20} distance={30} color="#FFFFFF" />
-        <pointLight position={[-8, 1.2, 0]} intensity={12} distance={22} color="#38BDF8" />
-        <pointLight position={[8, 1.2, 0]} intensity={12} distance={22} color="#06B6D4" />
+      {/* GRAND LEVEL 2 JUNCTION (-42, 22.0, -96) — WEIGHTLESS FLOATING */}
+      <group position={[-42, 22.0, -96]}>
+        <pointLight position={[0, 5.5, -2]} intensity={20} distance={34} color="#FFFFFF" />
+        <pointLight position={[-8, 1.2, 0]} intensity={12} distance={24} color="#38BDF8" />
+        <pointLight position={[8, 1.2, 0]} intensity={12} distance={24} color="#06B6D4" />
 
         {/* Frameless Floating Welcome Typography Directly Ahead on Default Arrival View */}
         {activeBranch === null && (
           <Pos2FloatingWelcome isLight={isLight} lang={lang} />
         )}
-
-        <mesh position={[0, -2.85, 0]}>
-          <cylinderGeometry args={[9.8, 10.4, 0.16, 64]} />
-          <meshStandardMaterial
-            color={isLight ? '#FFFFFF' : '#101C2E'}
-            metalness={isLight ? 0.2 : 0.82}
-            roughness={isLight ? 0.25 : 0.3}
-          />
-        </mesh>
       </group>
 
       {activeBranch === null && (
@@ -347,19 +338,11 @@ export function Pos2InteractiveZone() {
         </>
       )}
 
-      {/* LEFT BRANCH 360° CHAMBER (SEALED UNTIL ENTERED) */}
+      {/* LEFT BRANCH 360° CHAMBER (SEALED UNTIL ENTERED — WEIGHTLESS) */}
       {activeBranch === 'pos2-left' && (
         <group position={leftBranch.center}>
-          <pointLight position={[0, 5.0, 0]} intensity={22} distance={28} color="#FFFFFF" />
-          <pointLight position={[0, -1.5, 0]} intensity={10} distance={20} color="#0284C7" />
-          <mesh position={[0, -2.85, 0]}>
-            <cylinderGeometry args={[10.8, 11.4, 0.14, 64]} />
-            <meshStandardMaterial
-              color={isLight ? '#F8FAFC' : '#0F1A2C'}
-              metalness={isLight ? 0.2 : 0.84}
-              roughness={isLight ? 0.28 : 0.28}
-            />
-          </mesh>
+          <pointLight position={[0, 5.0, 0]} intensity={22} distance={32} color="#FFFFFF" />
+          <pointLight position={[0, -1.5, 0]} intensity={10} distance={22} color="#0284C7" />
           <LuxuryMetallicCardSculpture isLight={isLight} />
           {leftPlacements.map((placement) => (
             <FloatingCard360
@@ -371,19 +354,11 @@ export function Pos2InteractiveZone() {
         </group>
       )}
 
-      {/* RIGHT BRANCH 360° CHAMBER (SEALED UNTIL ENTERED) */}
+      {/* RIGHT BRANCH 360° CHAMBER (SEALED UNTIL ENTERED — WEIGHTLESS) */}
       {activeBranch === 'pos2-right' && (
         <group position={rightBranch.center}>
-          <pointLight position={[0, 5.0, 0]} intensity={22} distance={28} color="#F0F9FF" />
-          <pointLight position={[0, -1.5, 0]} intensity={10} distance={20} color="#06B6D4" />
-          <mesh position={[0, -2.85, 0]}>
-            <cylinderGeometry args={[10.8, 11.4, 0.14, 64]} />
-            <meshStandardMaterial
-              color={isLight ? '#F0F9FF' : '#0D1C2B'}
-              metalness={isLight ? 0.2 : 0.82}
-              roughness={isLight ? 0.28 : 0.28}
-            />
-          </mesh>
+          <pointLight position={[0, 5.0, 0]} intensity={22} distance={32} color="#F0F9FF" />
+          <pointLight position={[0, -1.5, 0]} intensity={10} distance={22} color="#06B6D4" />
           <PerfumeVesselSculpture isLight={isLight} />
           {rightPlacements.map((placement) => (
             <FloatingCard360

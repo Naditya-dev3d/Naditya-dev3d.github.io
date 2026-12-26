@@ -6,11 +6,11 @@ import { usePortfolioStore } from '../store/usePortfolioStore'
 
 export const ZONE_ANCHORS = {
   pos0: new THREE.Vector3(0, 1.6, 0),
-  pos1: new THREE.Vector3(0, 1.6, -28),
-  pos2: new THREE.Vector3(-24, 13.5, -52),
-  pos3: new THREE.Vector3(-24, 27.0, -82),
-  pos4: new THREE.Vector3(-24, 10.5, -138),
-  pos5: new THREE.Vector3(18, 6.0, -96),
+  pos1: new THREE.Vector3(0, 1.6, -54),
+  pos2: new THREE.Vector3(-42, 22.0, -96),
+  pos3: new THREE.Vector3(-42, 46.0, -148),
+  pos4: new THREE.Vector3(-42, 18.0, -228),
+  pos5: new THREE.Vector3(34, 10.0, -152),
 } as const
 
 export interface BranchChamberConfig {
@@ -23,64 +23,64 @@ export interface BranchChamberConfig {
 }
 
 export const BRANCH_CHAMBERS: Record<BranchId, BranchChamberConfig> = {
-  // POS 2: Dual Branches at exact 90° LEFT and 90° RIGHT of visitor (-24, 13.5, -52) facing -Z
+  // POS 2: Dual Branches at exact 90° LEFT and 90° RIGHT of visitor (-42, 22.0, -96) facing -Z
   'pos2-left': {
     id: 'pos2-left',
     parentPos: 2,
-    portalPosition: [-33.5, 13.5, -52],
+    portalPosition: [-54, 22.0, -96],
     portalRotationY: Math.PI / 2,
-    center: [-48, 13.5, -52],
+    center: [-76, 22.0, -96],
     initialYaw: Math.PI / 2,
   },
   'pos2-right': {
     id: 'pos2-right',
     parentPos: 2,
-    portalPosition: [-14.5, 13.5, -52],
+    portalPosition: [-30, 22.0, -96],
     portalRotationY: -Math.PI / 2,
-    center: [0, 13.5, -52],
+    center: [-8, 22.0, -96],
     initialYaw: -Math.PI / 2,
   },
-  // POS 3: Triple Spatial Themes at -90° LEFT, 0° STRAIGHT AHEAD, and +90° RIGHT of visitor (-24, 27.0, -82) facing -Z
+  // POS 3: Triple Spatial Themes at -90° LEFT, 0° STRAIGHT AHEAD, and +90° RIGHT of visitor (-42, 46.0, -148) facing -Z
   'pos3-sanctuary': {
     id: 'pos3-sanctuary',
     parentPos: 3,
-    portalPosition: [-34.5, 27.0, -82],
+    portalPosition: [-55, 46.0, -148],
     portalRotationY: Math.PI / 2,
-    center: [-49, 27.0, -82],
+    center: [-78, 46.0, -148],
     initialYaw: Math.PI / 2,
   },
   'pos3-neural': {
     id: 'pos3-neural',
     parentPos: 3,
-    portalPosition: [-24.0, 27.0, -93.0],
+    portalPosition: [-42, 46.0, -161],
     portalRotationY: 0,
-    center: [-24, 27.0, -108],
+    center: [-42, 46.0, -184],
     initialYaw: 0,
   },
   'pos3-game': {
     id: 'pos3-game',
     parentPos: 3,
-    portalPosition: [-13.5, 27.0, -82],
+    portalPosition: [-29, 46.0, -148],
     portalRotationY: -Math.PI / 2,
-    center: [1, 27.0, -82],
+    center: [-6, 46.0, -148],
     initialYaw: -Math.PI / 2,
   },
-  // POS 5: Camera sits at (18, 6.0, -96) facing +Z (yaw = PI)
+  // POS 5: Camera sits at (34, 10.0, -152) facing +Z (yaw = PI)
   // Visitor's LEFT is +X; Visitor's RIGHT is -X
   'pos5-tech': {
     id: 'pos5-tech',
     parentPos: 5,
-    portalPosition: [27.8, 6.0, -94],
+    portalPosition: [46, 10.0, -150],
     portalRotationY: -Math.PI / 2,
-    center: [42, 6.0, -94],
+    center: [68, 10.0, -150],
     initialYaw: -Math.PI / 2,
   },
   'pos5-services': {
     id: 'pos5-services',
     parentPos: 5,
-    portalPosition: [8.2, 6.0, -94],
+    portalPosition: [22, 10.0, -150],
     portalRotationY: Math.PI / 2,
-    center: [-6, 6.0, -94],
+    center: [0, 10.0, -150],
     initialYaw: Math.PI / 2,
   },
 }
@@ -88,40 +88,40 @@ export const BRANCH_CHAMBERS: Record<BranchId, BranchChamberConfig> = {
 // Segment 1 (Pos 1 -> Pos 2): Rises HIGH vertically first, then sweeps decisively LEFT (-X)
 const CURVE_1_TO_2 = new THREE.CubicBezierCurve3(
   ZONE_ANCHORS.pos1.clone(),
-  new THREE.Vector3(0, 12.0, -34),
-  new THREE.Vector3(-18, 13.5, -40),
+  new THREE.Vector3(0, 20.0, -64),
+  new THREE.Vector3(-32, 22.0, -76),
   ZONE_ANCHORS.pos2.clone()
 )
 
 // Segment 2 (Pos 2 -> Pos 3): Sharp vertical CLIMB straight UP first, then sharp surge FORWARD (-Z)
 const CURVE_2_TO_3 = new THREE.CubicBezierCurve3(
   ZONE_ANCHORS.pos2.clone(),
-  new THREE.Vector3(-24, 26.8, -54),
-  new THREE.Vector3(-24, 27.0, -68),
+  new THREE.Vector3(-42, 45.5, -100),
+  new THREE.Vector3(-42, 46.0, -124),
   ZONE_ANCHORS.pos3.clone()
 )
 
-// Segment 3 (Pos 3 -> Pos 4): Clear Level 3 edge FIRST (stays at Y=27 through Z=-124), THEN descends smoothly in open air!
+// Segment 3 (Pos 3 -> Pos 4): Clear Level 3 forward in open sky, THEN glide smoothly down to Pos 4
 const CURVE_3_TO_4 = new THREE.CubicBezierCurve3(
   ZONE_ANCHORS.pos3.clone(),
-  new THREE.Vector3(-24, 27.8, -118),
-  new THREE.Vector3(-24, 20.5, -134),
+  new THREE.Vector3(-42, 46.5, -196),
+  new THREE.Vector3(-42, 32.0, -220),
   ZONE_ANCHORS.pos4.clone()
 )
 
-// Segment 4 (Pos 4 -> Pos 5): Back up along +Z in open air then sweep right & rotate 180° to face +Z
+// Segment 4 (Pos 4 -> Pos 5): Glide up along +Z in open sky then sweep right & rotate 180° to face +Z
 const CURVE_4_TO_5 = new THREE.CubicBezierCurve3(
   ZONE_ANCHORS.pos4.clone(),
-  new THREE.Vector3(-24, 10.5, -120),
-  new THREE.Vector3(10, 6.2, -122),
+  new THREE.Vector3(-42, 18.0, -198),
+  new THREE.Vector3(20, 11.0, -194),
   ZONE_ANCHORS.pos5.clone()
 )
 
-// Segment 5 (Pos 5 -> Pos 0): Wide, open-air portal return sweep cleanly bypassing all zones with zero collision
+// Segment 5 (Pos 5 -> Pos 0): Wide, open-air portal return sweep cleanly bypassing all zones
 const CURVE_5_TO_0 = new THREE.CubicBezierCurve3(
   ZONE_ANCHORS.pos5.clone(),
-  new THREE.Vector3(48, 12.0, -58),
-  new THREE.Vector3(24, 6.5, 22),
+  new THREE.Vector3(76, 18.0, -86),
+  new THREE.Vector3(36, 9.0, 28),
   ZONE_ANCHORS.pos0.clone()
 )
 
@@ -158,7 +158,7 @@ function sampleMainPath(
 
   if (seg === 0) {
     // POS 0 -> POS 1: STRICT PURE STRAIGHT -Z (X === 0, Y === 1.6)
-    outPos.set(0, 1.6, THREE.MathUtils.lerp(0, -28, eased))
+    outPos.set(0, 1.6, THREE.MathUtils.lerp(0, -54, eased))
     outQuat.copy(QUAT_NEG_Z)
   } else if (seg === 1) {
     // POS 1 -> POS 2: High vertical rise + sweeping curve left
@@ -261,7 +261,9 @@ export function CameraRig() {
 
       const st = usePortfolioStore.getState()
       if (st.activeBranch) {
-        branchYawRef.current -= e.deltaY * 0.0022 * st.lookSensitivity
+        if (st.enable360) {
+          branchYawRef.current -= e.deltaY * 0.0022 * st.lookSensitivity
+        }
         return
       }
 
@@ -274,13 +276,14 @@ export function CameraRig() {
       pointerNormRef.current.y = -(e.clientY / window.innerHeight) * 2 + 1
 
       if (!isDraggingRef.current || isInteractionBlocked()) return
+      const st = usePortfolioStore.getState()
+      if (!st.enable360) return
       recenterPendingRef.current = false
       const dx = e.clientX - lastDragRef.current.x
       const dy = e.clientY - lastDragRef.current.y
       lastDragRef.current.x = e.clientX
       lastDragRef.current.y = e.clientY
 
-      const st = usePortfolioStore.getState()
       const sens = st.lookSensitivity
       if (st.activeBranch) {
         branchYawRef.current += dx * 0.0055 * sens
@@ -316,7 +319,6 @@ export function CameraRig() {
     const onTouchMove = (e: TouchEvent) => {
       if (isInteractionBlocked() || e.touches.length === 0) return
       if (e.target !== dom) return
-      recenterPendingRef.current = false
       const dx = e.touches[0].clientX - touchStartRef.current.x
       const dy = e.touches[0].clientY - touchStartRef.current.y
       touchStartRef.current.x = e.touches[0].clientX
@@ -325,6 +327,7 @@ export function CameraRig() {
       const st = usePortfolioStore.getState()
       const sens = st.lookSensitivity
       if (st.activeBranch) {
+        if (!st.enable360) return
         branchYawRef.current += dx * 0.0065 * sens
         branchPitchRef.current = THREE.MathUtils.clamp(
           branchPitchRef.current + dy * 0.0035 * sens,
@@ -333,7 +336,10 @@ export function CameraRig() {
         )
       } else {
         rawScrollRef.current -= dy * 0.0012
-        freeLookYawRef.current += dx * 0.0045 * sens
+        if (st.enable360) {
+          recenterPendingRef.current = false
+          freeLookYawRef.current += dx * 0.0045 * sens
+        }
       }
     }
 

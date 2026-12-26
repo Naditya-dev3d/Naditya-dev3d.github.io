@@ -85,6 +85,7 @@ interface PortfolioState {
   theme: ThemeMode
   lang: LangMode
   lookSensitivity: number
+  enable360: boolean
   jumpRequest: { pos: WaypointPos; nonce: number } | null
 
   setScrollTelemetry: (progress: number, pos: WaypointPos) => void
@@ -97,6 +98,7 @@ interface PortfolioState {
   setLoaded: (loaded: boolean) => void
   toggleTheme: () => void
   toggleLang: () => void
+  toggle360: () => void
   setLookSensitivity: (val: number) => void
 }
 
@@ -123,6 +125,7 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
   theme: getInitialTheme(),
   lang: getInitialLang(),
   lookSensitivity: 1.0,
+  enable360: true,
   jumpRequest: null,
 
   setScrollTelemetry: (progress, pos) =>
@@ -192,6 +195,11 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
       }
       return { lang: next }
     }),
+
+  toggle360: () =>
+    set((state) => ({
+      enable360: !state.enable360,
+    })),
 
   setLookSensitivity: (val) =>
     set({ lookSensitivity: Math.max(0.3, Math.min(2.5, val)) }),

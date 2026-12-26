@@ -89,7 +89,7 @@ export function Experience() {
       <CanvasErrorBoundary>
         <Canvas
           dpr={[1, 2]}
-          camera={{ position: [0, 1.6, 0], fov: 50, near: 0.1, far: 300 }}
+          camera={{ position: [0, 1.6, 0], fov: 50, near: 0.1, far: 520 }}
           gl={{
             antialias: true,
             alpha: false,
@@ -97,11 +97,11 @@ export function Experience() {
             toneMappingExposure: isLight ? 1.06 : 1.0,
           }}
         >
-          {/* Crisp Architectural Studio Mist (Light) / Deep Midnight Void (Dark) */}
-          <color attach="background" args={[isLight ? '#EFF4F9' : '#070B12']} />
+          {/* Crisp Open-Sky Aerial Mist (Light) / Deep Cosmic Void (Dark) */}
+          <color attach="background" args={[isLight ? '#EFF5FB' : '#060A12']} />
           <fogExp2
             attach="fog"
-            args={[isLight ? '#EFF4F9' : '#070B12', isLight ? 0.0105 : 0.0175]}
+            args={[isLight ? '#EFF5FB' : '#060A12', isLight ? 0.0058 : 0.0085]}
           />
 
           {/* High-Key Architectural Studio Lighting Rig */}

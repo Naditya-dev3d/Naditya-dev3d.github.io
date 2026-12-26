@@ -1,6 +1,6 @@
 import { useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { ContactShadows, Float } from '@react-three/drei'
+import { Float } from '@react-three/drei'
 import * as THREE from 'three'
 import { usePortfolioStore } from '../../store/usePortfolioStore'
 
@@ -113,17 +113,6 @@ export function Pos0HeroZone() {
 
   return (
     <group position={[0, 0, -6.8]}>
-      {/* Soft architectural studio shadow directly on porcelain floor */}
-      <ContactShadows
-        position={[anchorX, -1.21, 0]}
-        opacity={isLight ? 0.32 : 0.5}
-        scale={9.5}
-        blur={2.4}
-        far={6.5}
-        resolution={256}
-        color={isLight ? '#64748B' : '#020617'}
-      />
-
       <group ref={rootGroupRef} position={[anchorX, baseY, 0]} scale={sculptureScale}>
         {/* Local studio key & ice-crystal cavity lights */}
         <pointLight
