@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Float } from '@react-three/drei'
 import * as THREE from 'three'
@@ -6,167 +6,176 @@ import { usePortfolioStore } from '../../store/usePortfolioStore'
 
 export function Pos0HeroZone() {
   const rootGroupRef = useRef<THREE.Group>(null)
-  const coreRef = useRef<THREE.Mesh>(null)
-  const ringARef = useRef<THREE.Mesh>(null)
-  const ringBRef = useRef<THREE.Mesh>(null)
-  const ringCRef = useRef<THREE.Mesh>(null)
+  const knotRef = useRef<THREE.Mesh>(null)
+  const innerRef = useRef<THREE.Mesh>(null)
+  const haloARef = useRef<THREE.Mesh>(null)
+  const haloBRef = useRef<THREE.Mesh>(null)
+  const satellitesRef = useRef<THREE.Group>(null)
   const riseRef = useRef(0)
 
   const theme = usePortfolioStore((s) => s.theme)
   const isLight = theme === 'light'
 
-  useFrame((_, delta) => {
-    const dt = Math.min(delta, 0.05)
+  // Minimal floating satellite nodes for organic depth without visual clutter
+  const satelliteOffsets = useMemo(
+    () =>
+      [
+        [3.1, 0.85, -0.4, 0.14],
+        [-3.0, -0.65, 0.35, 0.12],
+        [1.9, -1.55, 0.9, 0.09],
+        [-1.8, 1.5, -0.7, 0.1],
+      ] as [number, number, number, number][],
+    []
+  )
 
-    // Smoothly lift the 3D Hero Centerpiece upward as visitor scrolls forward Pos 0 -> Pos 1
-    // so the camera glides cleanly underneath without ever colliding with the sculpture
+  useFrame((state, rawDelta) => {
+    const dt = Math.min(rawDelta, 0.05)
+    const elapsed = state.clock.getElapsedTime()
+
+    // Smoothly lift centerpiece upward as visitor scrolls Pos 0 -> Pos 1
     const t = usePortfolioStore.getState().scrollProgress
     const distFromHero = Math.min(t, 1 - t)
     const departFactor = THREE.MathUtils.clamp((distFromHero - 0.01) / 0.11, 0, 1)
-    const targetRise = departFactor * 7.8
-    riseRef.current = THREE.MathUtils.damp(riseRef.current, targetRise, 5.5, dt)
+    riseRef.current = THREE.MathUtils.damp(
+      riseRef.current,
+      departFactor * 8.2,
+      5.5,
+      dt
+    )
 
     if (rootGroupRef.current) {
       rootGroupRef.current.position.y = 1.75 + riseRef.current
+      // Gentle responsive sway following pointer for a fluid, modern feel
+      rootGroupRef.current.rotation.y = THREE.MathUtils.lerp(
+        rootGroupRef.current.rotation.y,
+        state.pointer.x * 0.22,
+        Math.min(dt * 3, 0.1)
+      )
+      rootGroupRef.current.rotation.x = THREE.MathUtils.lerp(
+        rootGroupRef.current.rotation.x,
+        -state.pointer.y * 0.14,
+        Math.min(dt * 3, 0.1)
+      )
     }
 
-    if (coreRef.current) {
-      coreRef.current.rotation.y += dt * 0.22
-      coreRef.current.rotation.x += dt * 0.12
+    if (knotRef.current) {
+      knotRef.current.rotation.y += dt * 0.18
+      knotRef.current.rotation.x = Math.sin(elapsed * 0.35) * 0.22
     }
-    if (ringARef.current) {
-      ringARef.current.rotation.z += dt * 0.18
-      ringARef.current.rotation.x += dt * 0.08
+    if (innerRef.current) {
+      innerRef.current.rotation.y -= dt * 0.35
+      innerRef.current.rotation.z += dt * 0.2
+      const breathe = 1 + Math.sin(elapsed * 1.8) * 0.06
+      innerRef.current.scale.setScalar(breathe)
     }
-    if (ringBRef.current) {
-      ringBRef.current.rotation.y -= dt * 0.24
-      ringBRef.current.rotation.z -= dt * 0.1
+    if (haloARef.current) {
+      haloARef.current.rotation.z += dt * 0.12
+      haloARef.current.rotation.x = 1.15 + Math.sin(elapsed * 0.45) * 0.14
     }
-    if (ringCRef.current) {
-      ringCRef.current.rotation.x -= dt * 0.14
-      ringCRef.current.rotation.y += dt * 0.15
+    if (haloBRef.current) {
+      haloBRef.current.rotation.z -= dt * 0.1
+      haloBRef.current.rotation.y = 0.6 + Math.cos(elapsed * 0.4) * 0.14
+    }
+    if (satellitesRef.current) {
+      satellitesRef.current.rotation.y += dt * 0.16
     }
   })
 
   return (
-    <group position={[0, 0, -6.8]}>
-      {/* Static Grand Entrance Monolith Framing Pillars (Wider for Open Grand Feel) */}
-      <mesh position={[-6.8, 2.4, -1.2]}>
-        <boxGeometry args={[0.18, 7.6, 0.5]} />
-        <meshStandardMaterial
-          color={isLight ? '#FFFFFF' : '#162235'}
-          metalness={isLight ? 0.25 : 0.85}
-          roughness={isLight ? 0.22 : 0.28}
-        />
-      </mesh>
-      <mesh position={[6.8, 2.4, -1.2]}>
-        <boxGeometry args={[0.18, 7.6, 0.5]} />
-        <meshStandardMaterial
-          color={isLight ? '#FFFFFF' : '#162235'}
-          metalness={isLight ? 0.25 : 0.85}
-          roughness={isLight ? 0.22 : 0.28}
-        />
-      </mesh>
-
-      {/* Grand Floor Plinth */}
-      <mesh position={[0, -1.16, 0]}>
-        <cylinderGeometry args={[3.2, 3.6, 0.12, 64]} />
-        <meshStandardMaterial
-          color={isLight ? '#FFFFFF' : '#101A2B'}
-          metalness={isLight ? 0.25 : 0.86}
-          roughness={isLight ? 0.22 : 0.25}
-        />
-      </mesh>
-      <mesh position={[0, -1.09, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[3.28, 0.02, 12, 96]} />
-        <meshStandardMaterial
-          color={isLight ? '#06B6D4' : '#22D3EE'}
-          emissive={isLight ? '#06B6D4' : '#22D3EE'}
-          emissiveIntensity={isLight ? 0.65 : 0.9}
-        />
-      </mesh>
-
-      {/* Rising 3D Centerpiece Group */}
+    <group position={[0, 0, -7.2]}>
+      {/* Soft, open studio lighting — zero stiff pillars or heavy plinths */}
       <group ref={rootGroupRef} position={[0, 1.75, 0]}>
         <pointLight
-          position={[0, 4.2, 2.5]}
+          position={[0, 4.5, 3.2]}
           intensity={isLight ? 16 : 14}
           distance={24}
           color="#FFFFFF"
         />
         <pointLight
-          position={[4.5, 0.5, 1.5]}
+          position={[4.8, 0.6, 1.5]}
           intensity={isLight ? 12 : 10}
           distance={20}
           color="#38BDF8"
         />
         <pointLight
-          position={[-4.5, -0.5, -1.5]}
+          position={[-4.8, -0.4, -1.5]}
           intensity={isLight ? 10 : 8}
           distance={18}
           color="#06B6D4"
         />
 
-        <Float speed={1.2} rotationIntensity={0.14} floatIntensity={0.22}>
-          {/* Refractive Crystal Core */}
-          <mesh ref={coreRef}>
-            <octahedronGeometry args={[1.18, 1]} />
+        <Float speed={1.5} rotationIntensity={0.22} floatIntensity={0.34}>
+          {/* Fluid Organic Sculpted Glass TorusKnot */}
+          <mesh ref={knotRef}>
+            <torusKnotGeometry args={[1.28, 0.32, 220, 44, 2, 3]} />
             <meshPhysicalMaterial
               color={isLight ? '#0284C7' : '#BAE6FD'}
-              transmission={isLight ? 0.45 : 0.9}
-              ior={1.52}
-              thickness={1.6}
+              transmission={isLight ? 0.52 : 0.88}
+              ior={1.48}
+              thickness={1.4}
               roughness={0.08}
-              metalness={isLight ? 0.35 : 0.1}
+              metalness={isLight ? 0.25 : 0.12}
               clearcoat={1}
-              clearcoatRoughness={0.05}
+              clearcoatRoughness={0.04}
               attenuationColor="#06B6D4"
-              attenuationDistance={3.0}
+              attenuationDistance={3.2}
               emissive={isLight ? '#0284C7' : '#0891B2'}
-              emissiveIntensity={isLight ? 0.22 : 0.18}
+              emissiveIntensity={isLight ? 0.18 : 0.2}
             />
           </mesh>
 
-          {/* Inner Precision Cyan Lattice */}
-          <mesh scale={0.62}>
-            <icosahedronGeometry args={[1, 0]} />
+          {/* Subtle Breathing Cyan Wire Core */}
+          <mesh ref={innerRef}>
+            <icosahedronGeometry args={[0.58, 1]} />
             <meshStandardMaterial
               color={isLight ? '#06B6D4' : '#22D3EE'}
               emissive={isLight ? '#06B6D4' : '#22D3EE'}
-              emissiveIntensity={1.1}
+              emissiveIntensity={0.95}
               wireframe
+              transparent
+              opacity={0.72}
             />
           </mesh>
 
-          {/* Interlocking Architectural Rings */}
-          <mesh ref={ringARef} rotation={[0.45, 0.2, 0]}>
-            <torusGeometry args={[1.9, 0.06, 24, 128]} />
-            <meshStandardMaterial
-              color={isLight ? '#FFFFFF' : '#E0F2FE'}
-              metalness={isLight ? 0.45 : 0.9}
-              roughness={0.18}
-            />
-          </mesh>
-
-          <mesh ref={ringBRef} rotation={[1.2, 0.8, 0.3]}>
-            <torusGeometry args={[2.32, 0.044, 20, 128]} />
+          {/* Two Delicate Flowing Orbital Halos */}
+          <mesh ref={haloARef} rotation={[1.15, 0.25, 0]}>
+            <torusGeometry args={[2.35, 0.018, 16, 128]} />
             <meshStandardMaterial
               color={isLight ? '#0284C7' : '#38BDF8'}
-              metalness={0.75}
-              roughness={0.2}
+              emissive={isLight ? '#0284C7' : '#38BDF8'}
+              emissiveIntensity={0.5}
+              transparent
+              opacity={isLight ? 0.78 : 0.65}
             />
           </mesh>
 
-          <mesh ref={ringCRef} rotation={[-0.6, 0.5, 1.1]}>
-            <torusGeometry args={[2.72, 0.02, 16, 128]} />
+          <mesh ref={haloBRef} rotation={[0.45, 0.6, 0.35]}>
+            <torusGeometry args={[2.82, 0.014, 16, 128]} />
             <meshStandardMaterial
               color={isLight ? '#06B6D4' : '#22D3EE'}
               emissive={isLight ? '#06B6D4' : '#22D3EE'}
-              emissiveIntensity={isLight ? 0.55 : 0.8}
-              metalness={0.75}
-              roughness={0.18}
+              emissiveIntensity={0.5}
+              transparent
+              opacity={isLight ? 0.62 : 0.55}
             />
           </mesh>
+
+          {/* Four Minimalist Drifting Accent Orbs */}
+          <group ref={satellitesRef}>
+            {satelliteOffsets.map(([x, y, z, r], idx) => (
+              <mesh key={idx} position={[x, y, z]}>
+                <sphereGeometry args={[r, 24, 24]} />
+                <meshPhysicalMaterial
+                  color={idx % 2 === 0 ? '#06B6D4' : '#FFFFFF'}
+                  metalness={0.35}
+                  roughness={0.12}
+                  clearcoat={1}
+                  emissive={idx % 2 === 0 ? '#06B6D4' : '#38BDF8'}
+                  emissiveIntensity={0.45}
+                />
+              </mesh>
+            ))}
+          </group>
         </Float>
       </group>
     </group>

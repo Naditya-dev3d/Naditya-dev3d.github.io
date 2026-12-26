@@ -117,11 +117,11 @@ const CURVE_4_TO_5 = new THREE.CubicBezierCurve3(
   ZONE_ANCHORS.pos5.clone()
 )
 
-// Segment 5 (Pos 5 -> Pos 0): Seamless Infinite Loop sweep back to entrance
+// Segment 5 (Pos 5 -> Pos 0): Wide, open-air portal return sweep cleanly bypassing all zones with zero collision
 const CURVE_5_TO_0 = new THREE.CubicBezierCurve3(
   ZONE_ANCHORS.pos5.clone(),
-  new THREE.Vector3(20, 4.5, -46),
-  new THREE.Vector3(0, 1.6, 16),
+  new THREE.Vector3(48, 12.0, -58),
+  new THREE.Vector3(24, 6.5, 22),
   ZONE_ANCHORS.pos0.clone()
 )
 

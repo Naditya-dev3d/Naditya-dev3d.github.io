@@ -5,6 +5,7 @@ import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing'
 import { usePortfolioStore } from '../store/usePortfolioStore'
 import { CameraRig } from './CameraRig'
 import { AmbientEnvironment } from './components/AmbientEnvironment'
+import { ZoneFocusGroup } from './components/ZoneFocusGroup'
 import { Pos0HeroZone } from './zones/Pos0HeroZone'
 import { Pos1LandingZone } from './zones/Pos1LandingZone'
 import { Pos2InteractiveZone } from './zones/Pos2InteractiveZone'
@@ -97,7 +98,7 @@ export function Experience() {
           <color attach="background" args={[isLight ? '#EDF5FD' : '#070B12']} />
           <fogExp2
             attach="fog"
-            args={[isLight ? '#EDF5FD' : '#070B12', isLight ? 0.0072 : 0.0135]}
+            args={[isLight ? '#EDF5FD' : '#070B12', isLight ? 0.0115 : 0.0175]}
           />
 
           {/* Grand Architectural Studio Lighting Rig */}
@@ -154,13 +155,25 @@ export function Experience() {
             <CameraRig />
             <AmbientEnvironment />
 
-            {/* All 6 Spacious Spatial Waypoint Zones */}
-            <Pos0HeroZone />
-            <Pos1LandingZone />
-            <Pos2InteractiveZone />
-            <Pos3SpatialZone />
-            <Pos4AboutZone />
-            <Pos5TechOfferZone />
+            {/* Isolated, Progressively Revealed Spatial Waypoint Zones (Pos 0 – Pos 5) */}
+            <ZoneFocusGroup waypoint={0}>
+              <Pos0HeroZone />
+            </ZoneFocusGroup>
+            <ZoneFocusGroup waypoint={1}>
+              <Pos1LandingZone />
+            </ZoneFocusGroup>
+            <ZoneFocusGroup waypoint={2}>
+              <Pos2InteractiveZone />
+            </ZoneFocusGroup>
+            <ZoneFocusGroup waypoint={3}>
+              <Pos3SpatialZone />
+            </ZoneFocusGroup>
+            <ZoneFocusGroup waypoint={4}>
+              <Pos4AboutZone />
+            </ZoneFocusGroup>
+            <ZoneFocusGroup waypoint={5}>
+              <Pos5TechOfferZone />
+            </ZoneFocusGroup>
 
             <SceneReadySignal />
 

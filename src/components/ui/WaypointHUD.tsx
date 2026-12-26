@@ -47,9 +47,28 @@ export function WaypointHUD() {
   const showPos5LoopCue =
     isLoaded && !modalActive && activeBranch === null && currentPos === 5
 
+  // Continuous smooth luminous portal transition veil when returning from Pos 5 -> Pos 0
+  const portalVeilOpacity =
+    activeBranch === null && scrollProgress > 0.87 && scrollProgress < 0.99
+      ? Math.sin(((scrollProgress - 0.87) / 0.12) * Math.PI) * 0.55
+      : 0
+
   return (
     <div className="pointer-events-none fixed inset-0 z-30">
       <div className="hud-vignette pointer-events-none absolute inset-0" />
+
+      {/* Luminous Portal Return Veil (Pos 5 -> Pos 0 Infinite Loop) */}
+      {portalVeilOpacity > 0.01 && (
+        <div
+          aria-hidden="true"
+          style={{ opacity: portalVeilOpacity }}
+          className={`pointer-events-none fixed inset-0 transition-opacity duration-75 ${
+            isLight
+              ? 'bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.95)_0%,rgba(186,230,253,0.72)_55%,rgba(56,189,248,0.4)_100%)]'
+              : 'bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.55)_0%,rgba(14,165,233,0.28)_50%,rgba(7,11,18,0.85)_100%)]'
+          }`}
+        />
+      )}
 
       {/* POS 00 — EDITORIAL HERO OVERLAY (PARTS LEFT & RIGHT ON SCROLL FORWARD!) */}
       <AnimatePresence>
