@@ -363,9 +363,9 @@ export function CameraRig() {
         if (e.code === 'Space' || e.key === ' ') {
           e.preventDefault()
           st.exitBranch()
-        } else if (e.key === 'ArrowLeft' || lower === 'a') {
+        } else if (st.enable360 && (e.key === 'ArrowLeft' || lower === 'a')) {
           branchYawRef.current += 0.35
-        } else if (e.key === 'ArrowRight' || lower === 'd') {
+        } else if (st.enable360 && (e.key === 'ArrowRight' || lower === 'd')) {
           branchYawRef.current -= 0.35
         }
         return
@@ -388,8 +388,10 @@ export function CameraRig() {
           st.enterBranch('pos5-tech')
           return
         }
-        recenterPendingRef.current = false
-        freeLookYawRef.current += 0.35
+        if (st.enable360) {
+          recenterPendingRef.current = false
+          freeLookYawRef.current += 0.35
+        }
         return
       }
 
@@ -409,8 +411,10 @@ export function CameraRig() {
           st.enterBranch('pos5-services')
           return
         }
-        recenterPendingRef.current = false
-        freeLookYawRef.current -= 0.35
+        if (st.enable360) {
+          recenterPendingRef.current = false
+          freeLookYawRef.current -= 0.35
+        }
         return
       }
 
@@ -428,10 +432,10 @@ export function CameraRig() {
         e.preventDefault()
         rawScrollRef.current -= 1 / 6
         recenterPendingRef.current = true
-      } else if (e.key === 'ArrowLeft') {
+      } else if (e.key === 'ArrowLeft' && st.enable360) {
         recenterPendingRef.current = false
         freeLookYawRef.current += 0.35
-      } else if (e.key === 'ArrowRight') {
+      } else if (e.key === 'ArrowRight' && st.enable360) {
         recenterPendingRef.current = false
         freeLookYawRef.current -= 0.35
       }
@@ -490,6 +494,22 @@ export function CameraRig() {
 
     if (st.activeBranch) {
       const chamber = BRANCH_CHAMBERS[st.activeBranch]
+      // When 360° toggle is OFF, smoothly return & lock to default view (first placeholder)
+      if (!st.enable360) {
+        branchYawRef.current = THREE.MathUtils.damp(
+          branchYawRef.current,
+          chamber.initialYaw,
+          7.5,
+          delta
+        )
+        branchPitchRef.current = THREE.MathUtils.damp(
+          branchPitchRef.current,
+          0,
+          7.5,
+          delta
+        )
+      }
+
       desiredPosRef.current.set(
         chamber.center[0],
         chamber.center[1],
@@ -536,8 +556,12 @@ export function CameraRig() {
       recenterPendingRef.current = true
     }
 
+    // When 360° toggle is OFF, always smoothly return & lock to default forward view (placeholder #1)
     const scrollVelocity = Math.abs(rawScrollRef.current - smoothScrollRef.current)
-    if ((recenterPendingRef.current || scrollVelocity > 0.006) && !isDraggingRef.current) {
+    if (
+      !st.enable360 ||
+      ((recenterPendingRef.current || scrollVelocity > 0.006) && !isDraggingRef.current)
+    ) {
       freeLookYawRef.current = THREE.MathUtils.damp(
         freeLookYawRef.current,
         0,
@@ -546,7 +570,7 @@ export function CameraRig() {
       )
       if (Math.abs(freeLookYawRef.current) < 0.002) {
         freeLookYawRef.current = 0
-        if (scrollVelocity <= 0.006) {
+        if (scrollVelocity <= 0.006 && st.enable360) {
           recenterPendingRef.current = false
         }
       }

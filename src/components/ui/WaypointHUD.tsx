@@ -20,6 +20,7 @@ export function WaypointHUD() {
   const theme = usePortfolioStore((s) => s.theme)
   const lang = usePortfolioStore((s) => s.lang)
   const lookSensitivity = usePortfolioStore((s) => s.lookSensitivity)
+  const enable360 = usePortfolioStore((s) => s.enable360)
   const jumpToPos = usePortfolioStore((s) => s.jumpToPos)
   const exitBranch = usePortfolioStore((s) => s.exitBranch)
   const setLookSensitivity = usePortfolioStore((s) => s.setLookSensitivity)
@@ -38,6 +39,7 @@ export function WaypointHUD() {
 
   const showGalleryControls =
     isLoaded &&
+    enable360 &&
     !modalActive &&
     (activeBranch !== null || currentPos === 1 || currentPos === 4)
 
