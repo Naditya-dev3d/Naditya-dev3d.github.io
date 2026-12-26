@@ -70,14 +70,14 @@ export function WaypointHUD() {
         />
       )}
 
-      {/* POS 00 — EDITORIAL HERO OVERLAY (PARTS LEFT & RIGHT ON SCROLL FORWARD!) */}
+      {/* POS 00 — LEFT-ALIGNED ARCHITECTURAL EDITORIAL HERO (PARTS CLEANLY ON SCROLL) */}
       <AnimatePresence>
         {showHeroOverlay && (
           <div
             style={{ opacity: heroOpacity }}
-            className="pointer-events-none absolute inset-x-0 bottom-20 flex flex-col items-center px-4 text-center transition-opacity duration-100 sm:bottom-16"
+            className="pointer-events-none absolute inset-x-0 bottom-20 flex flex-col items-start px-6 text-left transition-opacity duration-100 md:inset-x-auto md:top-1/2 md:bottom-auto md:left-12 md:-translate-y-1/2 md:px-0 lg:left-24"
           >
-            {/* Left-parting eyebrow & main headline */}
+            {/* Eyebrow & Main Architectural Headline */}
             <div
               style={{
                 transform: `translate3d(${-heroSplitX}px, 0, 0)`,
@@ -85,61 +85,83 @@ export function WaypointHUD() {
               className="will-change-transform"
             >
               <span
-                className={`font-mono text-[10px] font-semibold tracking-[0.24em] uppercase sm:text-xs ${
-                  isLight ? 'text-sky-700' : 'text-cyan-400'
+                className={`font-sans text-[10px] font-semibold tracking-[0.16em] uppercase sm:text-[11px] ${
+                  isLight ? 'text-sky-600' : 'text-cyan-400'
                 }`}
               >
                 {lang === 'id'
-                  ? 'NADITYA MAHARDIKA • ARSITEKTUR SPASIAL 3D'
-                  : 'NADITYA MAHARDIKA • INTERACTIVE 3D SPATIAL ARCHITECTURE'}
+                  ? 'NADITYA MAHARDIKA · ARSITEKTUR SPASIAL'
+                  : 'NADITYA MAHARDIKA · SPATIAL ARCHITECTURE'}
               </span>
               <h1
-                className={`mt-2.5 max-w-3xl font-display text-3xl leading-[1.06] font-bold tracking-tight sm:text-5xl lg:text-6xl ${
+                className={`mt-3 max-w-lg font-display text-3xl leading-[1.08] font-medium tracking-[-0.025em] sm:text-4xl lg:text-[3.15rem] ${
                   isLight ? 'text-slate-900' : 'text-slate-50'
                 }`}
               >
-                {lang === 'id'
-                  ? 'Rekayasa Web Presisi dalam Ruang 3D yang Luas.'
-                  : 'Precision Web Engineering in Living 3D Space.'}
+                {lang === 'id' ? (
+                  <>
+                    Rekayasa Web Presisi
+                    <br />
+                    dalam Ruang 3D.
+                  </>
+                ) : (
+                  <>
+                    Precision Web Engineering
+                    <br />
+                    in Living 3D Space.
+                  </>
+                )}
               </h1>
             </div>
 
-            {/* Right-parting subtitle & scroll cue */}
+            {/* Subtitle & Hairline Vertical Scroll Cue */}
             <div
               style={{
-                transform: `translate3d(${heroSplitX}px, 0, 0)`,
+                transform: `translate3d(${-heroSplitX * 0.65}px, 0, 0)`,
               }}
-              className="mt-3 flex flex-col items-center will-change-transform"
+              className="mt-4 flex flex-col items-start will-change-transform"
             >
               <p
-                className={`max-w-xl text-xs leading-relaxed sm:text-sm ${
-                  isLight ? 'text-slate-600' : 'text-slate-300'
+                className={`max-w-md text-xs leading-relaxed sm:text-[14px] ${
+                  isLight ? 'text-slate-500' : 'text-slate-300'
                 }`}
               >
                 {lang === 'id'
-                  ? 'Landing Page Cepat, Website 3D Interaktif, dan Aplikasi Web Spasial — 60 FPS dari Bali, Indonesia.'
-                  : 'General Landing Pages, PBR Interactive 3D Websites, and Living Spatial Web Applications — 60 FPS from Bali, Indonesia.'}
+                  ? 'Landing Page Umum, Website 3D Interaktif PBR, dan Aplikasi Web Spasial — direkayasa mulus 60 FPS dari Bali, Indonesia.'
+                  : 'General Landing Pages, PBR Interactive 3D Websites, and Living Spatial Web Applications — engineered at 60 FPS from Bali, Indonesia.'}
               </p>
 
-              <div className="mt-6 flex flex-col items-center gap-1.5">
-                <span
-                  className={`font-mono text-[10px] tracking-[0.2em] uppercase ${
-                    isLight ? 'text-slate-500' : 'text-slate-400'
-                  }`}
-                >
-                  {lang === 'id' ? 'Scroll untuk Menjelajah' : 'Scroll to Explore'}
-                </span>
+              <div className="mt-7 flex items-center gap-3">
                 <motion.div
-                  animate={{ y: [0, 6, 0] }}
-                  transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-                  className={`flex h-8 w-8 items-center justify-center rounded-full border ${
-                    isLight
-                      ? 'border-sky-300 bg-white/80 text-sky-600'
-                      : 'border-cyan-500/30 bg-white/[0.04] text-cyan-400'
+                  animate={{ y: [0, 4, 0] }}
+                  transition={{ duration: 2.0, repeat: Infinity, ease: 'easeInOut' }}
+                  className={`flex flex-col items-center ${
+                    isLight ? 'text-slate-400' : 'text-cyan-400'
                   }`}
                 >
-                  <ArrowDown className="h-3.5 w-3.5" />
+                  <span
+                    className={`h-4 w-px ${
+                      isLight ? 'bg-slate-300' : 'bg-cyan-400/50'
+                    }`}
+                  />
+                  <ArrowDown className="-mt-1 h-3.5 w-3.5 stroke-[1.75]" />
                 </motion.div>
+                <div className="flex flex-col">
+                  <span
+                    className={`font-sans text-[10px] font-semibold tracking-[0.14em] uppercase ${
+                      isLight ? 'text-slate-800' : 'text-slate-200'
+                    }`}
+                  >
+                    {lang === 'id' ? 'SCROLL UNTUK MENJELAJAH' : 'SCROLL TO EXPLORE'}
+                  </span>
+                  <span
+                    className={`mt-0.5 font-mono text-[10px] ${
+                      isLight ? 'text-slate-400' : 'text-slate-400'
+                    }`}
+                  >
+                    00 / 05
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -405,12 +427,20 @@ export function WaypointHUD() {
         )}
       </AnimatePresence>
 
-      {/* RIGHT VERTICAL WAYPOINT RAIL (DESKTOP) */}
+      {/* RIGHT VERTICAL WAYPOINT RAIL (DESKTOP — BOXLESS ARCHITECTURAL TIMELINE) */}
       <aside
         aria-label="Spatial Waypoints"
-        className="pointer-events-auto fixed top-1/2 right-5 hidden -translate-y-1/2 flex-col items-end gap-2 lg:flex"
+        className="pointer-events-auto fixed top-1/2 right-7 hidden -translate-y-1/2 flex-col items-end lg:flex xl:right-10"
       >
-        <div className="hud-glass flex flex-col gap-1 rounded-2xl p-2">
+        <div className="relative flex flex-col gap-5 pr-4">
+          {/* Continuous Vertical Hairline Spine */}
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute top-2 right-[3.5px] bottom-2 w-px ${
+              isLight ? 'bg-slate-300/80' : 'bg-slate-700/70'
+            }`}
+          />
+
           {WAYPOINTS.map((wp) => {
             const isActive = currentPos === wp.pos && activeBranch === null
             return (
@@ -419,47 +449,65 @@ export function WaypointHUD() {
                 id={`waypoint-btn-${wp.pos}`}
                 type="button"
                 onClick={() => jumpToPos(wp.pos)}
-                className={`group flex cursor-pointer items-center justify-end gap-2.5 rounded-xl px-3 py-2 text-right transition ${
-                  isActive
-                    ? isLight
-                      ? 'bg-sky-100/90 text-sky-900'
-                      : 'bg-cyan-500/15 text-slate-50'
-                    : isLight
-                      ? 'text-slate-500 hover:bg-sky-50 hover:text-slate-900'
-                      : 'text-slate-400 hover:bg-white/[0.04] hover:text-slate-200'
-                }`}
+                className="group relative flex cursor-pointer items-center justify-end text-right focus:outline-none"
               >
-                <div className="flex flex-col">
-                  <span className="font-mono text-[10px] tracking-[0.14em] uppercase">
+                <div className="flex flex-col leading-tight">
+                  <span
+                    className={`font-sans text-[10px] font-bold tracking-[0.06em] uppercase transition-colors ${
+                      isActive
+                        ? isLight
+                          ? 'text-slate-900'
+                          : 'text-slate-50'
+                        : isLight
+                          ? 'text-slate-700 group-hover:text-slate-900'
+                          : 'text-slate-400 group-hover:text-slate-200'
+                    }`}
+                  >
                     {wp.code}
                   </span>
-                  <span className="text-[11px] font-medium">
-                    {lang === 'id' ? wp.labelId : wp.label}
+                  <span
+                    className={`mt-0.5 font-mono text-[9px] tracking-[0.08em] uppercase transition-colors ${
+                      isActive
+                        ? isLight
+                          ? 'text-sky-600'
+                          : 'text-cyan-400'
+                        : isLight
+                          ? 'text-slate-400 group-hover:text-sky-600'
+                          : 'text-slate-500 group-hover:text-cyan-300'
+                    }`}
+                  >
+                    · {lang === 'id' ? wp.labelId : wp.label}
                   </span>
                 </div>
+
+                {/* Timeline Node Dot Aligned on Vertical Hairline */}
                 <span
-                  className={`h-2 w-2 rounded-full transition-all ${
+                  className={`absolute -right-4 h-2 w-2 rounded-full transition-all ${
                     isActive
                       ? isLight
-                        ? 'scale-125 bg-sky-600 shadow-[0_0_10px_rgba(2,132,199,0.6)]'
-                        : 'scale-125 bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.8)]'
+                        ? 'scale-125 bg-sky-500 ring-4 ring-sky-400/25'
+                        : 'scale-125 bg-cyan-400 ring-4 ring-cyan-400/25'
                       : isLight
-                        ? 'bg-slate-300 group-hover:bg-sky-400'
-                        : 'bg-slate-600 group-hover:bg-cyan-500/60'
+                        ? 'scale-75 bg-slate-400/80 group-hover:scale-100 group-hover:bg-sky-500'
+                        : 'scale-75 bg-slate-600 group-hover:scale-100 group-hover:bg-cyan-400'
                   }`}
                 />
               </button>
             )
           })}
 
+          {/* Telemetry Footer Aligned with Hairline */}
           <div
-            className={`mt-1 border-t px-2 pt-2 text-right font-mono text-[10px] ${
-              isLight
-                ? 'border-sky-200 text-slate-500'
-                : 'border-white/10 text-slate-400'
+            className={`relative mt-1 flex items-center justify-end gap-2 font-mono text-[10px] ${
+              isLight ? 'text-slate-400' : 'text-slate-500'
             }`}
           >
-            t = {scrollProgress.toFixed(2)}
+            <span>t = {scrollProgress.toFixed(2)}</span>
+            <span
+              className={`absolute -right-4 h-px w-2 ${
+                isLight ? 'bg-slate-400' : 'bg-slate-600'
+              }`}
+            />
           </div>
         </div>
       </aside>

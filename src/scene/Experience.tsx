@@ -81,73 +81,86 @@ export function Experience() {
   return (
     <div
       className={`fixed inset-0 z-0 h-full w-full transition-colors duration-500 ${
-        isLight ? 'bg-[#F2F7FC]' : 'bg-[#070B12]'
+        isLight
+          ? 'bg-[radial-gradient(ellipse_at_25%_20%,#F8FAFC_0%,#EEF3F8_55%,#E2EBF4_100%)]'
+          : 'bg-[#070B12]'
       }`}
     >
       <CanvasErrorBoundary>
         <Canvas
           dpr={[1, 2]}
-          camera={{ position: [0, 1.6, 0], fov: 54, near: 0.1, far: 300 }}
+          camera={{ position: [0, 1.6, 0], fov: 50, near: 0.1, far: 300 }}
           gl={{
             antialias: true,
             alpha: false,
             powerPreference: 'high-performance',
+            toneMappingExposure: isLight ? 1.06 : 1.0,
           }}
         >
-          {/* Luminous White-Blue Airy Void (Light) / Deep Midnight Void (Dark) */}
-          <color attach="background" args={[isLight ? '#EDF5FD' : '#070B12']} />
+          {/* Crisp Architectural Studio Mist (Light) / Deep Midnight Void (Dark) */}
+          <color attach="background" args={[isLight ? '#EFF4F9' : '#070B12']} />
           <fogExp2
             attach="fog"
-            args={[isLight ? '#EDF5FD' : '#070B12', isLight ? 0.0115 : 0.0175]}
+            args={[isLight ? '#EFF4F9' : '#070B12', isLight ? 0.0105 : 0.0175]}
           />
 
-          {/* Grand Architectural Studio Lighting Rig */}
+          {/* High-Key Architectural Studio Lighting Rig */}
           <ambientLight
-            intensity={isLight ? 0.95 : 0.42}
-            color={isLight ? '#F0F9FF' : '#CBD5E1'}
+            intensity={isLight ? 0.72 : 0.42}
+            color={isLight ? '#F8FAFC' : '#CBD5E1'}
           />
           <hemisphereLight
             args={[
               isLight ? '#FFFFFF' : '#38BDF8',
-              isLight ? '#BAE6FD' : '#0B1220',
-              isLight ? 0.85 : 0.35,
+              isLight ? '#CBD5E1' : '#0B1220',
+              isLight ? 0.92 : 0.35,
             ]}
           />
+          {/* Key softbox from top-left for sculpted white bevel highlights & crisp depth */}
           <directionalLight
-            position={[18, 36, 20]}
-            intensity={isLight ? 1.5 : 1.35}
-            color={isLight ? '#FFFFFF' : '#F8FAFC'}
+            position={[-14, 24, 18]}
+            intensity={isLight ? 1.85 : 1.35}
+            color="#FFFFFF"
           />
+          {/* Cool architectural fill from right-rear */}
           <directionalLight
-            position={[-22, 18, -36]}
-            intensity={isLight ? 0.9 : 0.75}
-            color={isLight ? '#38BDF8' : '#06B6D4'}
+            position={[18, 12, -16]}
+            intensity={isLight ? 0.85 : 0.75}
+            color={isLight ? '#BAE6FD' : '#06B6D4'}
           />
 
           <Environment resolution={256}>
             <Lightformer
               form="rect"
-              intensity={isLight ? 2.8 : 2.2}
+              intensity={isLight ? 3.2 : 2.2}
               color="#FFFFFF"
-              position={[0, 12, -4]}
-              rotation={[Math.PI / 2, 0, 0]}
-              scale={[22, 6, 1]}
+              position={[-6, 12, 6]}
+              rotation={[Math.PI / 2.6, 0.2, 0]}
+              scale={[20, 10, 1]}
             />
             <Lightformer
               form="rect"
-              intensity={isLight ? 2.2 : 1.9}
-              color="#38BDF8"
-              position={[12, 4, 6]}
-              rotation={[0, -Math.PI / 3, 0]}
-              scale={[8, 14, 1]}
+              intensity={isLight ? 1.8 : 1.9}
+              color="#E0F2FE"
+              position={[14, 5, 4]}
+              rotation={[0, -Math.PI / 2.5, 0]}
+              scale={[10, 14, 1]}
             />
             <Lightformer
               form="rect"
-              intensity={isLight ? 2.0 : 1.7}
-              color="#06B6D4"
-              position={[-12, 3, -8]}
-              rotation={[0, Math.PI / 3, 0]}
-              scale={[8, 14, 1]}
+              intensity={isLight ? 1.6 : 1.7}
+              color="#7DD3FC"
+              position={[-14, 2, -8]}
+              rotation={[0, Math.PI / 2.8, 0]}
+              scale={[10, 14, 1]}
+            />
+            <Lightformer
+              form="ring"
+              intensity={isLight ? 1.4 : 1.1}
+              color="#FFFFFF"
+              position={[0, -6, 0]}
+              rotation={[-Math.PI / 2, 0, 0]}
+              scale={[18, 18, 1]}
             />
           </Environment>
 

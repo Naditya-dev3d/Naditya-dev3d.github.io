@@ -23,55 +23,55 @@ export function Navbar() {
     : `${activeWaypoint.code} — ${wpLabel.toUpperCase()}`
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-2.5 pt-2.5 sm:px-6 sm:pt-4">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-5">
       <nav
         aria-label="Spatial Navigation Bar"
-        className="hud-glass pointer-events-auto mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-2xl px-3 py-2 sm:gap-3 sm:px-5 sm:py-2.5"
+        className="hud-glass pointer-events-auto mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl px-3.5 py-2 sm:gap-4 sm:px-6 sm:py-2.5"
       >
-        {/* Left: Brand Wordmark */}
+        {/* Left: Crisp Inline Brand Wordmark + Available Indicator */}
         <button
           type="button"
           onClick={() => jumpToPos(0)}
-          className="group flex min-w-0 shrink cursor-pointer flex-col text-left focus:outline-none"
+          className="group flex min-w-0 shrink cursor-pointer items-center gap-2.5 text-left focus:outline-none sm:gap-3.5"
         >
           <span
-            className={`font-display text-[11px] font-bold tracking-[0.1em] whitespace-nowrap sm:text-sm sm:tracking-[0.14em] ${
+            className={`font-display text-[11px] font-bold tracking-[0.08em] whitespace-nowrap sm:text-[13px] sm:tracking-[0.12em] ${
               isLight ? 'text-slate-900' : 'text-slate-50'
             }`}
           >
             NADITYA{' '}
-            <span className={isLight ? 'text-sky-600' : 'text-cyan-400'}>
+            <span className={isLight ? 'text-slate-400' : 'text-cyan-400'}>
               //
             </span>{' '}
-            3D
+            <span className="hidden sm:inline">SPATIAL </span>3D
           </span>
           <span
-            className={`mt-0.5 flex items-center gap-1.5 font-mono text-[8px] tracking-[0.08em] whitespace-nowrap uppercase sm:text-[10px] ${
-              isLight ? 'text-slate-500' : 'text-slate-400'
+            className={`hidden items-center gap-1.5 font-mono text-[10px] font-medium tracking-[0.1em] whitespace-nowrap uppercase sm:inline-flex ${
+              isLight ? 'text-emerald-600' : 'text-emerald-400'
             }`}
           >
             <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-65" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
             </span>
-            <span>{lang === 'id' ? 'Tersedia • Bali' : 'Available • Bali'}</span>
+            <span>{lang === 'id' ? 'TERSEDIA' : 'AVAILABLE'}</span>
           </span>
         </button>
 
-        {/* Center: Live Coordinate Telemetry */}
+        {/* Center: Clean Nested Telemetry Pill */}
         <div
-          className={`hidden items-center gap-2 rounded-full border px-3.5 py-1 md:flex ${
+          className={`hidden items-center gap-2 rounded-full border px-4 py-1 md:flex ${
             isLight
-              ? 'border-sky-200 bg-sky-50/80 text-slate-700'
-              : 'border-cyan-500/20 bg-white/[0.03] text-slate-300'
+              ? 'border-slate-200/90 bg-slate-50/90 text-slate-600'
+              : 'border-cyan-500/20 bg-white/[0.04] text-slate-300'
           }`}
         >
           <span
             className={`h-1.5 w-1.5 rounded-full ${
-              isLight ? 'bg-sky-600' : 'bg-cyan-400'
+              isLight ? 'bg-slate-400' : 'bg-cyan-400'
             }`}
           />
-          <span className="font-mono text-[10px] tracking-[0.14em]">
+          <span className="font-mono text-[10px] font-medium tracking-[0.14em]">
             {telemetryLabel}
           </span>
         </div>
@@ -89,9 +89,9 @@ export function Navbar() {
                 : 'Switch to English'
             }
             aria-label="Toggle language between English and Indonesian"
-            className={`inline-flex h-7 cursor-pointer items-center justify-center rounded-lg border px-2 font-mono text-[10px] font-bold tracking-wider transition sm:h-8 sm:px-2.5 ${
+            className={`inline-flex h-7 cursor-pointer items-center justify-center rounded-full border px-2 font-mono text-[10px] font-semibold tracking-wider transition sm:h-7.5 sm:px-2.5 ${
               isLight
-                ? 'border-sky-200 bg-white/90 text-sky-700 hover:border-sky-400 hover:bg-sky-50'
+                ? 'border-slate-200 bg-white text-slate-600 hover:border-sky-300 hover:text-sky-700'
                 : 'border-cyan-500/25 bg-white/[0.04] text-cyan-300 hover:border-cyan-400/60 hover:bg-white/[0.08]'
             }`}
           >
@@ -105,9 +105,9 @@ export function Navbar() {
             onClick={toggleTheme}
             title={isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
             aria-label={isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
-            className={`inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border transition sm:h-8 sm:w-8 ${
+            className={`inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border transition sm:h-7.5 sm:w-7.5 ${
               isLight
-                ? 'border-sky-200 bg-white/90 text-sky-700 hover:border-sky-400 hover:bg-sky-50'
+                ? 'border-slate-200 bg-white text-slate-600 hover:border-sky-300 hover:text-sky-700'
                 : 'border-cyan-500/25 bg-white/[0.04] text-cyan-300 hover:border-cyan-400/60 hover:bg-white/[0.08]'
             }`}
           >
@@ -118,15 +118,19 @@ export function Navbar() {
             )}
           </button>
 
-          {/* Always-Active Freelance Services Capsule Pill */}
+          {/* Reference-Style Crisp Outline Pill: Freelance Services */}
           <button
             id="nav-freelance-services-btn"
             type="button"
             onClick={() => setServicesModalOpen(true)}
-            className="hud-capsule group shrink-0 cursor-pointer rounded-full transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
+            className="hud-capsule group shrink-0 cursor-pointer rounded-full transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
           >
-            <span className="hud-capsule-inner flex items-center gap-1 rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.04em] whitespace-nowrap sm:gap-1.5 sm:px-4 sm:py-1.5 sm:text-xs">
-              <Sparkles className="h-3 w-3 transition-transform duration-300 group-hover:rotate-12 sm:h-3.5 sm:w-3.5" />
+            <span className="hud-capsule-inner flex items-center gap-1.5 rounded-full px-3 py-1 font-sans text-[11px] font-medium whitespace-nowrap sm:px-4 sm:py-1.5 sm:text-xs">
+              <Sparkles
+                className={`h-3 w-3 transition-transform duration-300 group-hover:rotate-12 sm:h-3.5 sm:w-3.5 ${
+                  isLight ? 'text-sky-500' : 'text-cyan-400'
+                }`}
+              />
               <span className="hidden sm:inline">
                 {lang === 'id' ? 'Layanan Freelance' : 'Freelance Services'}
               </span>
